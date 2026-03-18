@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎨 Mewarnai Digital Lebaran</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0f1a;
+            color: #fff;
+            min-height: 100vh
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px)
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px 20px
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            background: linear-gradient(135deg, #f0d78c, #d4a44c, #2dd4a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px
+        }
+
+        .hero p {
+            color: #8a8a8a;
+            font-size: 0.9rem
+        }
+
+        .canvas-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 16px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px
+        }
+
+        .color-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s
+        }
+
+        .color-btn:hover,
+        .color-btn.active {
+            transform: scale(1.2);
+            border-color: #fff;
+            box-shadow: 0 0 10px currentColor
+        }
+
+        .tool-btn {
+            padding: 8px 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s
+        }
+
+        .tool-btn:hover,
+        .tool-btn.active {
+            background: rgba(212, 164, 76, 0.2);
+            border-color: #d4a44c;
+            color: #f0d78c
+        }
+
+        .brush-size {
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .brush-size input {
+            width: 80px;
+            accent-color: #d4a44c
+        }
+
+        .brush-size label {
+            font-size: 0.75rem;
+            color: #8a8a8a
+        }
+
+        #drawCanvas {
+            border-radius: 16px;
+            cursor: crosshair;
+            background: #fff;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            touch-action: none
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+            justify-content: center
+        }
+
+        .action-btn {
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px)
+        }
+
+        .action-btn.primary {
+            background: linear-gradient(135deg, #d4a44c, #b8860b);
+            color: #000
+        }
+
+        .action-btn.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.15)
+        }
+
+        .templates {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin: 20px 0;
+            flex-wrap: wrap
+        }
+
+        .template-btn {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.04);
+            cursor: pointer;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: all 0.3s;
+            gap: 4px
+        }
+
+        .template-btn span {
+            font-size: 0.6rem;
+            color: #8a8a8a
+        }
+
+        .template-btn:hover,
+        .template-btn.active {
+            border-color: #d4a44c;
+            background: rgba(212, 164, 76, 0.1);
+            transform: translateY(-3px)
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+    <header class="hero">
+        <h1>🎨 Mewarnai Digital<br>Bertema Lebaran</h1>
+        <p>Pilih template & warnai dengan warna favoritmu!</p>
+    </header>
+    <div class="canvas-container">
+        <div class="templates">
+            <div class="template-btn active" onclick="loadTemplate('masjid',this)">🕌<span>Masjid</span></div>
+            <div class="template-btn" onclick="loadTemplate('ketupat',this)">🟩<span>Ketupat</span></div>
+            <div class="template-btn" onclick="loadTemplate('bedug',this)">🥁<span>Bedug</span></div>
+            <div class="template-btn" onclick="loadTemplate('bulan',this)">🌙<span>Bulan</span></div>
+            <div class="template-btn" onclick="loadTemplate('lentera',this)">🏮<span>Lentera</span></div>
+        </div>
+        <div class="toolbar">
+            <div class="color-btn active" style="background:#e74c3c" onclick="setColor('#e74c3c',this)"></div>
+            <div class="color-btn" style="background:#e67e22" onclick="setColor('#e67e22',this)"></div>
+            <div class="color-btn" style="background:#f1c40f" onclick="setColor('#f1c40f',this)"></div>
+            <div class="color-btn" style="background:#2ecc71" onclick="setColor('#2ecc71',this)"></div>
+            <div class="color-btn" style="background:#1b8a5a" onclick="setColor('#1b8a5a',this)"></div>
+            <div class="color-btn" style="background:#3498db" onclick="setColor('#3498db',this)"></div>
+            <div class="color-btn" style="background:#9b59b6" onclick="setColor('#9b59b6',this)"></div>
+            <div class="color-btn" style="background:#e91e8c" onclick="setColor('#e91e8c',this)"></div>
+            <div class="color-btn" style="background:#d4a44c" onclick="setColor('#d4a44c',this)"></div>
+            <div class="color-btn" style="background:#8b4513" onclick="setColor('#8b4513',this)"></div>
+            <div class="color-btn" style="background:#000000" onclick="setColor('#000000',this)"></div>
+            <div class="color-btn" style="background:#ffffff;border:1px solid #ccc" onclick="setColor('#ffffff',this)">
+            </div>
+            <div class="brush-size"><label>🖌️</label><input type="range" id="brushSize" min="2" max="40"
+                    value="8"><label id="sizeLabel">8px</label></div>
+            <button class="tool-btn" id="eraserBtn" onclick="toggleEraser()">🧹 Penghapus</button>
+        </div>
+        <canvas id="drawCanvas" width="500" height="500"></canvas>
+        <div class="actions">
+            <button class="action-btn secondary" onclick="undoLast()">↩️ Undo</button>
+            <button class="action-btn secondary" onclick="clearCanvas()">🗑️ Hapus Semua</button>
+            <button class="action-btn primary" onclick="downloadCanvas()">💾 Download</button>
+        </div>
+    </div>
+    <script>
+        const canvas = document.getElementById('drawCanvas'); const ctx = canvas.getContext('2d');
+        let drawing = false, color = '#e74c3c', brushSize = 8, isEraser = false, history = [];
+        // Responsive canvas
+        function resizeCanvas() {
+            const max = Math.min(window.innerWidth - 40, 500);
+            canvas.style.width = max + 'px'; canvas.style.height = max + 'px';
+        }
+        resizeCanvas(); window.addEventListener('resize', resizeCanvas);
+        function saveState() { const d = canvas.toDataURL(); history.push(d); if (history.length > 30) history.shift() }
+        function undoLast() { if (history.length < 2) return; history.pop(); const img = new Image(); img.onload = () => { ctx.clearRect(0, 0, 500, 500); ctx.drawImage(img, 0, 0) }; img.src = history[history.length - 1] }
+        function getPos(e) {
+            const rect = canvas.getBoundingClientRect(); const scl = 500 / rect.width;
+            const t = e.touches ? e.touches[0] : e;
+            return { x: (t.clientX - rect.left) * scl, y: (t.clientY - rect.top) * scl };
+        }
+        function startDraw(e) { e.preventDefault(); drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y) }
+        function draw(e) { if (!drawing) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.strokeStyle = isEraser ? '#ffffff' : color; ctx.lineWidth = brushSize; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke() }
+        function endDraw() { if (drawing) { drawing = false; saveState() } }
+        canvas.addEventListener('mousedown', startDraw); canvas.addEventListener('mousemove', draw); canvas.addEventListener('mouseup', endDraw); canvas.addEventListener('mouseleave', endDraw);
+        canvas.addEventListener('touchstart', startDraw, { passive: false }); canvas.addEventListener('touchmove', draw, { passive: false }); canvas.addEventListener('touchend', endDraw);
+        function setColor(c, btn) { color = c; isEraser = false; document.getElementById('eraserBtn').classList.remove('active'); document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active') }
+        function toggleEraser() { isEraser = !isEraser; document.getElementById('eraserBtn').classList.toggle('active') }
+        document.getElementById('brushSize').addEventListener('input', e => { brushSize = parseInt(e.target.value); document.getElementById('sizeLabel').textContent = brushSize + 'px' });
+        function loadTemplate(name, btn) {
+            document.querySelectorAll('.template-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active');
+            ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 500, 500);
+            ctx.strokeStyle = '#ddd'; ctx.lineWidth = 2;
+            ctx.save();
+            if (name === 'masjid') {
+                // Masjid outline
+                ctx.beginPath(); ctx.moveTo(150, 350); ctx.lineTo(150, 220); ctx.lineTo(200, 180); ctx.lineTo(250, 120); ctx.lineTo(300, 180); ctx.lineTo(350, 220); ctx.lineTo(350, 350); ctx.closePath(); ctx.stroke();
+                // Kubah
+                ctx.beginPath(); ctx.arc(250, 160, 60, Math.PI, 0); ctx.stroke();
+                // Menara
+                ctx.strokeRect(120, 200, 30, 150); ctx.strokeRect(350, 200, 30, 150);
+                // Pintu
+                ctx.beginPath(); ctx.arc(250, 350, 30, Math.PI, 0); ctx.lineTo(280, 350); ctx.stroke();
+                ctx.font = '14px Inter'; ctx.fillStyle = '#ccc'; ctx.textAlign = 'center'; ctx.fillText('Warnai Masjid! 🕌', 250, 420);
+            } else if (name === 'ketupat') {
+                ctx.beginPath(); ctx.moveTo(250, 100); ctx.lineTo(370, 250); ctx.lineTo(250, 400); ctx.lineTo(130, 250); ctx.closePath(); ctx.stroke();
+                ctx.moveTo(190, 175); ctx.lineTo(310, 175); ctx.moveTo(190, 325); ctx.lineTo(310, 325); ctx.stroke();
+                ctx.moveTo(190, 175); ctx.lineTo(190, 325); ctx.moveTo(310, 175); ctx.lineTo(310, 325); ctx.stroke();
+                ctx.font = '14px Inter'; ctx.fillStyle = '#ccc'; ctx.textAlign = 'center'; ctx.fillText('Warnai Ketupat! 🟩', 250, 450);
+            } else if (name === 'bedug') {
+                ctx.beginPath(); ctx.ellipse(250, 250, 80, 120, 0, 0, Math.PI * 2); ctx.stroke();
+                ctx.beginPath(); ctx.ellipse(250, 250, 80, 40, 0, 0, Math.PI * 2); ctx.stroke();
+                ctx.strokeRect(170, 230, 160, 40);
+                ctx.font = '14px Inter'; ctx.fillStyle = '#ccc'; ctx.textAlign = 'center'; ctx.fillText('Warnai Bedug! 🥁', 250, 430);
+            } else if (name === 'bulan') {
+                ctx.beginPath(); ctx.arc(250, 220, 100, 0, Math.PI * 2); ctx.stroke();
+                ctx.beginPath(); ctx.arc(290, 200, 80, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill(); ctx.stroke();
+                for (let i = 0; i < 5; i++) { const a = i * (Math.PI * 2 / 5) - Math.PI / 2; const x = 250 + Math.cos(a) * 180; const y = 250 + Math.sin(a) * 180; ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI * 2); ctx.stroke(); }
+                ctx.font = '14px Inter'; ctx.fillStyle = '#ccc'; ctx.textAlign = 'center'; ctx.fillText('Warnai Bulan & Bintang! 🌙', 250, 430);
+            } else if (name === 'lentera') {
+                ctx.beginPath(); ctx.moveTo(230, 120); ctx.lineTo(270, 120); ctx.lineTo(290, 280); ctx.quadTo(250, 320, 210, 280); ctx.closePath(); ctx.stroke();
+                ctx.strokeRect(235, 100, 30, 20); ctx.moveTo(250, 100); ctx.lineTo(250, 70); ctx.stroke();
+                ctx.font = '14px Inter'; ctx.fillStyle = '#ccc'; ctx.textAlign = 'center'; ctx.fillText('Warnai Lentera! 🏮', 250, 400);
+            }
+            ctx.restore(); saveState();
+        }
+        function clearCanvas() { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 500, 500); saveState() }
+        function downloadCanvas() { const a = document.createElement('a'); a.download = 'mewarnai-lebaran.png'; a.href = canvas.toDataURL(); a.click() }
+        // Init
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 500, 500);
+        loadTemplate('masjid', document.querySelector('.template-btn'));
+    </script>
+</body>
+
+</html>

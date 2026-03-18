@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👕 AR Virtual Fitting Baju Lebaran</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #030712;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px)
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        /* Simulated Camera Viewer */
+        .ar-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="%231f2937"/><circle cx="50" cy="40" r="15" fill="%23374151"/><path d="M20 100 Q 50 60 80 100" fill="%23374151"/></svg>') center/cover;
+            overflow: hidden
+        }
+
+        /* AR Overlay Effect */
+        .ar-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.8));
+            pointer-events: none
+        }
+
+        .face-box {
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 250px;
+            height: 350px;
+            border: 2px dashed rgba(45, 212, 160, 0.6);
+            border-radius: 50% 50% 40% 40%;
+            animation: pulse 2s infinite alternate;
+            pointer-events: none
+        }
+
+        .face-box::after {
+            content: 'Posisikan Wajah & Badan Anda';
+            position: absolute;
+            bottom: -30px;
+            width: 100%;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #2dd4a0;
+            font-weight: 600
+        }
+
+        @keyframes pulse {
+            from {
+                transform: translateX(-50%) scale(1)
+            }
+
+            to {
+                transform: translateX(-50%) scale(1.05);
+                border-color: #2dd4a0
+            }
+        }
+
+        /* Simulated 3D Garment */
+        .garment {
+            position: absolute;
+            top: 38%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 320px;
+            height: 450px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M20 20 L35 15 L65 15 L80 20 L90 50 L75 45 L70 100 L30 100 L25 45 L10 50 Z" fill="rgba(8,145,178,0.8)" stroke="%23fff" stroke-width="1"/></svg>') center/contain no-repeat;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.5));
+            pointer-events: none
+        }
+
+        /* UI Controls */
+        .header {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 20px;
+            padding-top: 40px
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #22d3ee;
+            text-shadow: 0 0 10px rgba(34, 211, 238, 0.5)
+        }
+
+        .controls-wrapper {
+            position: relative;
+            z-index: 10;
+            padding: 20px 20px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            background: linear-gradient(transparent, rgba(3, 7, 18, 0.9) 20%)
+        }
+
+        /* Carousel items selection */
+        .item-picker {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            padding-bottom: 10px
+        }
+
+        .item-picker::-webkit-scrollbar {
+            height: 4px
+        }
+
+        .item-picker::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px
+        }
+
+        .item-card {
+            min-width: 100px;
+            height: 120px;
+            background: rgba(31, 41, 55, 0.8);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 10px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.2s;
+            backdrop-filter: blur(5px)
+        }
+
+        .item-card.active {
+            border-color: #2dd4a0;
+            background: rgba(20, 83, 45, 0.8);
+            transform: translateY(-5px)
+        }
+
+        .i-icon {
+            font-size: 2.5rem;
+            margin-bottom: 8px
+        }
+
+        .i-name {
+            font-size: 0.75rem;
+            text-align: center;
+            font-weight: 600;
+            color: #e2e8f0;
+            line-height: 1.2
+        }
+
+        /* Action buttons */
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            align-items: center
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s
+        }
+
+        .btn-capture {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #fff;
+            border: 4px solid #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3)
+        }
+
+        .btn-capture:active {
+            transform: scale(0.9)
+        }
+
+        .btn-capture::inner {
+            width: 50px;
+            height: 50px;
+            background: #fff;
+            border-radius: 50%
+        }
+
+        .btn-side {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 14px;
+            border-radius: 16px
+        }
+
+        .btn-side:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        /* Stats overlay */
+        .status {
+            position: absolute;
+            top: 80px;
+            right: 20px;
+            text-align: right;
+            z-index: 10
+        }
+
+        .stat-badge {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            color: #2dd4a0;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid rgba(45, 212, 160, 0.3);
+            backdrop-filter: blur(4px)
+        }
+
+        .red-dot {
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            animation: blink 1.5s infinite
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: 0.3
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+    <div class="ar-container">
+        <div class="header">
+            <h1>✨ Lebaran AR Fitting Room</h1>
+        </div>
+
+        <div class="status">
+            <div class="stat-badge">
+                <div class="red-dot"></div> Body Tracking Active
+            </div>
+            <div style="font-size:0.7rem;color:#94a3b8;margin-top:6px;margin-right:12px">Size Est: Medium (M)</div>
+        </div>
+
+        <div class="ar-overlay"></div>
+        <div class="face-box" id="guideBox"></div>
+        <!-- SVG Garments will be injected here via JS below -->
+        <div class="garment" id="cl1"></div>
+        <div class="garment" id="cl2" style="background:url('data:image/svg+xml;utf8,<svg viewBox=\" 0 0 100 100\"
+            xmlns=\"http://www.w3.org/2000/svg\">
+            <path d=\"M20 20 L35 15 L65 15 L80 20 L95 60 L80 60 L75 100 L25 100 L20 60 L5 60 Z\"
+                fill=\"rgba(220,38,38,0.8)\" stroke=\"%23ffbaba\" stroke-width=\"1\" /></svg>') center/contain
+            no-repeat">
+        </div>
+        <div class="garment" id="cl3" style="background:url('data:image/svg+xml;utf8,<svg viewBox=\" 0 0 100 100\"
+            xmlns=\"http://www.w3.org/2000/svg\">
+            <path d=\"M25 10 L40 10 L45 20 L55 20 L60 10 L75 10 L90 40 L75 40 L70 90 L30 90 L25 40 L10 40 Z\"
+                fill=\"rgba(34,197,94,0.8)\" stroke=\"%23fff\" stroke-width=\"1\" />
+            <path d=\"M50 20 L50 90\" stroke=\"%23fff\" stroke-width=\"2\" /></svg>') center/contain no-repeat">
+        </div>
+
+        <div class="controls-wrapper">
+            <div class="item-picker">
+                <div class="item-card active" onclick="pick(this,'cl1')">
+                    <div class="i-icon">👔</div>
+                    <div class="i-name">Koko Modern<br>(Blue Navy)</div>
+                </div>
+                <div class="item-card" onclick="pick(this,'cl2')">
+                    <div class="i-icon">👘</div>
+                    <div class="i-name">Gamis Arabian<br>(Maroon)</div>
+                </div>
+                <div class="item-card" onclick="pick(this,'cl3')">
+                    <div class="i-icon">👕</div>
+                    <div class="i-name">Sarimbit Set<br>(Sage Green)</div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-side" title="Ganti Mode Kamera Pria/Wanita">🔄 Mode</button>
+                <button class="btn btn-capture" onclick="snap()">
+                    <div style="width:50px;height:50px;background:#fff;border-radius:50%"></div>
+                </button>
+                <button class="btn btn-side" title="Cek Keranjang"
+                    onclick="alert('Item ditambahkan ke keranjang e-Commerce! 🛒')">🛒 Beli</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        let curId = 'cl1';
+        document.getElementById('cl1').style.opacity = 1;
+        function pick(btn, id) {
+            document.querySelectorAll('.item-card').forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.garment').forEach(g => g.style.opacity = 0);
+            document.getElementById(id).style.opacity = 1;
+            document.getElementById('guideBox').style.borderColor = '#22d3ee';
+            setTimeout(() => { document.getElementById('guideBox').style.borderColor = 'rgba(45,212,160,0.6)' }, 1000);
+        }
+        function snap() {
+            document.body.style.background = '#fff';
+            setTimeout(() => document.body.style.background = '#030712', 100);
+            setTimeout(() => alert('Foto tersimpan di Galeri! 📸'), 300);
+        }
+    </script>
+</body>
+
+</html>

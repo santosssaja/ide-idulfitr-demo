@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤝 CSR & Donasi Ramadan Tracker</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0f1a;
+            color: #fff;
+            min-height: 100vh
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px)
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px 40px;
+            background: linear-gradient(180deg, rgba(45, 212, 160, 0.1) 0%, #0a0f1a 100%)
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 3.5rem);
+            background: linear-gradient(135deg, #2dd4a0, #1b8a5a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px
+        }
+
+        .hero p {
+            color: #8a8a8a;
+            max-width: 600px;
+            margin: 0 auto
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px
+        }
+
+        /* Tracker */
+        .tracker-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(45, 212, 160, 0.3);
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden
+        }
+
+        .tracker-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #2dd4a0, #d4a44c)
+        }
+
+        .t-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 16px
+        }
+
+        .t-amount {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: #f0d78c;
+            line-height: 1
+        }
+
+        .t-target {
+            font-size: 1rem;
+            color: #8a8a8a;
+            margin-top: 8px
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 24px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            overflow: hidden;
+            margin-bottom: 12px;
+            position: relative
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #1b8a5a, #2dd4a0);
+            width: 0;
+            transition: width 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 12px;
+            font-size: 0.75rem;
+            font-weight: 700
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px
+        }
+
+        .impact-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            transition: transform 0.3s
+        }
+
+        .impact-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(45, 212, 160, 0.4)
+        }
+
+        .i-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            display: block
+        }
+
+        .i-val {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2dd4a0
+        }
+
+        .i-label {
+            font-size: 0.8rem;
+            color: #8a8a8a
+        }
+
+        /* Activities */
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: #f0d78c;
+            margin-bottom: 24px;
+            font-size: 1.5rem
+        }
+
+        .activities {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px
+        }
+
+        .act-card {
+            border-radius: 16px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05)
+        }
+
+        .act-img {
+            height: 180px;
+            background: #1a2a22;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem
+        }
+
+        .act-info {
+            padding: 20px
+        }
+
+        .act-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 8px
+        }
+
+        .act-desc {
+            font-size: 0.85rem;
+            color: #aaa;
+            line-height: 1.5;
+            margin-bottom: 16px
+        }
+
+        .act-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #666;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 12px
+        }
+
+        .donate-btn {
+            display: block;
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto;
+            padding: 16px;
+            background: linear-gradient(135deg, #2dd4a0, #1b8a5a);
+            color: #fff;
+            text-align: center;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(45, 212, 160, 0.3)
+        }
+
+        .donate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(45, 212, 160, 0.5)
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+    <header class="hero">
+        <h1>TechCorp Cares:<br>Berbagi di Bulan Suci</h1>
+        <p>Transparansi program CSR dan Donasi Ramadan 1447 H. Bersama kita wujudkan senyum Lebaran untuk mereka yang
+            membutuhkan.</p>
+    </header>
+    <div class="container">
+        <div class="tracker-card">
+            <div class="t-header">
+                <div>
+                    <div
+                        style="font-size:0.9rem;color:#2dd4a0;font-weight:600;margin-bottom:4px;text-transform:uppercase;letter-spacing:1px">
+                        Dana Terkumpul</div>
+                    <div class="t-amount">Rp 425.500.000</div>
+                    <div class="t-target">Target: Rp 500.000.000</div>
+                </div>
+                <div style="text-align:right">
+                    <div style="font-size:2rem;font-weight:900;color:#fff">85%</div>
+                    <div style="font-size:0.8rem;color:#8a8a8a">Tercapai</div>
+                </div>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar" id="pBar">85%</div>
+            </div>
+            <p style="font-size:0.8rem;color:#8a8a8a;text-align:right">Update terakhir: Hari ini, 14:30 WIB</p>
+
+            <div class="impact-grid">
+                <div class="impact-card"><span class="i-icon">📦</span>
+                    <div class="i-val">2.500</div>
+                    <div class="i-label">Paket Sembako Dibagikan</div>
+                </div>
+                <div class="impact-card"><span class="i-icon">👕</span>
+                    <div class="i-val">1.200</div>
+                    <div class="i-label">Baju Lebaran Yatim</div>
+                </div>
+                <div class="impact-card"><span class="i-icon">🍱</span>
+                    <div class="i-val">15.000</div>
+                    <div class="i-label">Porsi Buka Puasa Gratis</div>
+                </div>
+                <div class="impact-card"><span class="i-icon">🕌</span>
+                    <div class="i-val">5</div>
+                    <div class="i-label">Renovasi Masjid</div>
+                </div>
+            </div>
+        </div>
+
+        <h2>📸 Galeri Kegiatan Terkini</h2>
+        <div class="activities">
+            <div class="act-card">
+                <div class="act-img" style="background:linear-gradient(135deg,#1b3b5e,#1a1a2d)">📦</div>
+                <div class="act-info">
+                    <div class="act-title">Distribusi Sembako di Kampung Manggis</div>
+                    <div class="act-desc">Penyaluran 500 paket sembako untuk keluarga dhuafa di area operasional pabrik.
+                    </div>
+                    <div class="act-meta"><span>📅 15 Ramadan 1447 H</span><span>📍 Jakarta Timur</span></div>
+                </div>
+            </div>
+            <div class="act-card">
+                <div class="act-img" style="background:linear-gradient(135deg,#5e1b1b,#2d1a1a)">🍱</div>
+                <div class="act-info">
+                    <div class="act-title">Buka Puasa Bersama Panti Asuhan</div>
+                    <div class="act-desc">Buka puasa bersama 200 anak panti asuhan sekaligus pembagian baju Lebaran.
+                    </div>
+                    <div class="act-meta"><span>📅 12 Ramadan 1447 H</span><span>📍 Bekasi</span></div>
+                </div>
+            </div>
+            <div class="act-card">
+                <div class="act-img" style="background:linear-gradient(135deg,#1b5e3f,#1a2a1a)">🕌</div>
+                <div class="act-info">
+                    <div class="act-title">Serah Terima Renovasi Masjid Al-Ikhlas</div>
+                    <div class="act-desc">Perbaikan atap dan fasilitas wudhu agar jamaah nyaman sholat tarawih dan
+                        sholat Ied.</div>
+                    <div class="act-meta"><span>📅 10 Ramadan 1447 H</span><span>📍 Tangerang</span></div>
+                </div>
+            </div>
+        </div>
+        <a href="#" class="donate-btn"
+            onclick="alert('Ini akan membuka payment gateway (Midtrans/Xendit) untuk donasi publik.')">💖 Ikut
+            Berdonasi</a>
+    </div>
+    <script>
+        setTimeout(() => { document.getElementById('pBar').style.width = '85%' }, 500);
+    </script>
+</body>
+
+</html>

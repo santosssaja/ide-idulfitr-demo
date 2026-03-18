@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏷️ Landing Page Promo Lebaran</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0f1a;
+            color: #fff;
+            min-height: 100vh
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px)
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        .hero-promo {
+            text-align: center;
+            padding: 80px 20px 40px;
+            background: linear-gradient(180deg, rgba(212, 164, 76, 0.15), transparent);
+            position: relative;
+            overflow: hidden
+        }
+
+        .hero-promo::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 164, 76, 0.05) 0%, transparent 70%);
+            animation: rotate 20s linear infinite
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0)
+            }
+
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .hero-promo h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 6vw, 4rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #f0d78c, #d4a44c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1
+        }
+
+        .hero-promo .discount {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            color: #ef4444;
+            text-shadow: 0 0 40px rgba(239, 68, 68, 0.3);
+            position: relative;
+            z-index: 1;
+            animation: pulse 2s ease-in-out infinite
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1)
+            }
+
+            50% {
+                transform: scale(1.05)
+            }
+        }
+
+        .hero-promo p {
+            color: #8a8a8a;
+            position: relative;
+            z-index: 1;
+            margin-top: 12px
+        }
+
+        .countdown-bar {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin: 20px 0;
+            position: relative;
+            z-index: 1
+        }
+
+        .cd-item {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            padding: 10px 16px;
+            border-radius: 12px;
+            text-align: center;
+            min-width: 60px
+        }
+
+        .cd-item .num {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #ef4444
+        }
+
+        .cd-item .label {
+            font-size: 0.6rem;
+            color: #888;
+            text-transform: uppercase
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+            margin: 30px 0
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 164, 76, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3)
+        }
+
+        .product-img {
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            position: relative
+        }
+
+        .product-img.cat1 {
+            background: linear-gradient(135deg, #1a2a1a, #1b5e3f)
+        }
+
+        .product-img.cat2 {
+            background: linear-gradient(135deg, #2d1a1a, #5e1b1b)
+        }
+
+        .product-img.cat3 {
+            background: linear-gradient(135deg, #1a1a2d, #1b3b5e)
+        }
+
+        .product-img.cat4 {
+            background: linear-gradient(135deg, #2d2a1a, #5e4a1b)
+        }
+
+        .sale-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ef4444;
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 700
+        }
+
+        .product-info {
+            padding: 14px
+        }
+
+        .product-info h3 {
+            font-size: 0.9rem;
+            margin-bottom: 6px
+        }
+
+        .product-info .price-old {
+            font-size: 0.8rem;
+            color: #666;
+            text-decoration: line-through
+        }
+
+        .product-info .price-new {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ef4444
+        }
+
+        .product-info .price-save {
+            font-size: 0.7rem;
+            color: #2dd4a0;
+            margin-top: 4px
+        }
+
+        .order-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(135deg, #d4a44c, #b8860b);
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            margin-top: 8px;
+            transition: all 0.3s
+        }
+
+        .order-btn:hover {
+            transform: translateY(-2px)
+        }
+
+        .gift-reveal {
+            text-align: center;
+            margin: 30px 0;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px
+        }
+
+        .gift-box {
+            font-size: 5rem;
+            cursor: pointer;
+            display: inline-block;
+            transition: transform 0.3s;
+            animation: shake 1s ease-in-out infinite
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: rotate(0)
+            }
+
+            25% {
+                transform: rotate(-5deg)
+            }
+
+            75% {
+                transform: rotate(5deg)
+            }
+        }
+
+        .gift-box:hover {
+            transform: scale(1.2) !important;
+            animation: none
+        }
+
+        .gift-result {
+            display: none;
+            margin-top: 16px;
+            padding: 20px;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 12px;
+            animation: fadeIn 0.5s
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9)
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1)
+            }
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 12px;
+            margin: 20px 0
+        }
+
+        .testi {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 16px
+        }
+
+        .testi .stars {
+            color: #f0d78c;
+            margin-bottom: 6px
+        }
+
+        .testi .text {
+            font-size: 0.8rem;
+            color: #aaa;
+            margin-bottom: 8px;
+            font-style: italic
+        }
+
+        .testi .author {
+            font-size: 0.75rem;
+            color: #666
+        }
+
+        .wa-float {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s;
+            text-decoration: none
+        }
+
+        .wa-float:hover {
+            transform: scale(1.1)
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+    <a class="wa-float" href="https://wa.me/6281234567890?text=Halo,%20saya%20tertarik%20promo%20Lebaran!"
+        target="_blank">💬</a>
+    <header class="hero-promo">
+        <h1>🏷️ PROMO SPESIAL<br>LEBARAN 2026</h1>
+        <div class="discount">DISKON 50%</div>
+        <p>Flash sale berakhir dalam:</p>
+        <div class="countdown-bar">
+            <div class="cd-item">
+                <div class="num" id="cdH">12</div>
+                <div class="label">Jam</div>
+            </div>
+            <div class="cd-item">
+                <div class="num" id="cdM">34</div>
+                <div class="label">Menit</div>
+            </div>
+            <div class="cd-item">
+                <div class="num" id="cdS">56</div>
+                <div class="label">Detik</div>
+            </div>
+        </div>
+    </header>
+    <div class="container">
+        <div class="products">
+            <div class="product-card">
+                <div class="product-img cat1">👗<span class="sale-badge">-50%</span></div>
+                <div class="product-info">
+                    <h3>Gamis Premium Silk</h3><span class="price-old">Rp 500.000</span><br><span class="price-new">Rp
+                        250.000</span>
+                    <div class="price-save">Hemat Rp 250.000</div><button class="order-btn"
+                        onclick="order('Gamis Premium')">🛒 Pesan via WA</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img cat2">👔<span class="sale-badge">-40%</span></div>
+                <div class="product-info">
+                    <h3>Baju Koko Modern</h3><span class="price-old">Rp 350.000</span><br><span class="price-new">Rp
+                        210.000</span>
+                    <div class="price-save">Hemat Rp 140.000</div><button class="order-btn"
+                        onclick="order('Baju Koko')">🛒 Pesan via WA</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img cat3">🧕<span class="sale-badge">-35%</span></div>
+                <div class="product-info">
+                    <h3>Hijab Satin Exclusive</h3><span class="price-old">Rp 200.000</span><br><span
+                        class="price-new">Rp 130.000</span>
+                    <div class="price-save">Hemat Rp 70.000</div><button class="order-btn"
+                        onclick="order('Hijab Satin')">🛒 Pesan via WA</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img cat4">🎁<span class="sale-badge">-45%</span></div>
+                <div class="product-info">
+                    <h3>Hampers Lebaran</h3><span class="price-old">Rp 400.000</span><br><span class="price-new">Rp
+                        220.000</span>
+                    <div class="price-save">Hemat Rp 180.000</div><button class="order-btn"
+                        onclick="order('Hampers Lebaran')">🛒 Pesan via WA</button>
+                </div>
+            </div>
+        </div>
+        <div class="gift-reveal">
+            <h3 style="color:#f0d78c;margin-bottom:12px">🎁 Klik Hadiah untuk Reveal Diskon!</h3>
+            <div class="gift-box" onclick="revealGift()">🎁</div>
+            <div class="gift-result" id="giftResult"><span style="font-size:2rem">🎉</span>
+                <h3 style="color:#ef4444;font-size:1.5rem;margin:8px 0">EXTRA DISKON 15%!</h3>
+                <p style="color:#888;font-size:0.85rem">Gunakan kode: <strong style="color:#f0d78c">LEBARAN15</strong>
+                </p>
+            </div>
+        </div>
+        <h3 style="color:#f0d78c;text-align:center;margin:20px 0">💬 Testimoni Pelanggan</h3>
+        <div class="testimonials">
+            <div class="testi">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <div class="text">"Kualitas bahan sangat bagus, pengiriman cepat!"</div>
+                <div class="author">— Bu Ani, Jakarta</div>
+            </div>
+            <div class="testi">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <div class="text">"Desainnya modern, cocok untuk Lebaran."</div>
+                <div class="author">— Pak Budi, Surabaya</div>
+            </div>
+            <div class="testi">
+                <div class="stars">⭐⭐⭐⭐</div>
+                <div class="text">"Hampers-nya cantik, penerima senang!"</div>
+                <div class="author">— Siti, Bandung</div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function order(item) { window.open(`https://wa.me/6281234567890?text=Halo, saya mau pesan ${item} promo Lebaran!`, '_blank') }
+        function revealGift() { document.getElementById('giftResult').style.display = 'block' }
+        // Countdown
+        let totalSec = 12 * 3600 + 34 * 60 + 56;
+        setInterval(() => { if (totalSec <= 0) return; totalSec--; const h = Math.floor(totalSec / 3600); const m = Math.floor((totalSec % 3600) / 60); const s = totalSec % 60; document.getElementById('cdH').textContent = String(h).padStart(2, '0'); document.getElementById('cdM').textContent = String(m).padStart(2, '0'); document.getElementById('cdS').textContent = String(s).padStart(2, '0') }, 1000);
+    </script>
+</body>
+
+</html>

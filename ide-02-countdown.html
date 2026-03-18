@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⏳ Hitung Mundur Menuju Lebaran</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: radial-gradient(ellipse at 50% 0%, #1a2744 0%, #0a0f1a 60%);
+            color: #fff;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px);
+            text-decoration: none;
+            transition: all 0.3s
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-3px)
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0
+        }
+
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle var(--dur) ease-in-out infinite alternate
+        }
+
+        @keyframes twinkle {
+            0% {
+                opacity: 0.1;
+                transform: scale(0.8)
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1.3)
+            }
+        }
+
+        .main {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 20px
+        }
+
+        .moon {
+            font-size: 120px;
+            animation: moonFloat 4s ease-in-out infinite alternate;
+            filter: drop-shadow(0 0 60px rgba(212, 164, 76, 0.4))
+        }
+
+        @keyframes moonFloat {
+            0% {
+                transform: translateY(0) rotate(-5deg)
+            }
+
+            100% {
+                transform: translateY(-20px) rotate(5deg)
+            }
+        }
+
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 4vw, 2.8rem);
+            font-weight: 900;
+            margin: 20px 0;
+            background: linear-gradient(135deg, #f0d78c, #d4a44c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+        }
+
+        .subtitle {
+            font-family: 'Amiri', serif;
+            font-size: 1.3rem;
+            color: rgba(240, 215, 140, 0.6);
+            margin-bottom: 40px
+        }
+
+        .countdown {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px
+        }
+
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 20px;
+            min-width: 100px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s
+        }
+
+        .countdown-item:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 164, 76, 0.4);
+            box-shadow: 0 10px 30px rgba(212, 164, 76, 0.1)
+        }
+
+        .countdown-num {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff, #f0d78c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1
+        }
+
+        .countdown-label {
+            font-size: 0.75rem;
+            color: #8a8a8a;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 4px
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px;
+            max-width: 500px;
+            margin: 0 auto
+        }
+
+        .info-card h3 {
+            color: #f0d78c;
+            font-size: 0.9rem;
+            margin-bottom: 12px
+        }
+
+        .info-card p {
+            color: #8a8a8a;
+            font-size: 0.85rem;
+            line-height: 1.6
+        }
+
+        .progress-bar {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50px;
+            height: 8px;
+            overflow: hidden
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #1b8a5a, #d4a44c, #f0d78c);
+            border-radius: 50px;
+            transition: width 1s ease;
+            box-shadow: 0 0 20px rgba(212, 164, 76, 0.4)
+        }
+
+        .progress-text {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #8a8a8a;
+            margin-bottom: 10px
+        }
+
+        /* Fireworks */
+        .fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999
+        }
+
+        .firework {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            animation: fireworkBurst 1.5s ease-out forwards
+        }
+
+        @keyframes fireworkBurst {
+            0% {
+                transform: scale(1);
+                opacity: 1
+            }
+
+            50% {
+                transform: scale(3);
+                opacity: 0.8
+            }
+
+            100% {
+                transform: scale(0);
+                opacity: 0
+            }
+        }
+
+        .celebration {
+            display: none;
+            text-align: center;
+            animation: celebFade 1s ease
+        }
+
+        @keyframes celebFade {
+            from {
+                opacity: 0;
+                transform: scale(0.8)
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1)
+            }
+        }
+
+        .celebration h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 6vw, 4rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #f0d78c, #d4a44c, #2dd4a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 20px 0
+        }
+
+        .celebration .arabic {
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            color: #f0d78c
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+    <div class="stars" id="stars"></div>
+    <div class="fireworks" id="fireworks"></div>
+
+    <div class="main" id="countdownView">
+        <div class="moon">🌙</div>
+        <h1 class="title">Hitung Mundur Menuju<br>Hari Raya Idul Fitri</h1>
+        <p class="subtitle">1 Syawwal 1447 H</p>
+        <div class="progress-text" id="progressText">Ramadan Progress</div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width:0%"></div>
+        </div>
+        <div class="countdown" id="countdown">
+            <div class="countdown-item">
+                <div class="countdown-num" id="days">00</div>
+                <div class="countdown-label">Hari</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-num" id="hours">00</div>
+                <div class="countdown-label">Jam</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-num" id="minutes">00</div>
+                <div class="countdown-label">Menit</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-num" id="seconds">00</div>
+                <div class="countdown-label">Detik</div>
+            </div>
+        </div>
+        <div class="info-card">
+            <h3>📋 Informasi Penting</h3>
+            <p>Perkiraan tanggal Idul Fitri 1447 H: <strong style="color:#f0d78c">30 Maret 2026</strong><br>
+                Sholat Ied diperkirakan pukul 06:30 WIB<br>
+                <em style="color:#666">* Tanggal resmi menunggu keputusan pemerintah</em>
+            </p>
+        </div>
+    </div>
+
+    <div class="celebration" id="celebrationView">
+        <div class="moon">🌙</div>
+        <p class="arabic">تَقَبَّلَ اللهُ مِنَّا وَمِنْكُم</p>
+        <h1>Selamat Hari Raya<br>Idul Fitri 1447 H!</h1>
+        <p style="color:#8a8a8a;font-size:1.1rem">Mohon Maaf Lahir dan Batin 🤲</p>
+    </div>
+
+    <script>
+        // Stars
+        const starsEl = document.getElementById('stars');
+        for (let i = 0; i < 120; i++) { const s = document.createElement('div'); s.className = 'star'; const sz = Math.random() * 3 + 1; s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random() * 100}%;left:${Math.random() * 100}%;--dur:${Math.random() * 3 + 2}s;animation-delay:${Math.random() * 5}s`; starsEl.appendChild(s) }
+
+        const targetDate = new Date('2026-03-30T06:00:00+07:00');
+        const ramadanStart = new Date('2026-03-01T00:00:00+07:00');
+
+        function updateCountdown() {
+            const now = new Date();
+            const diff = targetDate - now;
+            if (diff <= 0) {
+                document.getElementById('countdownView').style.display = 'none';
+                document.getElementById('celebrationView').style.display = 'block';
+                launchFireworks();
+                return;
+            }
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            // Progress
+            const totalDuration = targetDate - ramadanStart;
+            const elapsed = now - ramadanStart;
+            const progress = Math.max(0, Math.min(100, (elapsed / totalDuration) * 100));
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = `Perjalanan Ramadan: ${Math.round(progress)}%`;
+            // Color shift bg
+            const hue = 210 + (progress * 0.3);
+            document.body.style.background = `radial-gradient(ellipse at 50% 0%, hsl(${hue},30%,15%) 0%, #0a0f1a 60%)`;
+        }
+
+        function launchFireworks() {
+            const container = document.getElementById('fireworks');
+            const colors = ['#f0d78c', '#d4a44c', '#2dd4a0', '#7c3aed', '#ec4899', '#fff'];
+            setInterval(() => {
+                const x = Math.random() * 100;
+                const y = Math.random() * 60;
+                for (let i = 0; i < 20; i++) {
+                    const spark = document.createElement('div');
+                    spark.className = 'firework';
+                    spark.style.cssText = `top:${y}%;left:${x}%;background:${colors[Math.floor(Math.random() * colors.length)]};transform:translate(${(Math.random() - 0.5) * 200}px,${(Math.random() - 0.5) * 200}px);animation-delay:${Math.random() * 0.5}s`;
+                    container.appendChild(spark);
+                    setTimeout(() => spark.remove(), 2000);
+                }
+            }, 800);
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+
+</html>

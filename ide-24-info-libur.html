@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📅 Portal Cuti Lebaran HR</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #fff;
+            min-height: 100vh
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px)
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            padding: 80px 20px 40px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05)
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 900;
+            color: #f8fafc;
+            margin-bottom: 12px
+        }
+
+        .hero p {
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px
+        }
+
+        @media(max-width:768px) {
+            .container {
+                grid-template-columns: 1fr
+            }
+        }
+
+        /* Calendar */
+        .card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 24px;
+            backdrop-filter: blur(10px)
+        }
+
+        .card h2 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #f8fafc;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            margin-bottom: 16px
+        }
+
+        .cal-header {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            text-align: center;
+            padding: 8px 0;
+            font-weight: 600;
+            text-transform: uppercase
+        }
+
+        .day {
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            position: relative;
+            cursor: pointer;
+            transition: all 0.2s
+        }
+
+        .day:hover {
+            background: rgba(255, 255, 255, 0.1)
+        }
+
+        .day.empty {
+            background: transparent;
+            cursor: default
+        }
+
+        .day.holiday {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+            font-weight: 700;
+            border: 1px solid rgba(239, 68, 68, 0.3)
+        }
+
+        .day.cuti-bersama {
+            background: rgba(245, 158, 11, 0.15);
+            color: #f59e0b;
+            font-weight: 700;
+            border: 1px solid rgba(245, 158, 11, 0.3)
+        }
+
+        .day.work {
+            color: #e2e8f0
+        }
+
+        .day.selected {
+            background: rgba(59, 130, 246, 0.3);
+            border: 2px solid #3b82f6
+        }
+
+        .day-label {
+            font-size: 0.55rem;
+            position: absolute;
+            bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px
+        }
+
+        .legend {
+            display: flex;
+            gap: 12px;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            margin-top: 16px;
+            flex-wrap: wrap
+        }
+
+        .l-item {
+            display: flex;
+            align-items: center;
+            gap: 6px
+        }
+
+        .l-box {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 16px
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            color: #cbd5e1;
+            margin-bottom: 6px
+        }
+
+        .required {
+            color: #ef4444
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 14px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            outline: none
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #3b82f6
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #3b82f6;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s
+        }
+
+        .btn:hover {
+            background: #2563eb
+        }
+
+        .btn:disabled {
+            background: #334155;
+            color: #64748b;
+            cursor: not-allowed
+        }
+
+        /* Info */
+        .info-box {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid #3b82f6;
+            padding: 12px 16px;
+            border-radius: 4px;
+            margin-bottom: 20px
+        }
+
+        .info-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #60a5fa;
+            margin-bottom: 4px
+        }
+
+        .info-text {
+            font-size: 0.8rem;
+            color: #cbd5e1;
+            line-height: 1.5
+        }
+
+        ul {
+            list-style-position: inside;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            line-height: 1.6
+        }
+
+        li {
+            margin-bottom: 4px
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+    <header class="hero">
+        <h1>📅 Portal Cuti Lebaran 2026</h1>
+        <p>Departemen HR & Operasional TechCorp</p>
+    </header>
+    <div class="container">
+        <div class="main-panel">
+            <div class="card" style="margin-bottom:24px">
+                <h2>📅 Kalender Libur & Cuti (Maret 2026)</h2>
+                <div class="calendar">
+                    <div class="cal-header">Min</div>
+                    <div class="cal-header">Sen</div>
+                    <div class="cal-header">Sel</div>
+                    <div class="cal-header">Rab</div>
+                    <div class="cal-header">Kam</div>
+                    <div class="cal-header">Jum</div>
+                    <div class="cal-header">Sab</div>
+                    <!-- Week 1-2 (Empty/Work) -->
+                    <div class="day empty"></div>
+                    <div class="day empty"></div>
+                    <div class="day empty"></div>
+                    <div class="day empty"></div>
+                    <div class="day empty"></div>
+                    <div class="day empty"></div>
+                    <div class="day empty"></div>
+                    <div class="day holiday">1</div>
+                    <div class="day work">2</div>
+                    <div class="day work">3</div>
+                    <div class="day work">4</div>
+                    <div class="day work">5</div>
+                    <div class="day work">6</div>
+                    <div class="day work">7</div>
+                    <div class="day holiday">8</div>
+                    <div class="day work">9</div>
+                    <div class="day work">10</div>
+                    <div class="day work">11</div>
+                    <div class="day work">12</div>
+                    <div class="day work">13</div>
+                    <div class="day work">14</div>
+                    <!-- Week 4 -->
+                    <div class="day holiday">15</div>
+                    <div class="day work">16</div>
+                    <div class="day work">17</div>
+                    <div class="day work" title="Cuti Opsional" onclick="selectDay(this,18)">18</div>
+                    <div class="day holiday">19<span class="day-label" style="display:inline-block">Idul Fitri</span>
+                    </div>
+                    <div class="day holiday">20<span class="day-label" style="display:inline-block">Idul Fitri</span>
+                    </div>
+                    <div class="day holiday">21<span class="day-label" style="display:none">Sabtu</span></div>
+                    <!-- Week 5 -->
+                    <div class="day holiday">22</div>
+                    <div class="day cuti-bersama">23<span class="day-label" style="display:none">Cuti Brsm</span></div>
+                    <div class="day cuti-bersama">24<span class="day-label" style="display:none">Cuti Brsm</span></div>
+                    <div class="day cuti-bersama">25<span class="day-label" style="display:none">Cuti Brsm</span></div>
+                    <div class="day work" onclick="selectDay(this,26)">26</div>
+                    <div class="day work" onclick="selectDay(this,27)">27</div>
+                    <div class="day holiday">28</div>
+                    <!-- Week 6 -->
+                    <div class="day holiday">29</div>
+                    <div class="day work">30</div>
+                    <div class="day work">31</div>
+                    <div class="day empty"></div>
+                    <div class="day empty"></div>
+                    <div class="day empty"></div>
+                    <div class="day empty"></div>
+                </div>
+                <div class="legend">
+                    <div class="l-item">
+                        <div class="l-box" style="background:#ef4444"></div> Libur Nasional
+                    </div>
+                    <div class="l-item">
+                        <div class="l-box" style="background:#f59e0b"></div> Cuti Bersama
+                    </div>
+                    <div class="l-item">
+                        <div class="l-box" style="background:rgba(255,255,255,0.1)"></div> Hari Kerja
+                    </div>
+                    <div class="l-item">
+                        <div class="l-box" style="background:#3b82f6"></div> Cuti Diajukan
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-title">Sisa Saldo Cuti Tahunan: 8 Hari</div>
+                <div class="info-text">Pengajuan cuti tambahan di luar cuti bersama akan memotong kuota cuti tahunan
+                    ini.</div>
+            </div>
+
+            <div class="card">
+                <h2>📝 Form Pengajuan Cuti Tambahan</h2>
+                <div class="form-group"><label>Nama Karyawan</label><input type="text" value="Budi Santoso" readonly
+                        style="color:#64748b"></div>
+                <div class="form-group"><label>Tanggal Pengajuan <span class="required">*</span></label><input
+                        type="text" id="tglInput" placeholder="Klik tanggal di kalender atau pilih..." readonly></div>
+                <div class="form-group"><label>Alasan (Opsional)</label><textarea
+                        placeholder="Misal: Perjalanan mudik jauh..."></textarea></div>
+                <div class="form-group"><label>PIC Pengganti Sementara <span class="required">*</span></label><select>
+                        <option>Pilih rekan kerja...</option>
+                        <option>Andi</option>
+                        <option>Sari</option>
+                        <option>Dian</option>
+                    </select></div>
+                <button class="btn" id="submitBtn" disabled
+                    onclick="alert('Pengajuan cuti berhasil dikirim ke HR dan Manajer. ✉️')">Kirim Pengajuan</button>
+            </div>
+        </div>
+        <div class="side-panel">
+            <div class="card">
+                <h2>📌 Kebijakan HR</h2>
+                <ul>
+                    <li><strong>Batas Pengajuan:</strong> Maksimal H-7 sebelum libur (12 Maret).</li>
+                    <li><strong>Pengecualian:</strong> Divisi Customer Support wajib menyusun jadwal piket (shift
+                        khusus).</li>
+                    <li>Cuti bersama (23-25 Mar) tidak memotong jatah tahunan.</li>
+                    <li>Pekerja shift mendapat kompensasi lembur 2x saat Idul Fitri.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <script>
+        let selectedDays = [];
+        function selectDay(el, day) {
+            if (el.classList.contains('work')) {
+                el.classList.toggle('selected');
+                if (el.classList.contains('selected')) selectedDays.push(day);
+                else selectedDays = selectedDays.filter(d => d !== day);
+
+                selectedDays.sort((a, b) => a - b);
+                const input = document.getElementById('tglInput');
+                if (selectedDays.length === 0) { input.value = ''; document.getElementById('submitBtn').disabled = true; }
+                else { input.value = selectedDays.map(d => d + ' Maret 2026').join(', '); document.getElementById('submitBtn').disabled = false; }
+            }
+        }
+    </script>
+</body>
+
+</html>

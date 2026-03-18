@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💻 Virtual Halal Bi Halal</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #050a10;
+            color: #fff;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column
+        }
+
+        .header {
+            padding: 16px 24px;
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: #f0d78c;
+            font-weight: 700
+        }
+
+        .event-info {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #aaa
+        }
+
+        .leave-btn {
+            padding: 8px 16px;
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.2s
+        }
+
+        .leave-btn:hover {
+            background: #ef4444;
+            color: #fff
+        }
+
+        .main {
+            flex: 1;
+            display: flex;
+            padding: 16px;
+            gap: 16px;
+            height: calc(100vh - 140px)
+        }
+
+        /* Video Area */
+        .video-grid {
+            flex: 3;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            align-content: start;
+            overflow-y: auto;
+            padding-right: 8px
+        }
+
+        .video-grid::-webkit-scrollbar {
+            width: 6px
+        }
+
+        .video-grid::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px
+        }
+
+        .cam-box {
+            background: #111827;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.05)
+        }
+
+        .cam-box.speaker {
+            border: 2px solid #2dd4a0;
+            box-shadow: 0 0 20px rgba(45, 212, 160, 0.2)
+        }
+
+        .cam-box.self {
+            border-color: #d4a44c
+        }
+
+        .cam-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            background: linear-gradient(135deg, #1f2937, #111827)
+        }
+
+        .name-tag {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 6px
+        }
+
+        .mic-icon {
+            width: 16px;
+            height: 16px;
+            background: #ef4444;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem
+        }
+
+        .mic-icon.on {
+            background: #2dd4a0
+        }
+
+        /* Sidebar */
+        .sidebar {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08)
+        }
+
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            font-size: 0.85rem;
+            color: #8a8a8a;
+            cursor: pointer;
+            background: rgba(0, 0, 0, 0.2)
+        }
+
+        .tab.active {
+            background: transparent;
+            color: #f0d78c;
+            border-bottom: 2px solid #d4a44c;
+            font-weight: 600
+        }
+
+        .chat-area {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+
+        .msg {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem
+        }
+
+        .msg-sender {
+            font-weight: 600;
+            color: #2dd4a0;
+            font-size: 0.75rem;
+            margin-bottom: 4px
+        }
+
+        .msg-time {
+            font-size: 0.65rem;
+            color: #666;
+            float: right
+        }
+
+        .chat-input {
+            padding: 16px;
+            background: rgba(0, 0, 0, 0.2);
+            display: flex;
+            gap: 8px
+        }
+
+        input {
+            flex: 1;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            outline: none
+        }
+
+        .send-btn {
+            padding: 10px 16px;
+            background: #d4a44c;
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer
+        }
+
+        /* Controls */
+        .controls {
+            height: 80px;
+            background: rgba(255, 255, 255, 0.03);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            padding: 0 24px;
+            z-index: 10
+        }
+
+        .ctrl-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s
+        }
+
+        .ctrl-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        .ctrl-btn.off {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border-color: rgba(239, 68, 68, 0.4)
+        }
+
+        .ctrl-btn.off::after {
+            content: '/';
+            position: absolute;
+            font-size: 1.5rem;
+            font-weight: 900
+        }
+
+        .action-float {
+            position: absolute;
+            pointer-events: none;
+            font-size: 2rem;
+            animation: floatUp 2s ease-out forwards
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.5);
+                opacity: 1
+            }
+
+            100% {
+                transform: translateY(-150px) scale(1.5);
+                opacity: 0
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <div class="logo">🌙 HalalBiHalal<span
+                style="color:#fff;font-family:'Inter',sans-serif;font-weight:400">.meet</span></div>
+        <div class="event-info"><strong style="color:#fff">Silaturahmi Akbar TechCorp 2026</strong><br>32 Peserta •
+            01:45:22</div>
+        <a href="index.html" class="leave-btn">🚪 Keluar Acara</a>
+    </div>
+    <div class="main">
+        <div class="video-grid" id="vidGrid">
+            <div class="cam-box speaker">
+                <div class="cam-placeholder" style="background:linear-gradient(135deg,#1b5e3f,#0d3320)">👨‍💼</div>
+                <div class="name-tag"><span class="mic-icon on">🎙️</span>Pak Dirut (Speaker)</div>
+            </div>
+            <div class="cam-box self">
+                <div class="cam-placeholder">🧑‍💻</div>
+                <div class="name-tag"><span class="mic-icon">🎤</span>Anda (Muted)</div>
+            </div>
+            <div class="cam-box">
+                <div class="cam-placeholder">👩‍💼</div>
+                <div class="name-tag"><span class="mic-icon">🎤</span>Bu HRD</div>
+            </div>
+            <div class="cam-box">
+                <div class="cam-placeholder">👨‍💻</div>
+                <div class="name-tag"><span class="mic-icon">🎤</span>Andi (IT)</div>
+            </div>
+            <div class="cam-box">
+                <div class="cam-placeholder">👩‍🎨</div>
+                <div class="name-tag"><span class="mic-icon">🎤</span>Sari (Design)</div>
+            </div>
+            <div class="cam-box">
+                <div class="cam-placeholder">👨‍💼</div>
+                <div class="name-tag"><span class="mic-icon">🎤</span>Budi (Sales)</div>
+            </div>
+        </div>
+        <div class="sidebar">
+            <div class="tabs">
+                <div class="tab active">💬 Live Chat</div>
+                <div class="tab">👥 Peserta (32)</div>
+                <div class="tab">📋 Agenda</div>
+            </div>
+            <div class="chat-area" id="chat">
+                <div class="msg"><span class="msg-time">10:05</span>
+                    <div class="msg-sender">System</div>Acara dimulai: Sambutan Direktur
+                </div>
+                <div class="msg"><span class="msg-time">10:12</span>
+                    <div class="msg-sender">Sari (Design)</div>Mohon maaf lahir batin semuanya! 🙏✨
+                </div>
+                <div class="msg"><span class="msg-time">10:15</span>
+                    <div class="msg-sender">Andi (IT)</div>Minal aidin wal faizin Pak Dirut. Maaf lahir batin
+                    teman-teman.
+                </div>
+            </div>
+            <div class="chat-input"><input type="text" id="msgInput" placeholder="Ketik ucapan..."
+                    onkeypress="if(event.key==='Enter')sendMsg()"><button class="send-btn"
+                    onclick="sendMsg()">Kirim</button></div>
+        </div>
+    </div>
+    <div class="controls">
+        <button class="ctrl-btn off" id="btnMic" onclick="this.classList.toggle('off')" title="Toggle Mic">🎤</button>
+        <button class="ctrl-btn" id="btnCam" onclick="this.classList.toggle('off')" title="Toggle Camera">📹</button>
+        <button class="ctrl-btn" onclick="sendReaction('🙏')"
+            style="background:rgba(212,164,76,0.2);border-color:#d4a44c">🙏</button>
+        <button class="ctrl-btn" onclick="sendReaction('🎉')"
+            style="background:rgba(212,164,76,0.2);border-color:#d4a44c">🎉</button>
+        <button class="ctrl-btn" onclick="sendReaction('🕌')"
+            style="background:rgba(212,164,76,0.2);border-color:#d4a44c">🕌</button>
+        <button class="ctrl-btn" title="Ganti Background Virtual">🖼️</button>
+    </div>
+    <script>
+        function sendMsg() {
+            const input = document.getElementById('msgInput'); const text = input.value; if (!text) return;
+            const chat = document.getElementById('chat');
+            chat.innerHTML += `<div class="msg"><span class="msg-time">Baru saja</span><div class="msg-sender" style="color:#f0d78c">Anda</div>${text}</div>`;
+            input.value = ''; chat.scrollTop = chat.scrollHeight;
+        }
+        function sendReaction(emoji) {
+            const el = document.createElement('div'); el.className = 'action-float'; el.textContent = emoji;
+            el.style.left = Math.random() * 80 + 10 + '%'; el.style.bottom = '100px';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 2000);
+        }
+        // Simulate people joining
+        setTimeout(() => {
+            document.getElementById('vidGrid').innerHTML += `<div class="cam-box"><div class="cam-placeholder" style="background:#1e1a2d">👨‍🔧</div><div class="name-tag"><span class="mic-icon">🎤</span>Dika (QA)</div></div>`;
+        }, 3000);
+    </script>
+</body>
+
+</html>

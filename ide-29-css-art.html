@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎨 Lebaran CSS Art Challenge</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #ffb6b9;
+            color: #2c3e50;
+            min-height: 100vh
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: #fff;
+            border: 2px solid #2c3e50;
+            color: #2c3e50;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 700;
+            box-shadow: 4px 4px 0px #2c3e50;
+            transition: all 0.2s
+        }
+
+        .back-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px #2c3e50
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px 40px;
+            background: #fae3d9;
+            border-bottom: 4px solid #2c3e50
+        }
+
+        .hero h1 {
+            font-family: 'Space Mono', monospace;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            text-shadow: 4px 4px 0px #bbded6
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            font-weight: 600;
+            max-width: 600px;
+            margin: 0 auto 24px
+        }
+
+        .submit-btn {
+            padding: 14px 28px;
+            background: #8ac6d1;
+            color: #2c3e50;
+            border: 3px solid #2c3e50;
+            border-radius: 12px;
+            font-family: 'Space Mono', monospace;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 5px 5px 0px #2c3e50;
+            transition: all 0.2s
+        }
+
+        .submit-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 7px 7px 0px #2c3e50
+        }
+
+        .submit-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 3px 3px 0px #2c3e50
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px
+        }
+
+        .f-btn {
+            padding: 8px 16px;
+            background: #fff;
+            border: 2px solid #2c3e50;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 3px 3px 0px #2c3e50;
+            transition: all 0.2s
+        }
+
+        .f-btn.active {
+            background: #bbded6
+        }
+
+        .f-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0px #2c3e50
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px
+        }
+
+        .art-card {
+            background: #fff;
+            border: 3px solid #2c3e50;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 8px 8px 0px #2c3e50;
+            transition: transform 0.3s
+        }
+
+        .art-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 12px 12px 0px #2c3e50
+        }
+
+        .art-preview {
+            height: 250px;
+            background: #2c3e50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative
+        }
+
+        /* CSS Art Samples */
+        /* Moon */
+        .art-moon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            box-shadow: inset -20px 0 0 0 #f0d78c;
+            transform: rotate(-30deg)
+        }
+
+        /* Ketupat */
+        .art-ketupat {
+            width: 60px;
+            height: 60px;
+            background: #8ac6d1;
+            transform: rotate(45deg);
+            position: relative;
+            border: 4px solid #fff
+        }
+
+        .art-ketupat::before,
+        .art-ketupat::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 4px;
+            background: #fff
+        }
+
+        .art-ketupat::before {
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%)
+        }
+
+        .art-ketupat::after {
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            height: 100%;
+            width: 4px
+        }
+
+        /* Lantern */
+        .art-lantern {
+            width: 40px;
+            height: 60px;
+            background: linear-gradient(to right, #ffb6b9, #f7d9d9);
+            border-radius: 20px;
+            position: relative
+        }
+
+        .art-lantern::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 10px;
+            background: #f0d78c;
+            border-radius: 5px 5px 0 0
+        }
+
+        .art-lantern::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 10px;
+            background: #f0d78c;
+            border-radius: 0 0 5px 5px
+        }
+
+        .art-info {
+            padding: 20px;
+            border-top: 3px solid #2c3e50
+        }
+
+        .art-title {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px
+        }
+
+        .art-author {
+            font-size: 0.85rem;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .author-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #fae3d9;
+            border: 2px solid #2c3e50;
+            display: inline-block
+        }
+
+        .art-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 2px dashed #bbded6
+        }
+
+        .vote-btn {
+            background: transparent;
+            border: none;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem
+        }
+
+        .vote-btn:hover {
+            color: #ffb6b9
+        }
+
+        .view-code {
+            font-size: 0.8rem;
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 700;
+            border-bottom: 2px solid #2c3e50
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Back</a>
+    <header class="hero">
+        <h1>🎨 Lebaran CSS Art</h1>
+        <p>Pure CSS coding challenge! Create Eid-themed illustrations using only HTML and CSS. No images allowed.</p>
+        <button class="submit-btn" onclick="alert('Ini akan membuka modal form/CodePen embed untuk submit karya.')">📝
+            Submit Karya CSS-mu</button>
+    </header>
+    <div class="container">
+        <div class="filters">
+            <button class="f-btn active">🌟 Trending</button>
+            <button class="f-btn">🆕 Terbaru</button>
+            <button class="f-btn">🏆 Top Voted</button>
+        </div>
+
+        <div class="gallery">
+            <div class="art-card">
+                <div class="art-preview">
+                    <div class="art-ketupat"></div>
+                </div>
+                <div class="art-info">
+                    <div class="art-title">Minimalist Ketupat</div>
+                    <div class="art-author"><span class="author-avatar"></span> @css_ninja</div>
+                    <div class="art-footer">
+                        <button class="vote-btn" onclick="this.innerHTML='❤️ 125'">🤍 124</button>
+                        <a href="#" class="view-code">View Code &lt;/&gt;</a>
+                    </div>
+                </div>
+            </div>
+            <div class="art-card">
+                <div class="art-preview" style="background:#111">
+                    <div class="art-moon"></div>
+                </div>
+                <div class="art-info">
+                    <div class="art-title">Crescent Hilal</div>
+                    <div class="art-author"><span class="author-avatar" style="background:#8ac6d1"></span> @web_dev_101
+                    </div>
+                    <div class="art-footer">
+                        <button class="vote-btn" onclick="this.innerHTML='❤️ 98'">🤍 97</button>
+                        <a href="#" class="view-code">View Code &lt;/&gt;</a>
+                    </div>
+                </div>
+            </div>
+            <div class="art-card">
+                <div class="art-preview" style="background:#2b580c">
+                    <div class="art-lantern"></div>
+                </div>
+                <div class="art-info">
+                    <div class="art-title">Neon Lantern</div>
+                    <div class="art-author"><span class="author-avatar" style="background:#ffb6b9"></span>
+                        @creative_coder</div>
+                    <div class="art-footer">
+                        <button class="vote-btn" onclick="this.innerHTML='❤️ 215'">🤍 214</button>
+                        <a href="#" class="view-code">View Code &lt;/&gt;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

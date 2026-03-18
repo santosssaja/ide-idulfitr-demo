@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⏰ Konversi Waktu Takbiran & Sholat Ied Lintas Negara</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #fff;
+            min-height: 100vh
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px)
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            padding: 80px 20px 40px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05)
+        }
+
+        .hero h1 {
+            font-family: 'Fira Code', monospace;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: #f0d78c;
+            margin-bottom: 12px;
+            letter-spacing: -1px
+        }
+
+        .hero p {
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px 20px
+        }
+
+        .panel {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            backdrop-filter: blur(10px)
+        }
+
+        .p-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #f8fafc;
+            margin-bottom: 20px
+        }
+
+        /* Time Converter */
+        .conv-row {
+            display: flex;
+            align-items: stretch;
+            gap: 20px;
+            margin-bottom: 16px
+        }
+
+        @media(max-width:600px) {
+            .conv-row {
+                flex-direction: column
+            }
+        }
+
+        .c-box {
+            flex: 1;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            position: relative
+        }
+
+        .c-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            display: block
+        }
+
+        .c-loc {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #38bdf8
+        }
+
+        .c-time {
+            font-family: 'Fira Code', monospace;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #f0d78c;
+            margin-bottom: 4px
+        }
+
+        .c-date {
+            font-size: 0.85rem;
+            color: #8a8a8a
+        }
+
+        .c-diff {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 0.75rem;
+            background: rgba(56, 189, 248, 0.1);
+            color: #38bdf8;
+            padding: 4px 8px;
+            border-radius: 50px
+        }
+
+        .c-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #64748b
+        }
+
+        @media(max-width:600px) {
+            .c-arrow {
+                transform: rotate(90deg)
+            }
+        }
+
+        /* Forms */
+        .picker-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px
+        }
+
+        .p-input {
+            flex: 1;
+            position: relative
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            color: #8a8a8a;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px
+        }
+
+        select,
+        input[type="time"] {
+            width: 100%;
+            padding: 14px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            appearance: none
+        }
+
+        select:focus,
+        input:focus {
+            border-color: #38bdf8
+        }
+
+        /* Streaming Schedule */
+        .stream-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px
+        }
+
+        .s-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 16px;
+            border-radius: 12px
+        }
+
+        .s-badge {
+            background: #ef4444;
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            font-family: 'Fira Code', monospace;
+            text-align: center;
+            min-width: 80px
+        }
+
+        .s-badge.upcoming {
+            background: transparent;
+            border: 1px solid #38bdf8;
+            color: #38bdf8
+        }
+
+        .s-info {
+            flex: 1
+        }
+
+        .s-title {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 4px;
+            color: #f8fafc
+        }
+
+        .s-meta {
+            font-size: 0.8rem;
+            color: #8a8a8a
+        }
+
+        .btn {
+            padding: 8px 16px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s
+        }
+
+        .btn:hover {
+            background: #38bdf8;
+            color: #000;
+            border-color: #38bdf8
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+    <header class="hero">
+        <h1>⏰ TakbirLintasZaman.io</h1>
+        <p>Komparasi waktu Sholat Ied dan Takbiran antara kamu dan keluargamu di zona waktu yang berbeda.</p>
+    </header>
+    <div class="container">
+        <div class="panel">
+            <div class="p-title">🔄 Konversi Waktu Video Call Keluarga</div>
+
+            <div class="picker-group">
+                <div class="p-input"><label>Lokasimu Sekarang</label>
+                    <select id="loc1" onchange="upd()">
+                        <option value="0">🇬🇧 London (BST, GMT+1)</option>
+                        <option value="6">🇮🇩 Jakarta (WIB, GMT+7)</option>
+                        <option value="-4">🇺🇸 New York (EDT, GMT-4)</option>
+                    </select>
+                </div>
+                <div class="p-input"><label>Jam Berapa?</label>
+                    <input type="time" id="time1" value="09:00" onchange="upd()">
+                </div>
+                <div class="p-input"><label>Lokasi Keluarga (Tujuan)</label>
+                    <select id="loc2" onchange="upd()">
+                        <option value="6" selected>🇮🇩 Jakarta (WIB, GMT+7)</option>
+                        <option value="8">🇯🇵 Tokyo (JST, GMT+9)</option>
+                        <option value="2">🇸🇦 Makkah (AST, GMT+3)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="conv-row">
+                <div class="c-box">
+                    <div class="c-icon">🇬🇧</div>
+                    <div class="c-loc" id="n1">London</div>
+                    <div class="c-time" id="t1">09:00</div>
+                    <div class="c-date">Jumat, 20 Maret 2026</div>
+                </div>
+                <div class="c-arrow">➔</div>
+                <div class="c-box">
+                    <span class="c-diff" id="diffBlock">+6 Jam</span>
+                    <div class="c-icon">🇮🇩</div>
+                    <div class="c-loc" id="n2">Jakarta</div>
+                    <div class="c-time" id="t2">15:00</div>
+                    <div class="c-date">Jumat, 20 Maret 2026</div>
+                </div>
+            </div>
+
+            <div
+                style="background:rgba(56,189,248,0.1);border-left:4px solid #38bdf8;padding:12px;border-radius:4px;font-size:0.85rem;color:#cbd5e1;margin-top:16px">
+                💡 <strong>Rekomendasi VC:</strong> Hubungi keluargamu di Jakarta (15:00 WIB) setelah kamu selesai
+                sholat Ied di London (09:00 BST). Waktu yang pas sebelum ashar di Indonesia!
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="p-title">📺 Jadwal Live Streaming Istiqlal & Makkah</div>
+            <p style="font-size:0.85rem;color:#8a8a8a;margin-bottom:16px">Semua jadwal disesuaikan otomatis dengan zona
+                waktu lokasimu (<span id="curLZ" style="color:#f8fafc">London BST</span>).</p>
+
+            <div class="stream-list">
+                <div class="s-card">
+                    <div class="s-badge">LIVE</div>
+                    <div class="s-info">
+                        <div class="s-title">Takbiran Langsung dari Masjidil Haram, Makkah</div>
+                        <div class="s-meta">Berlangsung sejak 1 Jam lalu</div>
+                    </div>
+                    <button class="btn">Tonton</button>
+                </div>
+                <div class="s-card">
+                    <div class="s-badge upcoming" id="sch1">01:00 AM</div>
+                    <div class="s-info">
+                        <div class="s-title">Sholat Idul Fitri 1447 H - Masjid Istiqlal Jakarta</div>
+                        <div class="s-meta">Besok (Waktu Lokalmu) • Via YouTube Kemenag</div>
+                    </div>
+                    <button class="btn">Set Alarm 🔔</button>
+                </div>
+                <div class="s-card">
+                    <div class="s-badge upcoming" id="sch2">04:30 AM</div>
+                    <div class="s-info">
+                        <div class="s-title">Khutbah Idul Fitri - Masjid Nabawi Madinah</div>
+                        <div class="s-meta">Besok (Waktu Lokalmu) • Via Saudi Quran TV</div>
+                    </div>
+                    <button class="btn">Set Alarm 🔔</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function upd() {
+            const t = document.getElementById('time1').value;
+            const l1 = document.getElementById('loc1'); const v1 = parseInt(l1.value);
+            const l2 = document.getElementById('loc2'); const v2 = parseInt(l2.value);
+
+            document.getElementById('n1').innerText = l1.options[l1.selectedIndex].text.split(' ')[1];
+            document.getElementById('n2').innerText = l2.options[l2.selectedIndex].text.split(' ')[1];
+
+            document.getElementById('t1').innerText = t;
+
+            const [h, m] = t.split(':');
+            let h2 = parseInt(h) + (v2 - v1);
+            if (h2 >= 24) h2 -= 24;
+            if (h2 < 0) h2 += 24;
+
+            document.getElementById('t2').innerText = String(h2).padStart(2, '0') + ':' + m;
+
+            const diff = v2 - v1;
+            document.getElementById('diffBlock').innerText = diff >= 0 ? '+' + diff + ' Jam' : diff + ' Jam';
+            document.getElementById('curLZ').innerText = l1.options[l1.selectedIndex].text.split(' ')[1];
+
+            // adjust schedule relative to l1
+            let ist = 7 + (v1 - 6); if (ist < 0) ist += 24; if (ist >= 24) ist -= 24;
+            document.getElementById('sch1').innerText = String(ist).padStart(2, '0') + ':00';
+            let mak = 6 + (v1 - 2); if (mak < 0) mak += 24; if (mak >= 24) mak -= 24;
+            document.getElementById('sch2').innerText = String(mak).padStart(2, '0') + ':30';
+        }
+        upd();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌙 Koleksi Website Idul Fitri — 50 Ide Terpukau</title>
+    <meta name="description"
+        content="Kumpulan 50 ide website bertema Idul Fitri yang memukau, mulai dari kartu ucapan digital hingga pengalaman 3D imersif.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0f1a;
+            --bg-card: rgba(255, 255, 255, 0.04);
+            --gold: #d4a44c;
+            --gold-light: #f0d78c;
+            --green: #1b8a5a;
+            --green-light: #2dd4a0;
+            --purple: #7c3aed;
+            --text: #e8e6e3;
+            --text-dim: #8a8a8a;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg-dark);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Stars background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle var(--dur) ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% {
+                opacity: 0.2;
+                transform: scale(0.8);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            font-size: 1.2rem;
+            opacity: 0.15;
+            animation: floatUp var(--dur) linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.15;
+            }
+
+            90% {
+                opacity: 0.15;
+            }
+
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Header */
+        .hero {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 80px 20px 40px;
+            background: linear-gradient(180deg, rgba(212, 164, 76, 0.08) 0%, transparent 100%);
+        }
+
+        .hero-moon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+
+        .hero-moon::before {
+            content: '🌙';
+            font-size: 80px;
+            display: block;
+            animation: moonGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes moonGlow {
+            0% {
+                filter: drop-shadow(0 0 20px rgba(212, 164, 76, 0.3));
+                transform: scale(1) rotate(-5deg);
+            }
+
+            100% {
+                filter: drop-shadow(0 0 40px rgba(212, 164, 76, 0.6));
+                transform: scale(1.05) rotate(5deg);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--green-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .hero .badge {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 8px 24px;
+            background: linear-gradient(135deg, var(--gold), #b8860b);
+            color: #000;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        /* Filter */
+        .filter-bar {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 20px;
+            max-width: 900px;
+            margin: 0 auto 20px;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-dim);
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--gold), #b8860b);
+            color: #000;
+            border-color: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(212, 164, 76, 0.3);
+        }
+
+        /* Grid */
+        .grid-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .category-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--gold-light);
+            margin: 40px 0 20px;
+            padding-left: 15px;
+            border-left: 3px solid var(--gold);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--green-light), var(--purple));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(212, 164, 76, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(212, 164, 76, 0.1);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            padding: 24px 24px 0;
+            display: block;
+        }
+
+        .card-body {
+            padding: 16px 24px 24px;
+        }
+
+        .card-num {
+            font-size: 0.7rem;
+            color: var(--gold);
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 8px 0;
+            line-height: 1.3;
+        }
+
+        .card-desc {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            line-height: 1.5;
+        }
+
+        .card-wow {
+            margin-top: 12px;
+            padding: 8px 12px;
+            background: rgba(212, 164, 76, 0.08);
+            border-radius: 8px;
+            font-size: 0.8rem;
+            color: var(--gold-light);
+            border-left: 2px solid var(--gold);
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .tag {
+            font-size: 0.7rem;
+            padding: 3px 10px;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-dim);
+        }
+
+        /* Footer */
+        .footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            margin-top: 60px;
+        }
+
+        .footer .arabic {
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 50px 20px 30px;
+            }
+        }
+
+        /* Scroll reveal */
+        .card {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="stars" id="stars"></div>
+    <div class="particles" id="particles"></div>
+
+    <header class="hero">
+        <div class="hero-moon"></div>
+        <h1>Koleksi Website<br>Idul Fitri</h1>
+        <p>50 ide website bertema Hari Raya yang memukau — dari kartu ucapan digital hingga pengalaman 3D imersif</p>
+        <span class="badge">✨ 50 HALAMAN INTERAKTIF</span>
+    </header>
+
+    <nav class="filter-bar">
+        <button class="filter-btn active" data-filter="all">Semua</button>
+        <button class="filter-btn" data-filter="umum">🌟 Umum</button>
+        <button class="filter-btn" data-filter="keluarga">👨‍👩‍👧‍👦 Keluarga</button>
+        <button class="filter-btn" data-filter="anak">🧒 Anak & Remaja</button>
+        <button class="filter-btn" data-filter="bisnis">🏪 Bisnis</button>
+        <button class="filter-btn" data-filter="instansi">🏢 Instansi</button>
+        <button class="filter-btn" data-filter="developer">💻 Developer</button>
+        <button class="filter-btn" data-filter="kreator">🎨 Kreator</button>
+        <button class="filter-btn" data-filter="masjid">🕌 Masjid</button>
+        <button class="filter-btn" data-filter="diaspora">🌍 Diaspora</button>
+        <button class="filter-btn" data-filter="eksperimental">🚀 Eksperimental</button>
+    </nav>
+
+    <main class="grid-container" id="main">
+        <!-- Ide Umum -->
+        <h2 class="category-title" data-cat="umum">🌟 Ide Umum</h2>
+        <div class="grid" data-cat="umum">
+            <a href="ide-01-kartu-ucapan.html" class="card" data-category="umum">
+                <span class="card-icon">💌</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #01</span>
+                    <h3 class="card-title">Kartu Ucapan Digital Interaktif</h3>
+                    <p class="card-desc">Generate kartu ucapan cantik yang bisa di-share via WhatsApp dengan animasi
+                        confetti & ketupat.</p>
+                    <div class="card-wow">✨ Wow: Suara takbir lembut sebagai background</div>
+                    <div class="card-tags"><span class="tag">Animasi</span><span class="tag">Share</span><span
+                            class="tag">Template</span></div>
+                </div>
+            </a>
+            <a href="ide-02-countdown.html" class="card" data-category="umum">
+                <span class="card-icon">⏳</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #02</span>
+                    <h3 class="card-title">Hitung Mundur Menuju Lebaran</h3>
+                    <p class="card-desc">Countdown timer elegan dengan animasi partikel & kembang api saat waktu habis.
+                    </p>
+                    <div class="card-wow">✨ Wow: Kembang api otomatis saat countdown 0</div>
+                    <div class="card-tags"><span class="tag">Timer</span><span class="tag">Animasi</span><span
+                            class="tag">Festive</span></div>
+                </div>
+            </a>
+            <a href="ide-03-galeri-ucapan.html" class="card" data-category="umum">
+                <span class="card-icon">🗣️</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #03</span>
+                    <h3 class="card-title">Galeri Ucapan Multi-Bahasa</h3>
+                    <p class="card-desc">Ucapan Lebaran dalam berbagai bahasa daerah dengan tipografi indah & parallax
+                        scroll.</p>
+                    <div class="card-wow">✨ Wow: Ilustrasi khas tiap daerah Indonesia</div>
+                    <div class="card-tags"><span class="tag">Budaya</span><span class="tag">Parallax</span><span
+                            class="tag">Nusantara</span></div>
+                </div>
+            </a>
+            <a href="ide-04-mohon-maaf.html" class="card" data-category="umum">
+                <span class="card-icon">🤲</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #04</span>
+                    <h3 class="card-title">Landing Page Mohon Maaf Lahir & Batin</h3>
+                    <p class="card-desc">One-page scroll storytelling dengan pesan personal yang bisa di-customize.</p>
+                    <div class="card-wow">✨ Wow: Dark/light mode otomatis berdasarkan waktu</div>
+                    <div class="card-tags"><span class="tag">Storytelling</span><span class="tag">Personal</span><span
+                            class="tag">Share</span></div>
+                </div>
+            </a>
+            <a href="ide-05-resep-lebaran.html" class="card" data-category="umum">
+                <span class="card-icon">🍽️</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #05</span>
+                    <h3 class="card-title">Resep Khas Lebaran</h3>
+                    <p class="card-desc">Koleksi resep masakan & kue khas Lebaran dengan desain buku digital watercolor.
+                    </p>
+                    <div class="card-wow">✨ Wow: Animasi step-by-step memasak</div>
+                    <div class="card-tags"><span class="tag">Kuliner</span><span class="tag">Interaktif</span><span
+                            class="tag">Checklist</span></div>
+                </div>
+            </a>
+            <a href="ide-06-peta-mudik.html" class="card" data-category="umum">
+                <span class="card-icon">🗺️</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #06</span>
+                    <h3 class="card-title">Peta Mudik Interaktif</h3>
+                    <p class="card-desc">Peta Indonesia interaktif dengan rute mudik, rest area, tips perjalanan &
+                        estimasi waktu.</p>
+                    <div class="card-wow">✨ Wow: Animasi kendaraan bergerak di rute</div>
+                    <div class="card-tags"><span class="tag">Peta</span><span class="tag">Interaktif</span><span
+                            class="tag">Informasi</span></div>
+                </div>
+            </a>
+            <a href="ide-07-kalkulator-zakat.html" class="card" data-category="umum">
+                <span class="card-icon">🧮</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #07</span>
+                    <h3 class="card-title">Kalkulator Zakat Fitrah & Mal</h3>
+                    <p class="card-desc">Kalkulator interaktif dengan UI modern, harga beras terkini & panduan
+                        penyaluran.</p>
+                    <div class="card-wow">✨ Wow: Infografis dampak zakat animasi</div>
+                    <div class="card-tags"><span class="tag">Tools</span><span class="tag">Kalkulator</span><span
+                            class="tag">Edukasi</span></div>
+                </div>
+            </a>
+            <a href="ide-08-quiz-trivia.html" class="card" data-category="umum">
+                <span class="card-icon">🧠</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #08</span>
+                    <h3 class="card-title">Quiz & Trivia Ramadan–Lebaran</h3>
+                    <p class="card-desc">Kuis interaktif seputar Ramadan & Idul Fitri dengan leaderboard & fakta
+                        menarik.</p>
+                    <div class="card-wow">✨ Wow: Animasi reward ketupat setiap jawaban benar</div>
+                    <div class="card-tags"><span class="tag">Game</span><span class="tag">Edukasi</span><span
+                            class="tag">Social</span></div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Keluarga & Komunitas -->
+        <h2 class="category-title" data-cat="keluarga">👨‍👩‍👧‍👦 Keluarga & Komunitas</h2>
+        <div class="grid" data-cat="keluarga">
+            <a href="ide-09-family-reunion.html" class="card" data-category="keluarga">
+                <span class="card-icon">👪</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #09</span>
+                    <h3 class="card-title">Family Reunion Planner</h3>
+                    <p class="card-desc">Platform koordinasi silaturahmi keluarga besar dengan RSVP, gallery, & jadwal
+                        acara.</p>
+                    <div class="card-wow">✨ Wow: Family tree interaktif</div>
+                    <div class="card-tags"><span class="tag">Keluarga</span><span class="tag">Planner</span><span
+                            class="tag">RSVP</span></div>
+                </div>
+            </a>
+            <a href="ide-10-memory-wall.html" class="card" data-category="keluarga">
+                <span class="card-icon">📸</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #10</span>
+                    <h3 class="card-title">Memory Wall Keluarga</h3>
+                    <p class="card-desc">Wall digital tempat keluarga posting foto & cerita Lebaran tahun-tahun
+                        sebelumnya.</p>
+                    <div class="card-wow">✨ Wow: Efek buka album foto flip halaman</div>
+                    <div class="card-tags"><span class="tag">Kenangan</span><span class="tag">Foto</span><span
+                            class="tag">Timeline</span></div>
+                </div>
+            </a>
+            <a href="ide-11-arisan-thr.html" class="card" data-category="keluarga">
+                <span class="card-icon">💰</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #11</span>
+                    <h3 class="card-title">Arisan & THR Tracker</h3>
+                    <p class="card-desc">Pencatatan arisan keluarga/RT digital & tracker pembagian THR untuk anak-anak.
+                    </p>
+                    <div class="card-wow">✨ Wow: Animasi amplop THR virtual</div>
+                    <div class="card-tags"><span class="tag">Keuangan</span><span class="tag">Tracker</span><span
+                            class="tag">THR</span></div>
+                </div>
+            </a>
+            <a href="ide-12-buku-tamu.html" class="card" data-category="keluarga">
+                <span class="card-icon">📋</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #12</span>
+                    <h3 class="card-title">Buku Tamu Digital Lebaran</h3>
+                    <p class="card-desc">Buku tamu digital dengan QR code — tamu scan, isi pesan, upload selfie.</p>
+                    <div class="card-wow">✨ Wow: Peta asal kota tamu otomatis</div>
+                    <div class="card-tags"><span class="tag">QR Code</span><span class="tag">Interaktif</span><span
+                            class="tag">Open House</span></div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Anak-anak & Remaja -->
+        <h2 class="category-title" data-cat="anak">🧒 Anak-anak & Remaja</h2>
+        <div class="grid" data-cat="anak">
+            <a href="ide-13-ketupat-game.html" class="card" data-category="anak">
+                <span class="card-icon">🎮</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #13</span>
+                    <h3 class="card-title">Game Ketupat Collector</h3>
+                    <p class="card-desc">Mini game browser: tangkap ketupat jatuh dari langit, kumpulkan skor tertinggi!
+                    </p>
+                    <div class="card-wow">✨ Wow: Avatar custom baju koko/kebaya</div>
+                    <div class="card-tags"><span class="tag">Game</span><span class="tag">Fun</span><span
+                            class="tag">Anak-anak</span></div>
+                </div>
+            </a>
+            <a href="ide-14-mewarnai.html" class="card" data-category="anak">
+                <span class="card-icon">🎨</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #14</span>
+                    <h3 class="card-title">Mewarnai Digital Lebaran</h3>
+                    <p class="card-desc">Canvas digital untuk mewarnai gambar bertema Lebaran: masjid, ketupat, bedug.
+                    </p>
+                    <div class="card-wow">✨ Wow: Gambar "hidup" setelah diwarnai</div>
+                    <div class="card-tags"><span class="tag">Kreatif</span><span class="tag">Canvas</span><span
+                            class="tag">Anak-anak</span></div>
+                </div>
+            </a>
+            <a href="ide-15-cerita-interaktif.html" class="card" data-category="anak">
+                <span class="card-icon">📖</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #15</span>
+                    <h3 class="card-title">Cerita Interaktif Ramadan</h3>
+                    <p class="card-desc">Choose-your-own-adventure tentang perjalanan Ramadan hingga Lebaran.</p>
+                    <div class="card-wow">✨ Wow: Narasi suara text-to-speech</div>
+                    <div class="card-tags"><span class="tag">Cerita</span><span class="tag">Edukatif</span><span
+                            class="tag">Interaktif</span></div>
+                </div>
+            </a>
+            <a href="ide-16-stiker-ar.html" class="card" data-category="anak">
+                <span class="card-icon">🤳</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #16</span>
+                    <h3 class="card-title">Stiker & Filter AR Lebaran</h3>
+                    <p class="card-desc">Stiker digital & bingkai foto untuk selfie Lebaran yang bisa di-download
+                        gratis.</p>
+                    <div class="card-wow">✨ Wow: Face filter real-time via webcam</div>
+                    <div class="card-tags"><span class="tag">AR</span><span class="tag">Gen Z</span><span
+                            class="tag">Filter</span></div>
+                </div>
+            </a>
+            <a href="ide-17-playlist-generator.html" class="card" data-category="anak">
+                <span class="card-icon">🎵</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #17</span>
+                    <h3 class="card-title">Playlist Generator Lebaran</h3>
+                    <p class="card-desc">Generate playlist lagu Lebaran berdasarkan mood — nostalgia, religi, modern.
+                    </p>
+                    <div class="card-wow">✨ Wow: Visualizer audio bertema islami</div>
+                    <div class="card-tags"><span class="tag">Musik</span><span class="tag">Generator</span><span
+                            class="tag">Spotify</span></div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Bisnis & UMKM -->
+        <h2 class="category-title" data-cat="bisnis">🏪 Bisnis & UMKM</h2>
+        <div class="grid" data-cat="bisnis">
+            <a href="ide-18-promo-lebaran.html" class="card" data-category="bisnis">
+                <span class="card-icon">🏷️</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #18</span>
+                    <h3 class="card-title">Landing Page Promo Lebaran</h3>
+                    <p class="card-desc">Template promo spesial Lebaran untuk UMKM dengan countdown flash sale.</p>
+                    <div class="card-wow">✨ Wow: Animasi "buka hadiah" reveal diskon</div>
+                    <div class="card-tags"><span class="tag">Promo</span><span class="tag">UMKM</span><span
+                            class="tag">Sale</span></div>
+                </div>
+            </a>
+            <a href="ide-19-hampers-configurator.html" class="card" data-category="bisnis">
+                <span class="card-icon">🎁</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #19</span>
+                    <h3 class="card-title">Hampers & Parcel Configurator</h3>
+                    <p class="card-desc">Custom hampers Lebaran dengan drag & drop item, preview & kalkulasi harga
+                        otomatis.</p>
+                    <div class="card-wow">✨ Wow: Visualisasi parcel 3D 360°</div>
+                    <div class="card-tags"><span class="tag">E-commerce</span><span class="tag">Custom</span><span
+                            class="tag">3D</span></div>
+                </div>
+            </a>
+            <a href="ide-20-katalog-baju.html" class="card" data-category="bisnis">
+                <span class="card-icon">👗</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #20</span>
+                    <h3 class="card-title">Katalog Baju Lebaran Virtual</h3>
+                    <p class="card-desc">Lookbook digital koleksi baju Lebaran dengan filter & link pembelian langsung.
+                    </p>
+                    <div class="card-wow">✨ Wow: Runway show animasi model 2D</div>
+                    <div class="card-tags"><span class="tag">Fashion</span><span class="tag">Katalog</span><span
+                            class="tag">Lookbook</span></div>
+                </div>
+            </a>
+            <a href="ide-21-gift-card.html" class="card" data-category="bisnis">
+                <span class="card-icon">🎫</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #21</span>
+                    <h3 class="card-title">Gift Card & Voucher Generator</h3>
+                    <p class="card-desc">Buat voucher digital bertema Lebaran yang bisa di-customize & kirim via
+                        WhatsApp.</p>
+                    <div class="card-wow">✨ Wow: Animasi amplop terbuka</div>
+                    <div class="card-tags"><span class="tag">Voucher</span><span class="tag">Custom</span><span
+                            class="tag">QR</span></div>
+                </div>
+            </a>
+            <a href="ide-22-dashboard-bisnis.html" class="card" data-category="bisnis">
+                <span class="card-icon">📊</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #22</span>
+                    <h3 class="card-title">Dashboard Performa Bisnis Ramadan</h3>
+                    <p class="card-desc">Dashboard analitik penjualan Ramadan dengan insight produk terlaris & prediksi
+                        stok.</p>
+                    <div class="card-wow">✨ Wow: Visualisasi data bertema Lebaran</div>
+                    <div class="card-tags"><span class="tag">Dashboard</span><span class="tag">Analitik</span><span
+                            class="tag">Grafik</span></div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Instansi & Organisasi -->
+        <h2 class="category-title" data-cat="instansi">🏢 Instansi & Organisasi</h2>
+        <div class="grid" data-cat="instansi">
+            <a href="ide-23-greeting-board.html" class="card" data-category="instansi">
+                <span class="card-icon">💬</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #23</span>
+                    <h3 class="card-title">Internal Greeting Board</h3>
+                    <p class="card-desc">Platform internal karyawan saling kirim ucapan dengan voting terbaik.</p>
+                    <div class="card-wow">✨ Wow: Pohon silaturahmi yang tumbuh</div>
+                    <div class="card-tags"><span class="tag">Internal</span><span class="tag">Board</span><span
+                            class="tag">Voting</span></div>
+                </div>
+            </a>
+            <a href="ide-24-info-libur.html" class="card" data-category="instansi">
+                <span class="card-icon">📅</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #24</span>
+                    <h3 class="card-title">Info Libur & Cuti Bersama</h3>
+                    <p class="card-desc">Kalender interaktif jadwal libur & cuti bersama Lebaran dengan countdown.</p>
+                    <div class="card-wow">✨ Wow: Auto-sync ke Google Calendar</div>
+                    <div class="card-tags"><span class="tag">Kalender</span><span class="tag">Info</span><span
+                            class="tag">Resmi</span></div>
+                </div>
+            </a>
+            <a href="ide-25-csr-donasi.html" class="card" data-category="instansi">
+                <span class="card-icon">❤️</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #25</span>
+                    <h3 class="card-title">CSR & Donasi Ramadan Tracker</h3>
+                    <p class="card-desc">Halaman transparansi CSR dengan progress bar donasi real-time.</p>
+                    <div class="card-wow">✨ Wow: Infografis animasi dampak donasi</div>
+                    <div class="card-tags"><span class="tag">CSR</span><span class="tag">Donasi</span><span
+                            class="tag">Transparansi</span></div>
+                </div>
+            </a>
+            <a href="ide-26-halal-bihalal.html" class="card" data-category="instansi">
+                <span class="card-icon">🤝</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #26</span>
+                    <h3 class="card-title">Virtual Halal Bi Halal</h3>
+                    <p class="card-desc">Platform acara halal bi halal virtual dengan agenda, kirim salam, & photo
+                        booth.</p>
+                    <div class="card-wow">✨ Wow: Confetti saat acara dimulai</div>
+                    <div class="card-tags"><span class="tag">Virtual</span><span class="tag">Event</span><span
+                            class="tag">Photo Booth</span></div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Developer & Tech -->
+        <h2 class="category-title" data-cat="developer">💻 Developer & Tech Enthusiast</h2>
+        <div class="grid" data-cat="developer">
+            <a href="ide-27-component-library.html" class="card" data-category="developer">
+                <span class="card-icon">📦</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #27</span>
+                    <h3 class="card-title">Lebaran Component Library</h3>
+                    <p class="card-desc">Koleksi komponen web bertema Lebaran — animasi CSS, ketupat, lentera.</p>
+                    <div class="card-wow">✨ Wow: Playground interaktif customize</div>
+                    <div class="card-tags"><span class="tag">Open Source</span><span class="tag">CSS</span><span
+                            class="tag">Components</span></div>
+                </div>
+            </a>
+            <a href="ide-28-api-ucapan.html" class="card" data-category="developer">
+                <span class="card-icon">🔌</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #28</span>
+                    <h3 class="card-title">API Ucapan Lebaran</h3>
+                    <p class="card-desc">REST API publik yang mengembalikan ucapan Lebaran random dengan Swagger UI.</p>
+                    <div class="card-wow">✨ Wow: Webhook auto-kirim ke Slack/Discord</div>
+                    <div class="card-tags"><span class="tag">API</span><span class="tag">REST</span><span
+                            class="tag">Swagger</span></div>
+                </div>
+            </a>
+            <a href="ide-29-css-art.html" class="card" data-category="developer">
+                <span class="card-icon">🎨</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #29</span>
+                    <h3 class="card-title">CSS Art Challenge Lebaran</h3>
+                    <p class="card-desc">Gallery karya CSS art bertema Lebaran dari komunitas developer.</p>
+                    <div class="card-wow">✨ Wow: Animasi showcase pemenang di hero</div>
+                    <div class="card-tags"><span class="tag">CSS Art</span><span class="tag">Challenge</span><span
+                            class="tag">CodePen</span></div>
+                </div>
+            </a>
+            <a href="ide-30-terminal-greeter.html" class="card" data-category="developer">
+                <span class="card-icon">💻</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #30</span>
+                    <h3 class="card-title">Terminal Lebaran Greeter</h3>
+                    <p class="card-desc">Website simulasi terminal — ketik command, muncul ASCII art bertema Lebaran.
+                    </p>
+                    <div class="card-wow">✨ Wow: Matrix rain dengan simbol bulan-bintang</div>
+                    <div class="card-tags"><span class="tag">Terminal</span><span class="tag">ASCII</span><span
+                            class="tag">Easter Egg</span></div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Kreator Konten -->
+        <h2 class="category-title" data-cat="kreator">🎨 Kreator Konten & Media Sosial</h2>
+        <div class="grid" data-cat="kreator">
+            <a href="ide-31-template-socmed.html" class="card" data-category="kreator">
+                <span class="card-icon">📱</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #31</span>
+                    <h3 class="card-title">Template Social Media Lebaran</h3>
+                    <p class="card-desc">Koleksi template post Instagram, story, Facebook — edit langsung di browser.
+                    </p>
+                    <div class="card-wow">✨ Wow: AI-powered caption suggestion</div>
+                    <div class="card-tags"><span class="tag">Template</span><span class="tag">Social Media</span><span
+                            class="tag">Export</span></div>
+                </div>
+            </a>
+            <a href="ide-32-hashtag-generator.html" class="card" data-category="kreator">
+                <span class="card-icon">#️⃣</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #32</span>
+                    <h3 class="card-title">Hashtag & Caption Generator</h3>
+                    <p class="card-desc">Generate hashtag & caption Lebaran optimal untuk berbagai platform sosmed.</p>
+                    <div class="card-wow">✨ Wow: Trend analysis hashtag real-time</div>
+                    <div class="card-tags"><span class="tag">Hashtag</span><span class="tag">Caption</span><span
+                            class="tag">Generator</span></div>
+                </div>
+            </a>
+            <a href="ide-33-video-greeting.html" class="card" data-category="kreator">
+                <span class="card-icon">🎬</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #33</span>
+                    <h3 class="card-title">Video Greeting Maker</h3>
+                    <p class="card-desc">Buat video ucapan 15–30 detik langsung di browser dengan template & musik.</p>
+                    <div class="card-wow">✨ Wow: Text-to-speech narasi otomatis</div>
+                    <div class="card-tags"><span class="tag">Video</span><span class="tag">Maker</span><span
+                            class="tag">TTS</span></div>
+                </div>
+            </a>
+            <a href="ide-34-meme-generator.html" class="card" data-category="kreator">
+                <span class="card-icon">😂</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #34</span>
+                    <h3 class="card-title">Meme Generator Lebaran</h3>
+                    <p class="card-desc">Template meme bertema Lebaran yang relatable — drag & drop, share ke sosmed.
+                    </p>
+                    <div class="card-wow">✨ Wow: AI meme caption generator</div>
+                    <div class="card-tags"><span class="tag">Meme</span><span class="tag">Humor</span><span
+                            class="tag">Generator</span></div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Masjid & Keagamaan -->
+        <h2 class="category-title" data-cat="masjid">🕌 Masjid & Lembaga Keagamaan</h2>
+        <div class="grid" data-cat="masjid">
+            <a href="ide-35-jadwal-sholat.html" class="card" data-category="masjid">
+                <span class="card-icon">🕌</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #35</span>
+                    <h3 class="card-title">Jadwal Sholat Ied & Info Masjid</h3>
+                    <p class="card-desc">Jadwal sholat Ied berdasarkan lokasi, peta masjid terdekat, & streaming
+                        khotbah.</p>
+                    <div class="card-wow">✨ Wow: Notifikasi reminder H-1 sholat Ied</div>
+                    <div class="card-tags"><span class="tag">Sholat</span><span class="tag">Masjid</span><span
+                            class="tag">Lokasi</span></div>
+                </div>
+            </a>
+            <a href="ide-36-platform-zakat.html" class="card" data-category="masjid">
+                <span class="card-icon">💎</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #36</span>
+                    <h3 class="card-title">Platform Pengumpulan Zakat</h3>
+                    <p class="card-desc">Sistem pendataan muzakki, kalkulasi & tracking distribusi zakat ke mustahik.
+                    </p>
+                    <div class="card-wow">✨ Wow: Dashboard visual distribusi di peta</div>
+                    <div class="card-tags"><span class="tag">Zakat</span><span class="tag">Platform</span><span
+                            class="tag">Transparan</span></div>
+                </div>
+            </a>
+            <a href="ide-37-perpustakaan-khutbah.html" class="card" data-category="masjid">
+                <span class="card-icon">📚</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #37</span>
+                    <h3 class="card-title">Perpustakaan Khutbah & Ceramah</h3>
+                    <p class="card-desc">Koleksi teks khutbah Idul Fitri, audio/video ceramah dari berbagai ulama.</p>
+                    <div class="card-wow">✨ Wow: "Khutbah of the Day" otomatis</div>
+                    <div class="card-tags"><span class="tag">Khutbah</span><span class="tag">Audio</span><span
+                            class="tag">Bookmark</span></div>
+                </div>
+            </a>
+            <a href="ide-38-kalender-amaliyah.html" class="card" data-category="masjid">
+                <span class="card-icon">✅</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #38</span>
+                    <h3 class="card-title">Kalender Amaliyah Ramadan</h3>
+                    <p class="card-desc">Checklist ibadah harian dengan tracker sholat, tadarus, sedekah & gamifikasi.
+                    </p>
+                    <div class="card-wow">✨ Wow: Badge & level untuk konsistensi</div>
+                    <div class="card-tags"><span class="tag">Checklist</span><span class="tag">Ibadah</span><span
+                            class="tag">Gamifikasi</span></div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Diaspora -->
+        <h2 class="category-title" data-cat="diaspora">🌍 Diaspora / Muslim di Luar Negeri</h2>
+        <div class="grid" data-cat="diaspora">
+            <a href="ide-39-virtual-gathering.html" class="card" data-category="diaspora">
+                <span class="card-icon">🌐</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #39</span>
+                    <h3 class="card-title">"Lebaran dari Jauh" — Virtual Gathering</h3>
+                    <p class="card-desc">Platform untuk perantau: video call, shared album, pesan untuk keluarga di
+                        kampung.</p>
+                    <div class="card-wow">✨ Wow: Virtual sungkem rekam video</div>
+                    <div class="card-tags"><span class="tag">Perantauan</span><span class="tag">Virtual</span><span
+                            class="tag">Video Call</span></div>
+                </div>
+            </a>
+            <a href="ide-40-peta-komunitas.html" class="card" data-category="diaspora">
+                <span class="card-icon">📍</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #40</span>
+                    <h3 class="card-title">Peta Komunitas Muslim Dunia</h3>
+                    <p class="card-desc">Peta interaktif komunitas Muslim di berbagai negara dengan info acara sholat
+                        Ied.</p>
+                    <div class="card-wow">✨ Wow: Stories dari Muslim di berbagai negara</div>
+                    <div class="card-tags"><span class="tag">Global</span><span class="tag">Peta</span><span
+                            class="tag">Komunitas</span></div>
+                </div>
+            </a>
+            <a href="ide-41-nostalgia-kampung.html" class="card" data-category="diaspora">
+                <span class="card-icon">🏡</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #41</span>
+                    <h3 class="card-title">Nostalgia Kampung Halaman</h3>
+                    <p class="card-desc">Upload foto kampung halaman, cerita rindu, peta asal dengan musik daerah.</p>
+                    <div class="card-wow">✨ Wow: Animasi "perjalanan pulang" scroll</div>
+                    <div class="card-tags"><span class="tag">Nostalgia</span><span class="tag">Kampung</span><span
+                            class="tag">Sinematik</span></div>
+                </div>
+            </a>
+            <a href="ide-42-care-package.html" class="card" data-category="diaspora">
+                <span class="card-icon">📦</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #42</span>
+                    <h3 class="card-title">Care Package Internasional</h3>
+                    <p class="card-desc">Platform kirim parcel khas Indonesia ke/dari luar negeri dengan tracking.</p>
+                    <div class="card-wow">✨ Wow: Virtual unboxing experience</div>
+                    <div class="card-tags"><span class="tag">Parcel</span><span class="tag">Internasional</span><span
+                            class="tag">Tracking</span></div>
+                </div>
+            </a>
+            <a href="ide-51-world-map.html" class="card" data-category="diaspora">
+                <span class="card-icon">🌍</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #51</span>
+                    <h3 class="card-title">Koneksi Lebaran Diaspora</h3>
+                    <p class="card-desc">Peta interaktif melihat ucapan perayaan Idul Fitri dari WNI di seluruh dunia.</p>
+                    <div class="card-wow">✨ Wow: Garis koneksi SVG animasi antar negara</div>
+                    <div class="card-tags"><span class="tag">Peta</span><span class="tag">Global</span><span class="tag">WNI</span></div>
+                </div>
+            </a>
+            <a href="ide-52-resep-global.html" class="card" data-category="diaspora">
+                <span class="card-icon">🍲</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #52</span>
+                    <h3 class="card-title">Cita Rasa Lebaran Lintas Benua</h3>
+                    <p class="card-desc">Jelajahi hidangan khas Idul Fitri dari berbagai negara di seluruh dunia.</p>
+                    <div class="card-wow">✨ Wow: Filter hidangan berdasarkan wilayah benua</div>
+                    <div class="card-tags"><span class="tag">Kuliner</span><span class="tag">Resep</span><span class="tag">Global</span></div>
+                </div>
+            </a>
+            <a href="ide-53-komunitas-diaspora.html" class="card" data-category="diaspora">
+                <span class="card-icon">💬</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #53</span>
+                    <h3 class="card-title">Forum Komunitas Diaspora</h3>
+                    <p class="card-desc">Forum bantuan, info loker, tempat sewa, dan info Lebaran WNI di luar negeri.</p>
+                    <div class="card-wow">✨ Wow: Kategori dan tag topik yang terstruktur</div>
+                    <div class="card-tags"><span class="tag">Forum</span><span class="tag">Diskusi</span><span class="tag">Komunitas</span></div>
+                </div>
+            </a>
+            <a href="ide-54-konversi-waktu.html" class="card" data-category="diaspora">
+                <span class="card-icon">⏰</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #54</span>
+                    <h3 class="card-title">Konversi Waktu Takbiran</h3>
+                    <p class="card-desc">Komparasi jadwal Sholat Ied dan Takbiran antara Anda dan keluarga di zona waktu berbeda.</p>
+                    <div class="card-wow">✨ Wow: Otomatis hitung beda waktu dan rekomendasi VC</div>
+                    <div class="card-tags"><span class="tag">Waktu</span><span class="tag">Tools</span><span class="tag">Lintas Waktu</span></div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Eksperimental -->
+        <h2 class="category-title" data-cat="eksperimental">🚀 Eksperimental & Wow Factor</h2>
+        <div class="grid" data-cat="eksperimental">
+            <a href="ide-43-3d-experience.html" class="card" data-category="eksperimental">
+                <span class="card-icon">🏘️</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #43</span>
+                    <h3 class="card-title">Lebaran in 3D — WebGL Experience</h3>
+                    <p class="card-desc">Website full 3D: explore kampung, masjid, pasar Lebaran virtual secara imersif.
+                    </p>
+                    <div class="card-wow">✨ Wow: Ketuk pintu rumah → dapat ucapan</div>
+                    <div class="card-tags"><span class="tag">3D</span><span class="tag">WebGL</span><span
+                            class="tag">Imersif</span></div>
+                </div>
+            </a>
+            <a href="ide-44-ai-chatbot.html" class="card" data-category="eksperimental">
+                <span class="card-icon">🤖</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #44</span>
+                    <h3 class="card-title">AI Chatbot "Ustadz Virtual"</h3>
+                    <p class="card-desc">Chatbot yang menjawab pertanyaan seputar Lebaran — hukum, doa, tata cara.</p>
+                    <div class="card-wow">✨ Wow: Voice chat tanya jawab suara</div>
+                    <div class="card-tags"><span class="tag">AI</span><span class="tag">Chatbot</span><span
+                            class="tag">Fiqih</span></div>
+                </div>
+            </a>
+            <a href="ide-45-generative-art.html" class="card" data-category="eksperimental">
+                <span class="card-icon">🎭</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #45</span>
+                    <h3 class="card-title">Generative Art Lebaran</h3>
+                    <p class="card-desc">Website generate seni visual unik bertema geometri islami & kaligrafi untuk
+                        setiap pengunjung.</p>
+                    <div class="card-wow">✨ Wow: Setiap karya punya ID unik</div>
+                    <div class="card-tags"><span class="tag">Generative</span><span class="tag">Art</span><span
+                            class="tag">Unik</span></div>
+                </div>
+            </a>
+            <a href="ide-46-soundscape.html" class="card" data-category="eksperimental">
+                <span class="card-icon">🔊</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #46</span>
+                    <h3 class="card-title">Soundscape Ramadan & Lebaran</h3>
+                    <p class="card-desc">Ambient sound mixer suasana Lebaran: takbir, pasar tradisional, keluarga
+                        berkumpul.</p>
+                    <div class="card-wow">✨ Wow: Visualizer pola geometri islami</div>
+                    <div class="card-tags"><span class="tag">Audio</span><span class="tag">Ambient</span><span
+                            class="tag">Relaxing</span></div>
+                </div>
+            </a>
+            <a href="ide-47-time-capsule.html" class="card" data-category="eksperimental">
+                <span class="card-icon">⏰</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #47</span>
+                    <h3 class="card-title">Time Capsule Lebaran</h3>
+                    <p class="card-desc">Tulis pesan untuk diri sendiri di Lebaran tahun depan — dikirim otomatis via
+                        email.</p>
+                    <div class="card-wow">✨ Wow: Animasi dramatic reveal buka kapsul</div>
+                    <div class="card-tags"><span class="tag">Time Capsule</span><span class="tag">Email</span><span
+                            class="tag">Personal</span></div>
+                </div>
+            </a>
+            <a href="ide-48-documentary.html" class="card" data-category="eksperimental">
+                <span class="card-icon">🎥</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #48</span>
+                    <h3 class="card-title">Lebaran Around the World</h3>
+                    <p class="card-desc">Website dokumenter interaktif perayaan Lebaran di berbagai negara — scroll
+                        storytelling.</p>
+                    <div class="card-wow">✨ Wow: Parallax cinematic antar negara</div>
+                    <div class="card-tags"><span class="tag">Documentary</span><span class="tag">Global</span><span
+                            class="tag">Cinematic</span></div>
+                </div>
+            </a>
+            <a href="ide-49-ar-decoration.html" class="card" data-category="eksperimental">
+                <span class="card-icon">🪄</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #49</span>
+                    <h3 class="card-title">AR Ketupat & Decoration</h3>
+                    <p class="card-desc">Website AR — arahkan kamera ke ruangan, muncul dekorasi Lebaran virtual.</p>
+                    <div class="card-wow">✨ Wow: Customize warna & ukuran real-time</div>
+                    <div class="card-tags"><span class="tag">AR</span><span class="tag">Dekorasi</span><span
+                            class="tag">Kamera</span></div>
+                </div>
+            </a>
+            <a href="ide-50-collaborative-mural.html" class="card" data-category="eksperimental">
+                <span class="card-icon">🖼️</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #50</span>
+                    <h3 class="card-title">Collaborative Mural Lebaran</h3>
+                    <p class="card-desc">Canvas digital raksasa yang bisa dilukis bersama secara real-time oleh semua
+                        pengunjung.</p>
+                    <div class="card-wow">✨ Wow: Timelapse replay mural dari awal</div>
+                    <div class="card-tags"><span class="tag">Kolaboratif</span><span class="tag">Canvas</span><span
+                            class="tag">Real-time</span></div>
+                </div>
+            </a>
+            <a href="ide-55-ar-fitting-baju.html" class="card" data-category="eksperimental">
+                <span class="card-icon">👕</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #55</span>
+                    <h3 class="card-title">AR Virtual Fitting Baju</h3>
+                    <p class="card-desc">Coba baju muslim Lebaran secara langsung melalui website menggunakan Augmented Reality.</p>
+                    <div class="card-wow">✨ Wow: Simulasi body tracker sederhana di browser</div>
+                    <div class="card-tags"><span class="tag">AR</span><span class="tag">Fashion</span><span class="tag">Kamera</span></div>
+                </div>
+            </a>
+            <a href="ide-56-vr-masjid.html" class="card" data-category="eksperimental">
+                <span class="card-icon">🕋</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #56</span>
+                    <h3 class="card-title">VR Tur Masjid Nabawi</h3>
+                    <p class="card-desc">Rasakan suasana takbiran secara Virtual Reality 360 derajat di pelataran Masjid Nabawi.</p>
+                    <div class="card-wow">✨ Wow: Bisa digeser 360 derajat dengan hotspot informasi</div>
+                    <div class="card-tags"><span class="tag">VR</span><span class="tag">360 View</span><span class="tag">Imersif</span></div>
+                </div>
+            </a>
+            <a href="ide-57-nft-thr.html" class="card" data-category="eksperimental">
+                <span class="card-icon">🧧</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #57</span>
+                    <h3 class="card-title">Web3 NFT Angpao THR</h3>
+                    <p class="card-desc">Minting NFT THR berisi saldo kripto (USDT/ETH) untuk dibagikan sebagai THR lebaran.</p>
+                    <div class="card-wow">✨ Wow: Kartu NFT 3D holografik yang berputar</div>
+                    <div class="card-tags"><span class="tag">Web3</span><span class="tag">Crypto</span><span class="tag">NFT</span></div>
+                </div>
+            </a>
+            <a href="ide-58-ai-recipe-bot.html" class="card" data-category="eksperimental">
+                <span class="card-icon">👨‍🍳</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #58</span>
+                    <h3 class="card-title">AI Chef Sisa Lebaran</h3>
+                    <p class="card-desc">Bot AI cerdas yang menyulap sisa makanan Lebaran (opor, rendang) menjadi menu lezat baru.</p>
+                    <div class="card-wow">✨ Wow: Tampilan chat menarik seperti aplikasi messaging</div>
+                    <div class="card-tags"><span class="tag">AI</span><span class="tag">Bot</span><span class="tag">Resep</span></div>
+                </div>
+            </a>
+            <a href="ide-59-metaverse-halalbihalal.html" class="card" data-category="eksperimental">
+                <span class="card-icon">🌐</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #59</span>
+                    <h3 class="card-title">Metaverse Halal Bi Halal</h3>
+                    <p class="card-desc">Ruang 3D virtual untuk berkumpul, bermaaf-maafan dan mengobrol lewat avatar metaverse.</p>
+                    <div class="card-wow">✨ Wow: Avatar melayang di atas lantai grid 3D animasi</div>
+                    <div class="card-tags"><span class="tag">Metaverse</span><span class="tag">Avatar</span><span class="tag">Sosial</span></div>
+                </div>
+            </a>
+            <a href="ide-60-eco-tracker.html" class="card" data-category="eksperimental">
+                <span class="card-icon">🌿</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #60</span>
+                    <h3 class="card-title">Eco Food Waste Tracker</h3>
+                    <p class="card-desc">Aplikasi hijau untuk memantau pembuangan sampah makanan sisa di hari raya Idul Fitri.</p>
+                    <div class="card-wow">✨ Wow: Grafik eco-score melingkar interaktif</div>
+                    <div class="card-tags"><span class="tag">Eco</span><span class="tag">Tracker</span><span class="tag">Lingkungan</span></div>
+                </div>
+            </a>
+            <a href="ide-61-smart-home-takbir.html" class="card" data-category="eksperimental">
+                <span class="card-icon">📱</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #61</span>
+                    <h3 class="card-title">IoT Smart Home Takbir</h3>
+                    <p class="card-desc">Kontrol perangkat IoT di rumah (speaker, lampu) untuk menciptakan suasana takbiran.</p>
+                    <div class="card-wow">✨ Wow: Preset tombol IoT (Malam takbiran, tamu, dll)</div>
+                    <div class="card-tags"><span class="tag">IoT</span><span class="tag">Smart Home</span><span class="tag">Automasi</span></div>
+                </div>
+            </a>
+            <a href="ide-62-time-capsule.html" class="card" data-category="eksperimental">
+                <span class="card-icon">⏳</span>
+                <div class="card-body">
+                    <span class="card-num">Ide #62</span>
+                    <h3 class="card-title">Lebaran Time Capsule 2030</h3>
+                    <p class="card-desc">Tulis harapan dan foto dari Lebaran tahun ini untuk dikunci dan dibuka pada tahun 2030.</p>
+                    <div class="card-wow">✨ Wow: Countdown futuristik dengan UI brankas terkunci</div>
+                    <div class="card-tags"><span class="tag">Kapsul Waktu</span><span class="tag">Pesan</span><span class="tag">Masa Depan</span></div>
+                </div>
+            </a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <span class="arabic">تَقَبَّلَ اللهُ مِنَّا وَمِنْكُم</span>
+        <p>Taqabbalallahu minna wa minkum — Semoga Allah menerima amal ibadah kita</p>
+        <p style="margin-top:10px;">50 Ide Website Idul Fitri — 1447 H / 2026 M 🌙</p>
+    </footer>
+
+    <script>
+        // Generate stars
+        const starsEl = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 3 + 1;
+            star.style.cssText = `
+        width: ${size}px; height: ${size}px;
+        top: ${Math.random() * 100}%;
+        left: ${Math.random() * 100}%;
+        --dur: ${Math.random() * 3 + 2}s;
+        animation-delay: ${Math.random() * 3}s;
+    `;
+            starsEl.appendChild(star);
+        }
+
+        // Generate floating particles
+        const particlesEl = document.getElementById('particles');
+        const emojis = ['🌙', '⭐', '✨', '🕌', '☪️'];
+        for (let i = 0; i < 15; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            p.style.cssText = `
+        left: ${Math.random() * 100}%;
+        --dur: ${Math.random() * 15 + 15}s;
+        animation-delay: ${Math.random() * 15}s;
+        font-size: ${Math.random() * 1.5 + 0.8}rem;
+    `;
+            particlesEl.appendChild(p);
+        }
+
+        // Scroll reveal
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    observer.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.card').forEach(c => observer.observe(c));
+
+        // Filter
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                document.querySelectorAll('.grid, .category-title').forEach(el => {
+                    if (filter === 'all') {
+                        el.style.display = el.classList.contains('grid') ? 'grid' : 'block';
+                    } else {
+                        const cat = el.dataset.cat;
+                        el.style.display = cat === filter ? (el.classList.contains('grid') ? 'grid' : 'block') : 'none';
+                    }
+                });
+                // Re-trigger visibility for filtered cards
+                document.querySelectorAll('.card').forEach(c => {
+                    if (!c.classList.contains('visible') && c.offsetParent !== null) {
+                        c.classList.add('visible');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

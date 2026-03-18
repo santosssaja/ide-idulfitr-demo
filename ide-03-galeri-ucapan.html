@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🗣️ Galeri Ucapan Lebaran Multi-Bahasa</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0f1a;
+            color: #fff;
+            min-height: 100vh
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px);
+            text-decoration: none;
+            transition: all 0.3s
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px 60px;
+            position: relative
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #f0d78c, #d4a44c, #2dd4a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px
+        }
+
+        .hero p {
+            color: #8a8a8a;
+            max-width: 600px;
+            margin: 0 auto
+        }
+
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 20px;
+            max-width: 900px;
+            margin: 0 auto
+        }
+
+        .filter-btn {
+            padding: 8px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.04);
+            color: #8a8a8a;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: linear-gradient(135deg, #d4a44c, #b8860b);
+            color: #000;
+            border-color: #d4a44c
+        }
+
+        .gallery {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            columns: 3;
+            column-gap: 20px
+        }
+
+        @media(max-width:900px) {
+            .gallery {
+                columns: 2
+            }
+        }
+
+        @media(max-width:600px) {
+            .gallery {
+                columns: 1
+            }
+        }
+
+        .ucapan-card {
+            break-inside: avoid;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            transition: all 0.4s;
+            cursor: default;
+            position: relative;
+            overflow: hidden
+        }
+
+        .ucapan-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent);
+            opacity: 0;
+            transition: opacity 0.3s
+        }
+
+        .ucapan-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(212, 164, 76, 0.3);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3)
+        }
+
+        .ucapan-card:hover::before {
+            opacity: 1
+        }
+
+        .region-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            background: rgba(212, 164, 76, 0.1);
+            color: #f0d78c;
+            border: 1px solid rgba(212, 164, 76, 0.2)
+        }
+
+        .ucapan-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            line-height: 1.5;
+            margin-bottom: 12px;
+            color: #e8e6e3
+        }
+
+        .ucapan-latin {
+            font-size: 0.85rem;
+            color: #8a8a8a;
+            line-height: 1.5;
+            margin-bottom: 12px;
+            font-style: italic
+        }
+
+        .ucapan-meaning {
+            font-size: 0.8rem;
+            color: #666;
+            line-height: 1.5
+        }
+
+        .ucapan-emoji {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            display: block
+        }
+
+        /* User submit */
+        .submit-section {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px
+        }
+
+        .submit-section h2 {
+            font-family: 'Playfair Display', serif;
+            color: #f0d78c;
+            text-align: center;
+            margin-bottom: 20px
+        }
+
+        .submit-form {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 24px
+        }
+
+        .submit-form input,
+        .submit-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            margin-bottom: 12px;
+            outline: none
+        }
+
+        .submit-form input:focus,
+        .submit-form textarea:focus {
+            border-color: #d4a44c
+        }
+
+        .submit-form textarea {
+            resize: vertical;
+            min-height: 80px
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #d4a44c, #b8860b);
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 164, 76, 0.4)
+        }
+
+        .wall {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px
+        }
+
+        .wall h2 {
+            font-family: 'Playfair Display', serif;
+            color: #f0d78c;
+            text-align: center;
+            margin-bottom: 20px
+        }
+
+        .wall-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 12px
+        }
+
+        .wall-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 0.85rem;
+            color: #ccc
+        }
+
+        .wall-item .author {
+            color: #d4a44c;
+            font-size: 0.75rem;
+            margin-top: 8px
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+
+    <header class="hero">
+        <h1>🗣️ Galeri Ucapan Lebaran<br>Multi-Bahasa Nusantara</h1>
+        <p>Ucapan Selamat Hari Raya dari berbagai suku dan bahasa daerah Indonesia</p>
+    </header>
+
+    <nav class="filter-bar">
+        <button class="filter-btn active" onclick="filterRegion('all',this)">Semua</button>
+        <button class="filter-btn" onclick="filterRegion('jawa',this)">Jawa</button>
+        <button class="filter-btn" onclick="filterRegion('sunda',this)">Sunda</button>
+        <button class="filter-btn" onclick="filterRegion('minang',this)">Minang</button>
+        <button class="filter-btn" onclick="filterRegion('bali',this)">Bali</button>
+        <button class="filter-btn" onclick="filterRegion('bugis',this)">Bugis</button>
+        <button class="filter-btn" onclick="filterRegion('batak',this)">Batak</button>
+        <button class="filter-btn" onclick="filterRegion('madura',this)">Madura</button>
+        <button class="filter-btn" onclick="filterRegion('betawi',this)">Betawi</button>
+        <button class="filter-btn" onclick="filterRegion('arab',this)">Arab</button>
+        <button class="filter-btn" onclick="filterRegion('english',this)">English</button>
+    </nav>
+
+    <div class="gallery" id="gallery"></div>
+
+    <section class="submit-section">
+        <h2>✍️ Kirim Ucapanmu</h2>
+        <div class="submit-form">
+            <input type="text" id="userName" placeholder="Nama kamu...">
+            <input type="text" id="userRegion" placeholder="Bahasa/Daerah asal...">
+            <textarea id="userMessage" placeholder="Tulis ucapan Lebaranmu..."></textarea>
+            <button class="submit-btn" onclick="submitUcapan()">Kirim Ucapan 🌙</button>
+        </div>
+    </section>
+
+    <section class="wall">
+        <h2>💬 Wall Ucapan Publik</h2>
+        <div class="wall-grid" id="wallGrid"></div>
+    </section>
+
+    <script>
+        const ucapanData = [
+            { emoji: '🕌', region: 'jawa', text: 'Sugeng Riyadi, Nyuwun Pangapunten Lahir lan Batin', latin: '', meaning: 'Selamat Hari Raya, Mohon Maaf Lahir dan Batin (Bahasa Jawa)', accent: 'linear-gradient(135deg,#8B4513,#D2691E)' },
+            { emoji: '🌾', region: 'jawa', text: 'Mboten wonten gading ingkang mboten retak', latin: '', meaning: 'Tak ada gading yang tak retak — Permohonan maaf ala Jawa', accent: 'linear-gradient(135deg,#654321,#8B7355)' },
+            { emoji: '🏔️', region: 'sunda', text: 'Wilujeng Boboran Siam, Hapunten Lahir Sareng Batin', latin: '', meaning: 'Selamat Lebaran, Maaf Lahir dan Batin (Bahasa Sunda)', accent: 'linear-gradient(135deg,#228B22,#32CD32)' },
+            { emoji: '🌿', region: 'sunda', text: 'Mugia amal ibadah urang ditampi ku Gusti Allah', latin: '', meaning: 'Semoga amal ibadah kita diterima oleh Allah SWT', accent: 'linear-gradient(135deg,#2E8B57,#3CB371)' },
+            { emoji: '🏠', region: 'minang', text: 'Salamaik Hari Rayo, Maaf Lahia jo Batin', latin: '', meaning: 'Selamat Hari Raya, Maaf Lahir dan Batin (Bahasa Minang)', accent: 'linear-gradient(135deg,#DC143C,#FF6347)' },
+            { emoji: '🌺', region: 'minang', text: 'Takabbalallahu minna wa minkum, mugi-mugi Allah manarimo amal ibadah kito', latin: '', meaning: 'Semoga Allah menerima amal ibadah kita (Bahasa Minang)', accent: 'linear-gradient(135deg,#B22222,#CD5C5C)' },
+            { emoji: '🌴', region: 'bali', text: 'Rahajeng Rerainan Galungan lan Idul Fitri', latin: '', meaning: 'Ucapan selamat dalam suasana kebersamaan Bali', accent: 'linear-gradient(135deg,#FF8C00,#FFD700)' },
+            { emoji: '⛵', region: 'bugis', text: 'Selamat Hari Raya Idul Fitri, Maaf Lahir Batin', latin: '', meaning: 'Ucapan dari suku Bugis-Makassar, Sulawesi Selatan', accent: 'linear-gradient(135deg,#4169E1,#6495ED)' },
+            { emoji: '🏞️', region: 'batak', text: 'Selamat Hari Raya, Mauliate ma di hamu saluhutna', latin: '', meaning: 'Selamat Hari Raya, Terima kasih semuanya (Bahasa Batak)', accent: 'linear-gradient(135deg,#800000,#A52A2A)' },
+            { emoji: '🐂', region: 'madura', text: 'Selamat Hari Raya, Sapora Lahir Batin', latin: '', meaning: 'Selamat Hari Raya, Maaf Lahir dan Batin (Bahasa Madura)', accent: 'linear-gradient(135deg,#8B0000,#CD853F)' },
+            { emoji: '🎭', region: 'betawi', text: 'Selamet Lebaran ye, Maap Lahir Batin!', latin: '', meaning: 'Selamat Lebaran, Maaf Lahir dan Batin (Dialek Betawi)', accent: 'linear-gradient(135deg,#FF4500,#FF8C00)' },
+            { emoji: '🌙', region: 'arab', text: 'عيد مبارك — كل عام وأنتم بخير', latin: 'Eid Mubarak — Kullu aam wa antum bikhair', meaning: 'Selamat Hari Raya — Semoga kalian baik setiap tahun (Bahasa Arab)', accent: 'linear-gradient(135deg,#d4a44c,#f0d78c)' },
+            { emoji: '☪️', region: 'arab', text: 'تَقَبَّلَ اللهُ مِنَّا وَمِنْكُم', latin: 'Taqabbalallahu minna wa minkum', meaning: 'Semoga Allah menerima dari kita dan dari kalian', accent: 'linear-gradient(135deg,#b8860b,#daa520)' },
+            { emoji: '✨', region: 'english', text: 'Eid Mubarak! May this blessed day bring you joy and peace', latin: '', meaning: 'Ucapan dalam Bahasa Inggris', accent: 'linear-gradient(135deg,#7c3aed,#a78bfa)' },
+            { emoji: '🌟', region: 'english', text: 'Wishing you a joyous Eid filled with love, laughter, and blessings', latin: '', meaning: 'Ucapan hangat dalam Bahasa Inggris', accent: 'linear-gradient(135deg,#6366f1,#818cf8)' },
+        ];
+
+        const gallery = document.getElementById('gallery');
+
+        function renderCards(region = 'all') {
+            gallery.innerHTML = '';
+            const filtered = region === 'all' ? ucapanData : ucapanData.filter(u => u.region === region);
+            filtered.forEach((u, i) => {
+                const card = document.createElement('div');
+                card.className = 'ucapan-card';
+                card.style.setProperty('--accent', u.accent);
+                card.style.animationDelay = (i * 0.1) + 's';
+                card.innerHTML = `
+            <span class="ucapan-emoji">${u.emoji}</span>
+            <span class="region-badge">${u.region.charAt(0).toUpperCase() + u.region.slice(1)}</span>
+            <div class="ucapan-text">${u.text}</div>
+            ${u.latin ? `<div class="ucapan-latin">${u.latin}</div>` : ''}
+            <div class="ucapan-meaning">${u.meaning}</div>
+        `;
+                gallery.appendChild(card);
+            });
+        }
+
+        function filterRegion(region, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderCards(region);
+        }
+
+        // User wall
+        const wallItems = [
+            { name: 'Ahmad', region: 'Jakarta', msg: 'Selamat Hari Raya! Semoga kita semua mendapat berkah 🌙' },
+            { name: 'Siti', region: 'Bandung', msg: 'Wilujeng Boboran Siam, hapunten lahir batin 🤲' },
+            { name: 'Budi', region: 'Surabaya', msg: 'Sugeng Riyadi! Nyuwun pangapunten 🕌' },
+        ];
+
+        function renderWall() {
+            const grid = document.getElementById('wallGrid');
+            grid.innerHTML = '';
+            wallItems.forEach(w => {
+                const item = document.createElement('div');
+                item.className = 'wall-item';
+                item.innerHTML = `"${w.msg}"<div class="author">— ${w.name}, ${w.region}</div>`;
+                grid.appendChild(item);
+            });
+        }
+
+        function submitUcapan() {
+            const name = document.getElementById('userName').value || 'Anonim';
+            const region = document.getElementById('userRegion').value || 'Indonesia';
+            const msg = document.getElementById('userMessage').value;
+            if (!msg) { alert('Tulis ucapanmu dulu ya! 🌙'); return }
+            wallItems.unshift({ name, region, msg });
+            renderWall();
+            document.getElementById('userName').value = '';
+            document.getElementById('userRegion').value = '';
+            document.getElementById('userMessage').value = '';
+            alert('Ucapan berhasil dikirim! ✨');
+        }
+
+        renderCards();
+        renderWall();
+    </script>
+</body>
+
+</html>

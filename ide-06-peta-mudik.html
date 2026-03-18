@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🗺️ Peta Mudik Interaktif</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0f1a;
+            color: #fff;
+            min-height: 100vh
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px 30px
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            background: linear-gradient(135deg, #f0d78c, #d4a44c, #2dd4a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px
+        }
+
+        .hero p {
+            color: #8a8a8a;
+            max-width: 500px;
+            margin: 0 auto
+        }
+
+        .map-container {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 20px;
+            position: relative
+        }
+
+        .map-svg {
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 0 20px rgba(45, 212, 160, 0.1))
+        }
+
+        .map-svg path {
+            fill: rgba(27, 138, 90, 0.3);
+            stroke: rgba(255, 255, 255, 0.15);
+            stroke-width: 0.5;
+            transition: all 0.3s;
+            cursor: pointer
+        }
+
+        .map-svg path:hover {
+            fill: rgba(212, 164, 76, 0.5);
+            stroke: #d4a44c
+        }
+
+        .route-info {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px
+        }
+
+        .route-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px
+        }
+
+        .route-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px;
+            transition: all 0.3s;
+            cursor: pointer
+        }
+
+        .route-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(212, 164, 76, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2)
+        }
+
+        .route-card h3 {
+            font-size: 1rem;
+            color: #f0d78c;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .route-card .route-detail {
+            font-size: 0.8rem;
+            color: #8a8a8a;
+            margin-bottom: 6px
+        }
+
+        .route-card .route-meta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 10px
+        }
+
+        .route-card .meta-tag {
+            font-size: 0.7rem;
+            padding: 4px 10px;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #aaa
+        }
+
+        .route-card .vehicle {
+            font-size: 1.5rem;
+            animation: drive 2s linear infinite
+        }
+
+        @keyframes drive {
+            0% {
+                transform: translateX(0)
+            }
+
+            50% {
+                transform: translateX(5px)
+            }
+
+            100% {
+                transform: translateX(0)
+            }
+        }
+
+        .tips-section {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px
+        }
+
+        .tips-section h2 {
+            font-family: 'Playfair Display', serif;
+            color: #f0d78c;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.5rem
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 16px
+        }
+
+        .tip-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 16px
+        }
+
+        .tip-card .icon {
+            font-size: 1.5rem;
+            margin-bottom: 8px
+        }
+
+        .tip-card h4 {
+            font-size: 0.9rem;
+            color: #e8e6e3;
+            margin-bottom: 6px
+        }
+
+        .tip-card p {
+            font-size: 0.8rem;
+            color: #8a8a8a;
+            line-height: 1.5
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+    <header class="hero">
+        <h1>🗺️ Peta Mudik Interaktif<br>Lebaran 2026</h1>
+        <p>Rute mudik populer, rest area, & tips perjalanan untuk Anda yang akan pulang kampung</p>
+    </header>
+
+    <div class="map-container">
+        <svg class="map-svg" viewBox="0 0 800 350" xmlns="http://www.w3.org/2000/svg">
+            <!-- Simplified Indonesia map shapes -->
+            <path
+                d="M60,180 Q80,160 120,165 Q150,155 180,170 Q200,160 220,175 Q240,165 260,180 Q270,170 290,185 Q280,200 260,195 Q240,205 220,195 Q200,210 180,195 Q150,205 120,190 Q90,200 60,180Z"
+                title="Sumatera" />
+            <path
+                d="M300,175 Q320,155 350,160 Q370,150 390,165 Q400,160 410,170 Q400,185 390,180 Q370,190 350,180 Q330,195 300,175Z"
+                title="Jawa" />
+            <path d="M420,160 Q440,145 460,155 Q470,150 475,160 Q470,170 460,168 Q440,175 420,160Z" title="Bali-NTB" />
+            <path
+                d="M340,120 Q360,105 390,110 Q410,100 430,115 Q440,110 450,120 Q445,135 430,130 Q410,140 390,130 Q360,140 340,120Z"
+                title="Kalimantan" />
+            <path d="M470,110 Q490,95 520,105 Q540,95 560,110 Q550,125 540,120 Q520,130 500,120 Q480,128 470,110Z"
+                title="Sulawesi" />
+            <path d="M580,130 Q610,115 650,125 Q680,120 700,135 Q690,150 670,145 Q640,155 610,140 Q590,148 580,130Z"
+                title="Papua" />
+            <!-- Route lines -->
+            <line x1="130" y1="175" x2="350" y2="168" stroke="#d4a44c" stroke-width="1.5" stroke-dasharray="6,4"
+                opacity="0.5" />
+            <line x1="350" y1="168" x2="440" y2="158" stroke="#2dd4a0" stroke-width="1.5" stroke-dasharray="6,4"
+                opacity="0.5" />
+            <!-- City dots -->
+            <circle cx="160" cy="172" r="4" fill="#d4a44c" class="city-dot">
+                <title>Medan</title>
+            </circle>
+            <circle cx="200" cy="178" r="4" fill="#d4a44c" class="city-dot">
+                <title>Padang</title>
+            </circle>
+            <circle cx="250" cy="185" r="4" fill="#d4a44c" class="city-dot">
+                <title>Palembang</title>
+            </circle>
+            <circle cx="310" cy="170" r="5" fill="#f0d78c" class="city-dot">
+                <title>Jakarta</title>
+            </circle>
+            <circle cx="340" cy="165" r="4" fill="#d4a44c" class="city-dot">
+                <title>Bandung</title>
+            </circle>
+            <circle cx="360" cy="168" r="4" fill="#d4a44c" class="city-dot">
+                <title>Semarang</title>
+            </circle>
+            <circle cx="390" cy="170" r="4" fill="#d4a44c" class="city-dot">
+                <title>Surabaya</title>
+            </circle>
+            <circle cx="440" cy="157" r="4" fill="#d4a44c" class="city-dot">
+                <title>Bali</title>
+            </circle>
+            <!-- Labels -->
+            <text x="140" y="162" fill="#aaa" font-size="8" font-family="Inter">Sumatera</text>
+            <text x="340" y="150" fill="#aaa" font-size="8" font-family="Inter">Jawa</text>
+            <text x="370" y="100" fill="#aaa" font-size="8" font-family="Inter">Kalimantan</text>
+            <text x="500" y="96" fill="#aaa" font-size="8" font-family="Inter">Sulawesi</text>
+            <text x="625" y="120" fill="#aaa" font-size="8" font-family="Inter">Papua</text>
+        </svg>
+    </div>
+
+    <div class="route-info">
+        <div class="route-grid">
+            <div class="route-card">
+                <h3><span class="vehicle">🚗</span> Jakarta → Semarang</h3>
+                <div class="route-detail">Via Tol Trans Jawa (Cikampek - Pemalang - Semarang)</div>
+                <div class="route-detail">📏 Jarak: ~450 km • ⏱ Estimasi Normal: 6-7 jam</div>
+                <div class="route-detail">⚠️ Saat mudik: 10-14 jam (antisipasi kemacetan)</div>
+                <div class="route-meta"><span class="meta-tag">🅿️ 12 Rest Area</span><span class="meta-tag">⛽ 8
+                        SPBU</span><span class="meta-tag">🏥 3 RS</span></div>
+            </div>
+            <div class="route-card">
+                <h3><span class="vehicle">🚗</span> Jakarta → Surabaya</h3>
+                <div class="route-detail">Via Tol Trans Jawa Full (Cikampek - Surabaya)</div>
+                <div class="route-detail">📏 Jarak: ~780 km • ⏱ Estimasi Normal: 10-11 jam</div>
+                <div class="route-detail">⚠️ Saat mudik: 16-20 jam</div>
+                <div class="route-meta"><span class="meta-tag">🅿️ 20 Rest Area</span><span class="meta-tag">⛽ 15
+                        SPBU</span><span class="meta-tag">🏥 5 RS</span></div>
+            </div>
+            <div class="route-card">
+                <h3><span class="vehicle">🚗</span> Jakarta → Bandung</h3>
+                <div class="route-detail">Via Tol Cipularang / Purbaleunyi</div>
+                <div class="route-detail">📏 Jarak: ~150 km • ⏱ Estimasi Normal: 2-3 jam</div>
+                <div class="route-detail">⚠️ Saat mudik: 4-6 jam (padat Km 97)</div>
+                <div class="route-meta"><span class="meta-tag">🅿️ 4 Rest Area</span><span class="meta-tag">⛽ 5
+                        SPBU</span></div>
+            </div>
+            <div class="route-card">
+                <h3><span class="vehicle">🏍️</span> Jakarta → Cirebon</h3>
+                <div class="route-detail">Via Tol Cipali (Cikopo - Palimanan)</div>
+                <div class="route-detail">📏 Jarak: ~250 km • ⏱ Estimasi Normal: 3-4 jam</div>
+                <div class="route-detail">⚠️ Saat mudik: 6-8 jam</div>
+                <div class="route-meta"><span class="meta-tag">🅿️ 6 Rest Area</span><span class="meta-tag">⛽ 6
+                        SPBU</span></div>
+            </div>
+            <div class="route-card">
+                <h3><span class="vehicle">🚗</span> Surabaya → Malang</h3>
+                <div class="route-detail">Via Tol Pandaan - Malang</div>
+                <div class="route-detail">📏 Jarak: ~90 km • ⏱ Estimasi Normal: 1.5 jam</div>
+                <div class="route-detail">⚠️ Saat mudik: 3-4 jam</div>
+                <div class="route-meta"><span class="meta-tag">🅿️ 3 Rest Area</span><span class="meta-tag">⛽ 4
+                        SPBU</span></div>
+            </div>
+            <div class="route-card">
+                <h3><span class="vehicle">✈️</span> Jakarta → Medan</h3>
+                <div class="route-detail">Via Udara (Soekarno-Hatta → Kualanamu)</div>
+                <div class="route-detail">📏 Jarak: ~1.750 km • ⏱ Estimasi: 2.5 jam penerbangan</div>
+                <div class="route-detail">💡 Book tiket jauh hari, harga naik 2-3x saat mudik</div>
+                <div class="route-meta"><span class="meta-tag">✈️ Multiple Airlines</span><span class="meta-tag">🧳
+                        20-30kg bagasi</span></div>
+            </div>
+        </div>
+    </div>
+
+    <section class="tips-section">
+        <h2>💡 Tips Mudik Aman & Nyaman</h2>
+        <div class="tips-grid">
+            <div class="tip-card">
+                <div class="icon">🔧</div>
+                <h4>Cek Kendaraan</h4>
+                <p>Servis kendaraan minimal 1 minggu sebelum mudik. Cek rem, ban, oli, dan air radiator.</p>
+            </div>
+            <div class="tip-card">
+                <div class="icon">📋</div>
+                <h4>Siapkan Dokumen</h4>
+                <p>Pastikan SIM, STNK, dan asuransi kendaraan masih berlaku.</p>
+            </div>
+            <div class="tip-card">
+                <div class="icon">🧳</div>
+                <h4>Berangkat Dini Hari</h4>
+                <p>Hindari kemacetan dengan berangkat pukul 00:00-03:00 dini hari.</p>
+            </div>
+            <div class="tip-card">
+                <div class="icon">☕</div>
+                <h4>Istirahat Teratur</h4>
+                <p>Berhenti setiap 2-3 jam. Jangan memaksakan berkendara saat mengantuk.</p>
+            </div>
+            <div class="tip-card">
+                <div class="icon">🥤</div>
+                <h4>Bawa Bekal</h4>
+                <p>Siapkan air minum, makanan ringan, dan obat-obatan penting.</p>
+            </div>
+            <div class="tip-card">
+                <div class="icon">📱</div>
+                <h4>Pantau Info Lalu Lintas</h4>
+                <p>Gunakan Google Maps / Waze dan pantau info dari Polri.</p>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👪 Family Reunion Planner</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0f1a;
+            color: #fff;
+            min-height: 100vh
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px 40px
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            background: linear-gradient(135deg, #f0d78c, #d4a44c, #2dd4a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px
+        }
+
+        .hero p {
+            color: #8a8a8a;
+            max-width: 500px;
+            margin: 0 auto
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            color: #f0d78c;
+            font-size: 1.4rem;
+            margin: 30px 0 16px;
+            text-align: center
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px)
+        }
+
+        label {
+            display: block;
+            color: #aaa;
+            font-size: 0.8rem;
+            margin-bottom: 6px;
+            margin-top: 12px
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            outline: none
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #d4a44c
+        }
+
+        select option {
+            background: #1a2a3a
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 60px
+        }
+
+        .btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #d4a44c, #b8860b);
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s;
+            font-size: 0.9rem
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 164, 76, 0.4)
+        }
+
+        .btn-outline {
+            padding: 10px 20px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #aaa;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            transition: all 0.3s
+        }
+
+        .btn-outline:hover {
+            border-color: #d4a44c;
+            color: #f0d78c
+        }
+
+        /* RSVP List */
+        .rsvp-list {
+            margin-top: 16px
+        }
+
+        .rsvp-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06)
+        }
+
+        .rsvp-item:last-child {
+            border: none
+        }
+
+        .rsvp-name {
+            font-weight: 600
+        }
+
+        .rsvp-from {
+            font-size: 0.8rem;
+            color: #8a8a8a
+        }
+
+        .rsvp-status {
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600
+        }
+
+        .rsvp-status.hadir {
+            background: rgba(45, 212, 160, 0.15);
+            color: #2dd4a0
+        }
+
+        .rsvp-status.belum {
+            background: rgba(251, 191, 36, 0.15);
+            color: #fbbf24
+        }
+
+        .rsvp-status.tidak {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444
+        }
+
+        /* Family Tree */
+        .tree-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 20px
+        }
+
+        .tree-level {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap
+        }
+
+        .tree-node {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 12px 18px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            min-width: 100px
+        }
+
+        .tree-node:hover {
+            border-color: #d4a44c;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2)
+        }
+
+        .tree-node .icon {
+            font-size: 1.5rem;
+            margin-bottom: 4px
+        }
+
+        .tree-node .name {
+            font-size: 0.8rem;
+            font-weight: 600
+        }
+
+        .tree-node .role {
+            font-size: 0.65rem;
+            color: #8a8a8a
+        }
+
+        .tree-connector {
+            width: 2px;
+            height: 20px;
+            background: rgba(212, 164, 76, 0.3);
+            margin: 0 auto
+        }
+
+        /* Schedule */
+        .schedule-item {
+            display: flex;
+            gap: 16px;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06)
+        }
+
+        .schedule-time {
+            color: #d4a44c;
+            font-weight: 600;
+            font-size: 0.85rem;
+            min-width: 70px
+        }
+
+        .schedule-text {
+            font-size: 0.85rem;
+            color: #ccc
+        }
+
+        /* Map embed placeholder */
+        .map-placeholder {
+            width: 100%;
+            height: 200px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(27, 138, 90, 0.1), rgba(212, 164, 76, 0.05));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+            margin-top: 12px
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 16px
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center
+        }
+
+        .stat-num {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #f0d78c
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: #666;
+            margin-top: 4px
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+    <header class="hero">
+        <h1>👪 Family Reunion Planner<br>Lebaran 2026</h1>
+        <p>Koordinasi silaturahmi keluarga besar dengan mudah & menyenangkan</p>
+    </header>
+    <div class="container">
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-num" id="totalRsvp">0</div>
+                <div class="stat-label">Total RSVP</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num" id="totalHadir">0</div>
+                <div class="stat-label">Hadir</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num" id="totalKota">0</div>
+                <div class="stat-label">Kota Asal</div>
+            </div>
+        </div>
+        <!-- Family Tree -->
+        <h2 class="section-title">🌳 Family Tree</h2>
+        <div class="card">
+            <div class="tree-container">
+                <div class="tree-level">
+                    <div class="tree-node">
+                        <div class="icon">👴</div>
+                        <div class="name">Kakek Hasan</div>
+                        <div class="role">Patriark</div>
+                    </div>
+                    <div class="tree-node">
+                        <div class="icon">👵</div>
+                        <div class="name">Nenek Aminah</div>
+                        <div class="role">Matriark</div>
+                    </div>
+                </div>
+                <div class="tree-connector"></div>
+                <div class="tree-level">
+                    <div class="tree-node">
+                        <div class="icon">👨</div>
+                        <div class="name">Pak Ahmad</div>
+                        <div class="role">Anak 1</div>
+                    </div>
+                    <div class="tree-node">
+                        <div class="icon">👩</div>
+                        <div class="name">Bu Siti</div>
+                        <div class="role">Anak 2</div>
+                    </div>
+                    <div class="tree-node">
+                        <div class="icon">👨</div>
+                        <div class="name">Pak Umar</div>
+                        <div class="role">Anak 3</div>
+                    </div>
+                </div>
+                <div class="tree-connector"></div>
+                <div class="tree-level">
+                    <div class="tree-node">
+                        <div class="icon">👦</div>
+                        <div class="name">Adi</div>
+                        <div class="role">Cucu</div>
+                    </div>
+                    <div class="tree-node">
+                        <div class="icon">👧</div>
+                        <div class="name">Rina</div>
+                        <div class="role">Cucu</div>
+                    </div>
+                    <div class="tree-node">
+                        <div class="icon">👦</div>
+                        <div class="name">Budi</div>
+                        <div class="role">Cucu</div>
+                    </div>
+                    <div class="tree-node">
+                        <div class="icon">👧</div>
+                        <div class="name">Dewi</div>
+                        <div class="role">Cucu</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- RSVP -->
+        <h2 class="section-title">📋 RSVP Silaturahmi</h2>
+        <div class="card">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                <div><label>Nama</label><input type="text" id="rsvpName" placeholder="Nama lengkap..."></div>
+                <div><label>Dari kota</label><input type="text" id="rsvpCity" placeholder="Kota asal..."></div>
+            </div>
+            <label>Jumlah orang</label><input type="number" id="rsvpCount" value="1" min="1">
+            <label>Status kehadiran</label>
+            <select id="rsvpStatus">
+                <option value="hadir">✅ Hadir</option>
+                <option value="belum">⏳ Belum pasti</option>
+                <option value="tidak">❌ Tidak bisa hadir</option>
+            </select>
+            <div style="margin-top:16px"><button class="btn" onclick="addRsvp()">📋 Daftar RSVP</button></div>
+            <div class="rsvp-list" id="rsvpList"></div>
+        </div>
+        <!-- Schedule -->
+        <h2 class="section-title">📅 Jadwal Acara</h2>
+        <div class="card">
+            <div class="schedule-item"><span class="schedule-time">06:00</span><span class="schedule-text">🕌 Sholat Ied
+                    bersama di Masjid Al-Ikhlas</span></div>
+            <div class="schedule-item"><span class="schedule-time">08:00</span><span class="schedule-text">🏠 Kumpul di
+                    rumah Kakek — Sarapan opor ayam & ketupat</span></div>
+            <div class="schedule-item"><span class="schedule-time">10:00</span><span class="schedule-text">📸 Sesi foto
+                    keluarga besar</span></div>
+            <div class="schedule-item"><span class="schedule-time">11:00</span><span class="schedule-text">🤲 Sungkeman
+                    & mohon maaf lahir batin</span></div>
+            <div class="schedule-item"><span class="schedule-time">12:00</span><span class="schedule-text">🍽️ Makan
+                    siang bersama — Rendang, sate, gado-gado</span></div>
+            <div class="schedule-item"><span class="schedule-time">14:00</span><span class="schedule-text">🎁 Tukar kado
+                    & bagi THR</span></div>
+            <div class="schedule-item"><span class="schedule-time">16:00</span><span class="schedule-text">🎮 Acara
+                    bebas — main bareng, karaoke, ngobrol</span></div>
+        </div>
+        <!-- Location -->
+        <h2 class="section-title">📍 Lokasi Kumpul</h2>
+        <div class="card">
+            <p style="font-size:0.9rem;color:#ccc;margin-bottom:8px">🏠 <strong>Rumah Kakek Hasan</strong></p>
+            <p style="font-size:0.8rem;color:#8a8a8a">Jl. Silaturahmi No. 17, RT 03/RW 05, Kel. Berkah, Kota Bahagia</p>
+            <div class="map-placeholder"><span style="color:#666;font-size:0.9rem">🗺️ Peta lokasi akan tampil di sini
+                    (Google Maps)</span></div>
+        </div>
+    </div>
+    <script>
+        let rsvps = [
+            { name: 'Pak Ahmad & Keluarga', city: 'Jakarta', count: 4, status: 'hadir' },
+            { name: 'Bu Siti & Keluarga', city: 'Bandung', count: 3, status: 'hadir' },
+            { name: 'Pak Umar', city: 'Surabaya', count: 2, status: 'belum' },
+            { name: 'Adi', city: 'Yogyakarta', count: 1, status: 'hadir' },
+        ];
+        function renderRsvp() {
+            const list = document.getElementById('rsvpList');
+            list.innerHTML = '';
+            rsvps.forEach(r => {
+                list.innerHTML += `<div class="rsvp-item"><div><div class="rsvp-name">${r.name} (${r.count} orang)</div><div class="rsvp-from">📍 ${r.city}</div></div><span class="rsvp-status ${r.status}">${r.status === 'hadir' ? '✅ Hadir' : r.status === 'belum' ? '⏳ Belum Pasti' : '❌ Tidak Hadir'}</span></div>`;
+            });
+            const hadir = rsvps.filter(r => r.status === 'hadir').reduce((a, b) => a + b.count, 0);
+            const cities = new Set(rsvps.map(r => r.city));
+            document.getElementById('totalRsvp').textContent = rsvps.reduce((a, b) => a + b.count, 0);
+            document.getElementById('totalHadir').textContent = hadir;
+            document.getElementById('totalKota').textContent = cities.size;
+        }
+        function addRsvp() {
+            const name = document.getElementById('rsvpName').value;
+            const city = document.getElementById('rsvpCity').value;
+            const count = parseInt(document.getElementById('rsvpCount').value) || 1;
+            const status = document.getElementById('rsvpStatus').value;
+            if (!name) { alert('Isi nama dulu ya!'); return }
+            rsvps.push({ name, city: city || 'Unknown', count, status });
+            renderRsvp();
+            document.getElementById('rsvpName').value = '';
+            document.getElementById('rsvpCity').value = '';
+            document.getElementById('rsvpCount').value = '1';
+        }
+        renderRsvp();
+    </script>
+</body>
+
+</html>

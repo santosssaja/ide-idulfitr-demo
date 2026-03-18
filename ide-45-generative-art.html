@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎨 Generative Art Lebaran</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            color: #d4a44c;
+            font-size: 2.5rem;
+        }
+
+        .canvas-container {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        canvas {
+            background: #000;
+            border-radius: 8px;
+            width: 400px;
+            height: 400px;
+            cursor: pointer;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            transition: 0.2s;
+        }
+
+        .btn-gen {
+            background: linear-gradient(135deg, #d4a44c, #b8860b);
+            color: #000;
+        }
+
+        .btn-dl {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .id-badge {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.8rem;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+
+    <div class="header">
+        <h1>Generative Islamic Art</h1>
+        <p>Klik tombol untuk membuat pola geometri yang unik.</p>
+    </div>
+
+    <div class="canvas-container">
+        <canvas id="artCanvas" width="800" height="800"></canvas>
+        <div class="id-badge" id="artId">#ID-000000</div>
+    </div>
+
+    <div class="controls">
+        <button class="btn btn-gen" onclick="generateArt()">Generate Baru 🎲</button>
+        <button class="btn btn-dl" onclick="downloadArt()">Download Wallpaper ⬇️</button>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('artCanvas');
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width;
+        const h = canvas.height;
+
+        function drawStar(cx, cy, spikes, outerRadius, innerRadius, color) {
+            let rot = Math.PI / 2 * 3;
+            let x = cx;
+            let y = cy;
+            let step = Math.PI / spikes;
+
+            ctx.beginPath();
+            ctx.moveTo(cx, cy - outerRadius);
+            for (let i = 0; i < spikes; i++) {
+                x = cx + Math.cos(rot) * outerRadius;
+                y = cy + Math.sin(rot) * outerRadius;
+                ctx.lineTo(x, y);
+                rot += step;
+
+                x = cx + Math.cos(rot) * innerRadius;
+                y = cy + Math.sin(rot) * innerRadius;
+                ctx.lineTo(x, y);
+                rot += step;
+            }
+            ctx.lineTo(cx, cy - outerRadius);
+            ctx.closePath();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = color;
+            ctx.stroke();
+            ctx.fillStyle = color + '20'; // transparent fill
+            ctx.fill();
+        }
+
+        function generateArt() {
+            ctx.clearRect(0, 0, w, h);
+
+            // Random dark background gradient
+            const grad = ctx.createRadialGradient(w / 2, h / 2, 50, w / 2, h / 2, w);
+            const rBase = Math.floor(Math.random() * 50);
+            grad.addColorStop(0, `rgb(${10 + rBase}, ${40 + rBase}, ${40 + rBase})`);
+            grad.addColorStop(1, '#050a14');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, w, h);
+
+            const colors = ['#d4a44c', '#2dd4a0', '#7c3aed', '#64748b', '#ffffff'];
+
+            ctx.translate(w / 2, h / 2);
+            const layers = Math.floor(Math.random() * 5) + 5;
+            const points = [8, 12, 16][Math.floor(Math.random() * 3)];
+
+            for (let i = 0; i < layers; i++) {
+                ctx.rotate(Math.random() * 0.5);
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                drawStar(0, 0, points, 350 - (i * 40), 200 - (i * 25), color);
+
+                // Add some circles
+                ctx.beginPath();
+                ctx.arc(0, 0, 380 - (i * 50), 0, Math.PI * 2);
+                ctx.strokeStyle = color + '40';
+                ctx.stroke();
+            }
+            ctx.translate(-w / 2, -h / 2);
+
+            // Generate ID
+            const idHex = Math.floor(Math.random() * 16777215).toString(16).toUpperCase().padStart(6, '0');
+            document.getElementById('artId').innerText = `#ID-${idHex}`;
+        }
+
+        function downloadArt() {
+            const link = document.createElement('a');
+            link.download = `Lebaran_Art_${document.getElementById('artId').innerText}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        // Initialize
+        generateArt();
+        canvas.addEventListener('click', generateArt);
+    </script>
+</body>
+
+</html>

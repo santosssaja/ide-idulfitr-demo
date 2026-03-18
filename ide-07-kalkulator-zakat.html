@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧮 Kalkulator Zakat Fitrah & Mal</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0f1a;
+            color: #fff;
+            min-height: 100vh
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px 40px
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            background: linear-gradient(135deg, #f0d78c, #d4a44c, #2dd4a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px
+        }
+
+        .hero p {
+            color: #8a8a8a;
+            max-width: 500px;
+            margin: 0 auto
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px
+        }
+
+        .tab-row {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 30px
+        }
+
+        .tab {
+            padding: 10px 28px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.04);
+            color: #8a8a8a;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.3s
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #d4a44c, #b8860b);
+            color: #000;
+            border-color: #d4a44c
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 24px
+        }
+
+        .card h2 {
+            font-family: 'Playfair Display', serif;
+            color: #f0d78c;
+            font-size: 1.3rem;
+            margin-bottom: 16px
+        }
+
+        label {
+            display: block;
+            color: #aaa;
+            font-size: 0.8rem;
+            margin-bottom: 6px;
+            margin-top: 14px
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            outline: none
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #d4a44c
+        }
+
+        select option {
+            background: #1a2a3a
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #d4a44c, #b8860b);
+            color: #000;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(212, 164, 76, 0.4)
+        }
+
+        .result {
+            display: none;
+            animation: fadeIn 0.5s ease
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, rgba(27, 138, 90, 0.15), rgba(212, 164, 76, 0.1));
+            border: 1px solid rgba(212, 164, 76, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center
+        }
+
+        .result-amount {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 900;
+            color: #f0d78c;
+            margin: 12px 0
+        }
+
+        .result-detail {
+            color: #8a8a8a;
+            font-size: 0.85rem;
+            line-height: 1.8
+        }
+
+        .result-detail strong {
+            color: #2dd4a0
+        }
+
+        .info-section {
+            margin-top: 30px
+        }
+
+        .info-section h3 {
+            color: #f0d78c;
+            font-size: 1rem;
+            margin-bottom: 12px
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .info-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center
+        }
+
+        .info-item .num {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #2dd4a0
+        }
+
+        .info-item .label {
+            font-size: 0.7rem;
+            color: #666;
+            margin-top: 4px
+        }
+
+        .impact-bar {
+            margin-top: 24px
+        }
+
+        .impact-bar h3 {
+            color: #f0d78c;
+            font-size: 1rem;
+            margin-bottom: 12px
+        }
+
+        .impact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.02)
+        }
+
+        .impact-icon {
+            font-size: 1.5rem;
+            width: 40px;
+            text-align: center
+        }
+
+        .impact-text {
+            font-size: 0.8rem;
+            color: #aaa
+        }
+
+        .impact-fill {
+            height: 6px;
+            border-radius: 3px;
+            background: linear-gradient(90deg, #1b8a5a, #2dd4a0);
+            animation: grow 1.5s ease forwards
+        }
+
+        @keyframes grow {
+            from {
+                width: 0
+            }
+
+            to {
+                width: var(--w)
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+    <header class="hero">
+        <h1>🧮 Kalkulator Zakat<br>Fitrah & Mal</h1>
+        <p>Hitung zakat Anda dengan mudah dan tepat — sesuai ketentuan syariat</p>
+    </header>
+    <div class="container">
+        <div class="tab-row">
+            <button class="tab active" onclick="switchTab('fitrah',this)">Zakat Fitrah</button>
+            <button class="tab" onclick="switchTab('mal',this)">Zakat Mal</button>
+        </div>
+        <!-- Zakat Fitrah -->
+        <div id="fitrahSection">
+            <div class="card">
+                <h2>🌾 Hitung Zakat Fitrah</h2>
+                <label>Harga beras per kg (Rp)</label>
+                <input type="number" id="hargaBeras" value="15000" placeholder="15000">
+                <label>Jumlah anggota keluarga</label>
+                <input type="number" id="jumlahKeluarga" value="4" min="1" placeholder="4">
+                <label>Takaran per orang</label>
+                <select id="takaran">
+                    <option value="2.5">2.5 kg (standar)</option>
+                    <option value="3.5">3.5 kg (lebih utama)</option>
+                </select>
+                <button class="btn" onclick="hitungFitrah()">🧮 Hitung Zakat Fitrah</button>
+            </div>
+            <div class="result" id="fitrahResult">
+                <div class="result-card">
+                    <div style="font-size:2rem">🌾</div>
+                    <div style="color:#8a8a8a;font-size:0.85rem">Total Zakat Fitrah Keluarga Anda</div>
+                    <div class="result-amount" id="fitrahAmount">Rp 0</div>
+                    <div class="result-detail" id="fitrahDetail"></div>
+                </div>
+            </div>
+        </div>
+        <!-- Zakat Mal -->
+        <div id="malSection" style="display:none">
+            <div class="card">
+                <h2>💰 Hitung Zakat Mal</h2>
+                <label>Total harta/ tabungan (Rp)</label>
+                <input type="number" id="totalHarta" value="0" placeholder="100000000">
+                <label>Harga emas per gram saat ini (Rp)</label>
+                <input type="number" id="hargaEmas" value="1100000" placeholder="1100000">
+                <label>Hutang yang harus dibayar (Rp)</label>
+                <input type="number" id="hutang" value="0" placeholder="0">
+                <button class="btn" onclick="hitungMal()">🧮 Hitung Zakat Mal</button>
+            </div>
+            <div class="result" id="malResult">
+                <div class="result-card">
+                    <div style="font-size:2rem">💰</div>
+                    <div style="color:#8a8a8a;font-size:0.85rem">Zakat Mal Anda</div>
+                    <div class="result-amount" id="malAmount">Rp 0</div>
+                    <div class="result-detail" id="malDetail"></div>
+                </div>
+            </div>
+        </div>
+        <div class="info-section">
+            <h3>📊 Dampak Zakat Anda</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="num">28M+</div>
+                    <div class="label">Penerima zakat di Indonesia</div>
+                </div>
+                <div class="info-item">
+                    <div class="num">Rp 15T+</div>
+                    <div class="label">Potensi zakat nasional</div>
+                </div>
+                <div class="info-item">
+                    <div class="num">85 gr</div>
+                    <div class="label">Nisab emas (zakat mal)</div>
+                </div>
+                <div class="info-item">
+                    <div class="num">2.5%</div>
+                    <div class="label">Kadar zakat mal</div>
+                </div>
+            </div>
+        </div>
+        <div class="impact-bar">
+            <h3>✨ Jika semua Muslim Indonesia berzakat...</h3>
+            <div class="impact-item"><span class="impact-icon">🍚</span>
+                <div style="flex:1">
+                    <div class="impact-text">Bisa memberi makan 28 juta keluarga</div>
+                    <div class="impact-fill" style="--w:90%"></div>
+                </div>
+            </div>
+            <div class="impact-item"><span class="impact-icon">🏫</span>
+                <div style="flex:1">
+                    <div class="impact-text">Membangun 10.000+ sekolah</div>
+                    <div class="impact-fill" style="--w:70%"></div>
+                </div>
+            </div>
+            <div class="impact-item"><span class="impact-icon">🏥</span>
+                <div style="flex:1">
+                    <div class="impact-text">Mendirikan 5.000+ klinik kesehatan</div>
+                    <div class="impact-fill" style="--w:55%"></div>
+                </div>
+            </div>
+            <div class="impact-item"><span class="impact-icon">💼</span>
+                <div style="flex:1">
+                    <div class="impact-text">Memberdayakan 2 juta UMKM</div>
+                    <div class="impact-fill" style="--w:60%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function switchTab(tab, btn) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('fitrahSection').style.display = tab === 'fitrah' ? 'block' : 'none';
+            document.getElementById('malSection').style.display = tab === 'mal' ? 'block' : 'none';
+        }
+        function formatRp(n) { return 'Rp ' + n.toLocaleString('id-ID') }
+        function hitungFitrah() {
+            const harga = parseFloat(document.getElementById('hargaBeras').value) || 15000;
+            const jumlah = parseInt(document.getElementById('jumlahKeluarga').value) || 1;
+            const takaran = parseFloat(document.getElementById('takaran').value);
+            const perOrang = harga * takaran;
+            const total = perOrang * jumlah;
+            document.getElementById('fitrahAmount').textContent = formatRp(total);
+            document.getElementById('fitrahDetail').innerHTML = `<strong>${jumlah} orang</strong> × ${takaran} kg × ${formatRp(harga)}/kg<br>= <strong>${formatRp(total)}</strong><br><br>Atau setara <strong>${jumlah * takaran} kg beras</strong>`;
+            document.getElementById('fitrahResult').style.display = 'block';
+        }
+        function hitungMal() {
+            const harta = parseFloat(document.getElementById('totalHarta').value) || 0;
+            const hargaEmas = parseFloat(document.getElementById('hargaEmas').value) || 1100000;
+            const hutang = parseFloat(document.getElementById('hutang').value) || 0;
+            const nisab = 85 * hargaEmas;
+            const hartaBersih = harta - hutang;
+            const wajib = hartaBersih >= nisab;
+            const zakat = wajib ? hartaBersih * 0.025 : 0;
+            document.getElementById('malAmount').textContent = formatRp(zakat);
+            document.getElementById('malDetail').innerHTML = wajib ?
+                `Harta bersih: <strong>${formatRp(hartaBersih)}</strong><br>Nisab (85 gr emas): <strong>${formatRp(nisab)}</strong><br>Status: <strong style="color:#2dd4a0">✅ Wajib Zakat</strong><br>Zakat 2.5%: <strong>${formatRp(zakat)}</strong>` :
+                `Harta bersih: <strong>${formatRp(hartaBersih)}</strong><br>Nisab (85 gr emas): <strong>${formatRp(nisab)}</strong><br>Status: <strong style="color:#f59e0b">⚠️ Belum mencapai nisab</strong><br>Anda belum wajib zakat mal, namun tetap bisa bersedekah.`;
+            document.getElementById('malResult').style.display = 'block';
+        }
+    </script>
+</body>
+
+</html>

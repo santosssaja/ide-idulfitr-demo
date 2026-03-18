@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 Dashboard Bisnis Ramadan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #050a10;
+            color: #fff;
+            min-height: 100vh;
+            display: flex
+        }
+
+        .sidebar {
+            width: 250px;
+            background: rgba(255, 255, 255, 0.02);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .nav-item {
+            padding: 12px 16px;
+            border-radius: 10px;
+            color: #8a8a8a;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.2s
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: rgba(212, 164, 76, 0.1);
+            color: #f0d78c
+        }
+
+        .main {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 600
+        }
+
+        .date-picker {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            font-size: 0.85rem;
+            color: #ccc
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px
+        }
+
+        .kpi-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 20px
+        }
+
+        .kpi-label {
+            font-size: 0.8rem;
+            color: #8a8a8a;
+            margin-bottom: 8px
+        }
+
+        .kpi-val {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .kpi-trend {
+            font-size: 0.8rem;
+            padding: 4px 8px;
+            border-radius: 50px
+        }
+
+        .trend-up {
+            background: rgba(45, 212, 160, 0.15);
+            color: #2dd4a0
+        }
+
+        .trend-down {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444
+        }
+
+        .chart-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px
+        }
+
+        .chart-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 24px
+        }
+
+        .chart-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #ccc
+        }
+
+        /* CSS Chart Simulation */
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 15px;
+            height: 250px;
+            padding-bottom: 30px;
+            position: relative
+        }
+
+        .bar-chart::after {
+            content: '';
+            position: absolute;
+            bottom: 29px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1)
+        }
+
+        .bar-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px
+        }
+
+        .bar {
+            width: 100%;
+            background: linear-gradient(180deg, #d4a44c, rgba(212, 164, 76, 0.2));
+            border-radius: 4px 4px 0 0;
+            position: relative;
+            transition: height 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 0
+        }
+
+        .bar.fill1 {
+            background: linear-gradient(180deg, #f0d78c, rgba(240, 215, 140, 0.2))
+        }
+
+        .bar-label {
+            font-size: 0.7rem;
+            color: #8a8a8a
+        }
+
+        .bar-val {
+            position: absolute;
+            top: -20px;
+            font-size: 0.7rem;
+            color: #f0d78c;
+            opacity: 0;
+            transition: opacity 0.3s
+        }
+
+        .bar:hover .bar-val {
+            opacity: 1
+        }
+
+        /* Product list */
+        .prod-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+
+        .prod-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px
+        }
+
+        .prod-name {
+            font-size: 0.85rem;
+            font-weight: 500
+        }
+
+        .prod-sales {
+            font-size: 0.8rem;
+            color: #d4a44c
+        }
+
+        /* Animated Ring */
+        .ring-chart {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            position: relative;
+            background: conic-gradient(#d4a44c 0% 75%, #1f2937 75% 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .ring-inner {
+            width: 120px;
+            height: 120px;
+            background: #050a10;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center
+        }
+
+        .ring-inner span {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #f0d78c
+        }
+
+        .ring-inner small {
+            font-size: 0.7rem;
+            color: #8a8a8a
+        }
+
+        .back-btn {
+            position: absolute;
+            bottom: 20px;
+            left: 20px
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar">
+        <div style="font-size:1.5rem;font-weight:900;color:#f0d78c;margin-bottom:30px">Ramadan<span
+                style="color:#fff">Dash</span></div>
+        <div class="nav-item active">📊 Penjualan</div>
+        <div class="nav-item">📦 Stok Barang</div>
+        <div class="nav-item">👥 Pelanggan</div>
+        <div class="nav-item">📣 Laporan Promo</div>
+        <a href="index.html" class="nav-item back-btn" style="text-decoration:none">← Kembali ke Utama</a>
+    </div>
+    <div class="main">
+        <div class="header">
+            <h1>Dashboard Ramadan 1447 H</h1>
+            <div class="date-picker">🗓️ 1-20 Ramadan (Maret 2026)</div>
+        </div>
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">Total Omset Lebaran</div>
+                <div class="kpi-val">Rp 128.5M <span class="kpi-trend trend-up">↑ 24%</span></div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Pesanan Masuk</div>
+                <div class="kpi-val">1,452 <span class="kpi-trend trend-up">↑ 15%</span></div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Rata-rata Order (AOV)</div>
+                <div class="kpi-val">Rp 350K <span class="kpi-trend trend-up">↑ 8%</span></div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Tingkat Retur (Batal)</div>
+                <div class="kpi-val">1.2% <span class="kpi-trend trend-down">↓ 0.5%</span></div>
+            </div>
+        </div>
+        <div class="chart-row">
+            <div class="chart-card">
+                <div class="chart-title">Trend Penjualan Harian (Ramadan)</div>
+                <div class="bar-chart" id="barChart"></div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-title">Target Lebaran</div>
+                <div class="ring-chart">
+                    <div class="ring-inner"><span>75%</span><small>Tercapai</small></div>
+                </div>
+                <p style="text-align:center;font-size:0.8rem;color:#8a8a8a">Rp 128M dari Target Rp 170M</p>
+            </div>
+        </div>
+        <div class="chart-row" style="grid-template-columns:1fr 1fr">
+            <div class="chart-card">
+                <div class="chart-title">Top 5 Produk Terlaris</div>
+                <div class="prod-list">
+                    <div class="prod-item">
+                        <div>
+                            <div class="prod-name">🎁 Hampers Premium A</div>
+                            <div style="font-size:0.7rem;color:#8a8a8a">Paket Kue Kering</div>
+                        </div>
+                        <div class="prod-sales">450 terjual</div>
+                    </div>
+                    <div class="prod-item">
+                        <div>
+                            <div class="prod-name">👗 Gamis Silk Emerald</div>
+                            <div style="font-size:0.7rem;color:#8a8a8a">Baju Lebaran</div>
+                        </div>
+                        <div class="prod-sales">380 terjual</div>
+                    </div>
+                    <div class="prod-item">
+                        <div>
+                            <div class="prod-name">👔 Koko Kurta Modern</div>
+                            <div style="font-size:0.7rem;color:#8a8a8a">Baju Lebaran</div>
+                        </div>
+                        <div class="prod-sales">315 terjual</div>
+                    </div>
+                    <div class="prod-item">
+                        <div>
+                            <div class="prod-name">🥮 Nastar Wisman</div>
+                            <div style="font-size:0.7rem;color:#8a8a8a">Kue Lebaran Satuan</div>
+                        </div>
+                        <div class="prod-sales">280 terjual</div>
+                    </div>
+                    <div class="prod-item">
+                        <div>
+                            <div class="prod-name">👨‍👩‍👧‍👦 Set Seragam Royal</div>
+                            <div style="font-size:0.7rem;color:#8a8a8a">Sarimbit Keluarga</div>
+                        </div>
+                        <div class="prod-sales">150 terjual</div>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-title">Prediksi Stok Kritis (H-7)</div>
+                <div class="prod-list">
+                    <div class="prod-item" style="border-left:3px solid #ef4444">
+                        <div>
+                            <div class="prod-name" style="color:#ef4444">Kastengel Premium (250g)</div>
+                            <div style="font-size:0.7rem;color:#8a8a8a">Sisa: 12 item</div>
+                        </div><button
+                            style="padding:4px 12px;background:#ef4444;color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:0.7rem">Restock</button>
+                    </div>
+                    <div class="prod-item" style="border-left:3px solid #f59e0b">
+                        <div>
+                            <div class="prod-name" style="color:#f59e0b">Gamis Silk (Size M)</div>
+                            <div style="font-size:0.7rem;color:#8a8a8a">Sisa: 45 item</div>
+                        </div><button
+                            style="padding:4px 12px;background:#f59e0b;color:#000;border:none;border-radius:4px;cursor:pointer;font-size:0.7rem">Restock</button>
+                    </div>
+                    <div class="prod-item" style="border-left:3px solid #2dd4a0">
+                        <div>
+                            <div class="prod-name">Syrup Cocopandan</div>
+                            <div style="font-size:0.7rem;color:#8a8a8a">Sisa: 250 item</div>
+                        </div><span style="font-size:0.8rem;color:#2dd4a0">Aman</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Simulate chart data
+        const data = [12, 15, 14, 18, 22, 35, 40, 42, 45, 60, 70, 85, 95, 120];
+        const chart = document.getElementById('barChart');
+        data.forEach((val, i) => {
+            const percent = (val / 120) * 100;
+            const isHigh = percent > 80 ? 'fill1' : '';
+            chart.innerHTML += `<div class="bar-col"><div class="bar ${isHigh}" style="height:0" data-h="${percent}"><div class="bar-val">${val}M</div></div><div class="bar-label">R${i + 1}</div></div>`;
+        });
+        setTimeout(() => {
+            document.querySelectorAll('.bar').forEach(b => { b.style.height = b.dataset.h + '%' });
+        }, 300);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👗 Katalog Baju Lebaran Virtual</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0f1a;
+            color: #fff;
+            min-height: 100vh
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px)
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 60vh;
+            background: linear-gradient(rgba(10, 15, 26, 0.8), rgba(10, 15, 26, 1)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.1"><rect width="100" height="100" fill="%23d4a44c"/></svg>');
+            background-size: cover;
+            text-align: center;
+            padding: 20px;
+            position: relative
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            color: #f0d78c;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            text-transform: uppercase
+        }
+
+        .hero p {
+            color: #ccc;
+            font-size: 1.1rem;
+            letter-spacing: 4px;
+            text-transform: uppercase
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 90;
+            backdrop-filter: blur(20px);
+            flex-wrap: wrap
+        }
+
+        .filter-btn {
+            padding: 10px 24px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #aaa;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            border-color: #d4a44c;
+            color: #f0d78c;
+            background: rgba(212, 164, 76, 0.1)
+        }
+
+        .catalog {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 0;
+            overflow: hidden;
+            transition: all 0.4s;
+            position: relative
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(212, 164, 76, 0.5);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4)
+        }
+
+        .product-img {
+            height: 350px;
+            background: linear-gradient(135deg, #1f1a24, #0f172a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            position: relative;
+            overflow: hidden
+        }
+
+        .product-img::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="40" fill="none" stroke="%23ffffff" stroke-width="1" stroke-dasharray="2 4" opacity="0.1"/></svg>');
+            background-size: 150px;
+            animation: spin 30s linear infinite
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .product-card:hover .product-img {
+            font-size: 7rem
+        }
+
+        .product-info {
+            padding: 24px;
+            text-align: center
+        }
+
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 8px
+        }
+
+        .product-cat {
+            font-size: 0.75rem;
+            color: #d4a44c;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            display: block
+        }
+
+        .product-price {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #aaa;
+            margin-bottom: 20px
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 12px;
+            background: transparent;
+            border: 1px solid #d4a44c;
+            color: #f0d78c;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px
+        }
+
+        .action-btn.buy {
+            background: #d4a44c;
+            color: #000
+        }
+
+        .action-btn:hover {
+            filter: brightness(1.2)
+        }
+
+        /* Virtual Try-On Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            padding: 20px
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: all
+        }
+
+        .modal-content {
+            background: #111;
+            border: 1px solid rgba(212, 164, 76, 0.3);
+            width: 100%;
+            max-width: 500px;
+            border-radius: 16px;
+            padding: 30px;
+            position: relative;
+            text-align: center;
+            transform: translateY(30px);
+            transition: transform 0.4s
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0)
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer
+        }
+
+        .cam-preview {
+            width: 100%;
+            height: 300px;
+            background: #000;
+            border-radius: 12px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px dashed rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden
+        }
+
+        .tryon-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -20%);
+            font-size: 6rem;
+            opacity: 0.8;
+            pointer-events: none
+        }
+
+        .upload-btn {
+            padding: 12px 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.3s
+        }
+
+        .upload-btn:hover {
+            background: rgba(212, 164, 76, 0.2);
+            border-color: #d4a44c;
+            color: #f0d78c
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+    <header class="hero">
+        <div>
+            <h1>Eid Collection 2026</h1>
+            <p>Elegance in Every Thread</p>
+        </div>
+    </header>
+    <div class="filters">
+        <button class="filter-btn active" onclick="filter('all',this)">Semua Koleksi</button>
+        <button class="filter-btn" onclick="filter('wanita',this)">Wanita</button>
+        <button class="filter-btn" onclick="filter('pria',this)">Pria</button>
+        <button class="filter-btn" onclick="filter('keluarga',this)">Sarimbit Keluarga</button>
+    </div>
+    <div class="catalog" id="catalog">
+        <div class="product-card" data-cat="wanita">
+            <div class="product-img">👗</div>
+            <div class="product-info"><span class="product-cat">Koleksi Wanita</span>
+                <h3 class="product-name">Gamis Silk Emerald</h3>
+                <div class="product-price">Rp 450.000</div>
+                <div class="actions"><button class="action-btn" onclick="openTryOn('👗')">Try On</button><button
+                        class="action-btn buy">Beli</button></div>
+            </div>
+        </div>
+        <div class="product-card" data-cat="wanita">
+            <div class="product-img">🧕</div>
+            <div class="product-info"><span class="product-cat">Koleksi Wanita</span>
+                <h3 class="product-name">Setelan Tunik Pastel</h3>
+                <div class="product-price">Rp 380.000</div>
+                <div class="actions"><button class="action-btn" onclick="openTryOn('🧕')">Try On</button><button
+                        class="action-btn buy">Beli</button></div>
+            </div>
+        </div>
+        <div class="product-card" data-cat="pria">
+            <div class="product-img">👔</div>
+            <div class="product-info"><span class="product-cat">Koleksi Pria</span>
+                <h3 class="product-name">Koko Kurta Modern</h3>
+                <div class="product-price">Rp 275.000</div>
+                <div class="actions"><button class="action-btn" onclick="openTryOn('👔')">Try On</button><button
+                        class="action-btn buy">Beli</button></div>
+            </div>
+        </div>
+        <div class="product-card" data-cat="keluarga">
+            <div class="product-img">👨‍👩‍👧‍👦</div>
+            <div class="product-info"><span class="product-cat">Sarimbit Keluarga</span>
+                <h3 class="product-name">Set Seragam Royal Gold</h3>
+                <div class="product-price">Rp 1.250.000</div>
+                <div class="actions"><button class="action-btn" onclick="openTryOn('👨‍👩‍👧‍👦')">Try
+                        On</button><button class="action-btn buy">Beli</button></div>
+            </div>
+        </div>
+        <div class="product-card" data-cat="pria">
+            <div class="product-img">👕</div>
+            <div class="product-info"><span class="product-cat">Koleksi Pria</span>
+                <h3 class="product-name">Koko Lengan Pendek</h3>
+                <div class="product-price">Rp 210.000</div>
+                <div class="actions"><button class="action-btn" onclick="openTryOn('👕')">Try On</button><button
+                        class="action-btn buy">Beli</button></div>
+            </div>
+        </div>
+        <div class="product-card" data-cat="wanita">
+            <div class="product-img">👘</div>
+            <div class="product-info"><span class="product-cat">Koleksi Wanita</span>
+                <h3 class="product-name">Abaya Black Platinum</h3>
+                <div class="product-price">Rp 520.000</div>
+                <div class="actions"><button class="action-btn" onclick="openTryOn('👘')">Try On</button><button
+                        class="action-btn buy">Beli</button></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="tryOnModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeTryOn()">×</button>
+            <h2 style="font-family:'Playfair Display',serif;color:#f0d78c;margin-bottom:8px">Virtual Try-On</h2>
+            <p style="color:#8a8a8a;font-size:0.85rem">Lihat bagaimana baju ini terlihat di badanmu!</p>
+            <div class="cam-preview" id="camPreview">
+                <span style="color:#666;font-size:0.9rem" id="camText">Simulasi Kamera</span>
+                <div class="tryon-overlay" id="overlayItem">👗</div>
+            </div>
+            <button class="upload-btn"
+                onclick="alert('Ini simulasi. Aslinya ini akan meminta izin akses webcam atau file gambar.')">📸
+                Nyalakan Kamera / Upload Foto</button>
+        </div>
+    </div>
+
+    <script>
+        function filter(cat, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active');
+            document.querySelectorAll('.product-card').forEach(card => { if (cat === 'all' || card.dataset.cat === cat) card.style.display = 'block'; else card.style.display = 'none' });
+        }
+        function openTryOn(emoji) { document.getElementById('overlayItem').textContent = emoji; document.getElementById('tryOnModal').classList.add('active') }
+        function closeTryOn() { document.getElementById('tryOnModal').classList.remove('active') }
+    </script>
+</body>
+
+</html>

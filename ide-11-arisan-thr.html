@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💰 Arisan & THR Tracker</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0f1a;
+            color: #fff;
+            min-height: 100vh
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px 40px
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            background: linear-gradient(135deg, #f0d78c, #d4a44c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px
+        }
+
+        .hero p {
+            color: #8a8a8a;
+            max-width: 500px;
+            margin: 0 auto
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 20px
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 24px
+        }
+
+        .tab {
+            padding: 10px 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.04);
+            color: #8a8a8a;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.3s
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #d4a44c, #b8860b);
+            color: #000;
+            border-color: #d4a44c
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px)
+        }
+
+        .card h2 {
+            font-family: 'Playfair Display', serif;
+            color: #f0d78c;
+            font-size: 1.2rem;
+            margin-bottom: 16px
+        }
+
+        /* THR Envelope Animation */
+        .thr-envelope {
+            width: 200px;
+            height: 140px;
+            margin: 20px auto;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s
+        }
+
+        .thr-envelope:hover {
+            transform: scale(1.05)
+        }
+
+        .envelope-body {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #d4a44c, #b8860b);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .envelope-body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            border-top: 70px solid rgba(0, 0, 0, 0.15)
+        }
+
+        .envelope-text {
+            color: #fff;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            z-index: 1;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3)
+        }
+
+        .envelope-amount {
+            position: absolute;
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(45, 212, 160, 0.15);
+            border: 1px solid #2dd4a0;
+            color: #2dd4a0;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: all 0.5s
+        }
+
+        .thr-envelope.opened .envelope-amount {
+            opacity: 1;
+            bottom: 10px
+        }
+
+        /* THR list */
+        .thr-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            transition: background 0.2s
+        }
+
+        .thr-item:hover {
+            background: rgba(255, 255, 255, 0.02)
+        }
+
+        .thr-item:last-child {
+            border: none
+        }
+
+        .thr-name {
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .thr-amount {
+            color: #2dd4a0;
+            font-weight: 700
+        }
+
+        .thr-total {
+            text-align: center;
+            padding: 16px;
+            background: rgba(212, 164, 76, 0.08);
+            border-radius: 12px;
+            margin-top: 12px
+        }
+
+        .thr-total .amount {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #f0d78c
+        }
+
+        /* Arisan */
+        .arisan-member {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06)
+        }
+
+        .arisan-member:last-child {
+            border: none
+        }
+
+        .arisan-status {
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600
+        }
+
+        .arisan-status.lunas {
+            background: rgba(45, 212, 160, 0.15);
+            color: #2dd4a0
+        }
+
+        .arisan-status.belum {
+            background: rgba(251, 191, 36, 0.15);
+            color: #fbbf24
+        }
+
+        .arisan-status.giliran {
+            background: rgba(212, 164, 76, 0.2);
+            color: #f0d78c;
+            border: 1px solid rgba(212, 164, 76, 0.3)
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+            margin-bottom: 10px
+        }
+
+        input:focus {
+            border-color: #d4a44c
+        }
+
+        .btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #d4a44c, #b8860b);
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s;
+            width: 100%
+        }
+
+        .btn:hover {
+            transform: translateY(-2px)
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+    <header class="hero">
+        <h1>💰 Arisan & THR Tracker</h1>
+        <p>Kelola arisan keluarga & pantau pembagian THR dengan mudah</p>
+    </header>
+    <div class="container">
+        <div class="tabs"><button class="tab active" onclick="switchTab('thr',this)">💰 THR Tracker</button><button
+                class="tab" onclick="switchTab('arisan',this)">🎰 Arisan</button></div>
+        <!-- THR Section -->
+        <div id="thrSection">
+            <div style="text-align:center">
+                <div class="thr-envelope" id="envelope" onclick="openEnvelope()">
+                    <div class="envelope-body"><span class="envelope-text">💰 THR</span></div>
+                    <div class="envelope-amount" id="envAmount">Klik untuk buka!</div>
+                </div>
+            </div>
+            <div style="margin-top:70px"></div>
+            <div class="card">
+                <h2>📋 Daftar Pembagian THR</h2>
+                <div id="thrList"></div>
+                <div class="thr-total">
+                    <div style="color:#8a8a8a;font-size:0.8rem">Total THR</div>
+                    <div class="amount" id="thrTotal">Rp 0</div>
+                </div>
+            </div>
+            <div class="card">
+                <h2>➕ Tambah Penerima THR</h2>
+                <input type="text" id="thrName" placeholder="Nama anak/penerima...">
+                <input type="number" id="thrAmount" placeholder="Jumlah THR (Rp)..." value="50000">
+                <button class="btn" onclick="addThr()">💵 Tambah THR</button>
+            </div>
+        </div>
+        <!-- Arisan Section -->
+        <div id="arisanSection" style="display:none">
+            <div class="card">
+                <h2>🎰 Arisan Keluarga Lebaran</h2>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;text-align:center">
+                    <div style="background:rgba(255,255,255,0.03);padding:12px;border-radius:10px">
+                        <div style="font-size:1.3rem;font-weight:900;color:#f0d78c">Rp 100.000</div>
+                        <div style="font-size:0.7rem;color:#666">Iuran/bulan</div>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.03);padding:12px;border-radius:10px">
+                        <div style="font-size:1.3rem;font-weight:900;color:#2dd4a0">Rp 1.200.000</div>
+                        <div style="font-size:0.7rem;color:#666">Total per giliran</div>
+                    </div>
+                </div>
+                <div id="arisanList"></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        let thrData = [{ name: 'Aisyah', emoji: '👧', amount: 50000 }, { name: 'Budi', emoji: '👦', amount: 50000 }, { name: 'Cici', emoji: '👧', amount: 30000 }, { name: 'Dimas', emoji: '👦', amount: 30000 }, { name: 'Ela', emoji: '👶', amount: 20000 }];
+        let arisanData = [{ name: 'Pak Ahmad', status: 'lunas', month: 'Januari' }, { name: 'Bu Siti', status: 'lunas', month: 'Februari' }, { name: 'Pak Umar', status: 'giliran', month: 'Maret (Lebaran!)' }, { name: 'Bu Rina', status: 'belum', month: 'April' }, { name: 'Pak Joko', status: 'belum', month: 'Mei' }];
+        function renderThr() {
+            const list = document.getElementById('thrList'); list.innerHTML = '';
+            thrData.forEach(t => { list.innerHTML += `<div class="thr-item"><span class="thr-name">${t.emoji} ${t.name}</span><span class="thr-amount">Rp ${t.amount.toLocaleString('id-ID')}</span></div>`; });
+            document.getElementById('thrTotal').textContent = 'Rp ' + thrData.reduce((a, b) => a + b.amount, 0).toLocaleString('id-ID');
+        }
+        function addThr() {
+            const name = document.getElementById('thrName').value; const amount = parseInt(document.getElementById('thrAmount').value) || 0;
+            if (!name) { alert('Isi nama dulu!'); return }
+            const emojis = ['👦', '👧', '👶', '🧒']; thrData.push({ name, emoji: emojis[Math.floor(Math.random() * emojis.length)], amount }); renderThr();
+            document.getElementById('thrName').value = '';
+        }
+        function renderArisan() {
+            const list = document.getElementById('arisanList'); list.innerHTML = '';
+            arisanData.forEach(a => { list.innerHTML += `<div class="arisan-member"><span>${a.name} <span style="font-size:0.75rem;color:#666">(${a.month})</span></span><span class="arisan-status ${a.status}">${a.status === 'lunas' ? '✅ Lunas' : a.status === 'giliran' ? '🎯 Giliran Sekarang' : '⏳ Belum'}</span></div>`; });
+        }
+        function openEnvelope() {
+            const env = document.getElementById('envelope'); env.classList.add('opened');
+            const total = thrData.reduce((a, b) => a + b.amount, 0);
+            document.getElementById('envAmount').textContent = 'Rp ' + total.toLocaleString('id-ID');
+        }
+        function switchTab(tab, btn) { document.querySelectorAll('.tab').forEach(t => t.classList.remove('active')); btn.classList.add('active'); document.getElementById('thrSection').style.display = tab === 'thr' ? 'block' : 'none'; document.getElementById('arisanSection').style.display = tab === 'arisan' ? 'block' : 'none'; }
+        renderThr(); renderArisan();
+    </script>
+</body>
+
+</html>

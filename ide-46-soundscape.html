@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔊 Soundscape Ramadan & Lebaran</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .visualizer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .circle-ripple {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 200px;
+            height: 200px;
+            transform: translate(-50%, -50%);
+            border: 2px solid #2dd4a0;
+            border-radius: 50%;
+            animation: ripple 4s linear infinite;
+        }
+
+        .circle-ripple:nth-child(2) {
+            animation-delay: 1.3s;
+            border-color: #d4a44c;
+        }
+
+        .circle-ripple:nth-child(3) {
+            animation-delay: 2.6s;
+            border-color: #7c3aed;
+        }
+
+        @keyframes ripple {
+            0% {
+                width: 0;
+                height: 0;
+                opacity: 1;
+            }
+
+            100% {
+                width: 1000px;
+                height: 1000px;
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #2dd4a0, #1b8a5a);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        p.subtitle {
+            color: #cbd5e1;
+            margin-bottom: 50px;
+        }
+
+        .mixer {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .track {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 25px;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+        }
+
+        .track-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .track-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .slider-cont {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 5px;
+            background: #334155;
+            outline: none;
+            opacity: 0.8;
+            transition: opacity .2s;
+        }
+
+        .slider:hover {
+            opacity: 1;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #2dd4a0;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(45, 212, 160, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="visualizer">
+        <div class="circle-ripple"></div>
+        <div class="circle-ripple"></div>
+        <div class="circle-ripple"></div>
+    </div>
+
+    <a href="index.html" class="back-btn">← Kembali</a>
+
+    <div class="container">
+        <h1>Soundscape Lebaran</h1>
+        <p class="subtitle">Bangun suasana kampung halaman yang damai. Atur volume sesuai kenyamananmu.</p>
+
+        <div class="mixer">
+            <div class="track">
+                <span class="track-icon">🕌</span>
+                <div class="track-title">Takbir & Bedug Malam</div>
+                <div class="slider-cont">
+                    <span style="opacity:0.5">🔇</span>
+                    <input type="range" min="0" max="100" value="70" class="slider" id="v1">
+                    <span style="opacity:0.5">🔊</span>
+                </div>
+            </div>
+            <div class="track">
+                <span class="track-icon">🦗</span>
+                <div class="track-title">Suara Alam Pedesaan</div>
+                <div class="slider-cont">
+                    <span style="opacity:0.5">🔇</span>
+                    <input type="range" min="0" max="100" value="40" class="slider" id="v2">
+                    <span style="opacity:0.5">🔊</span>
+                </div>
+            </div>
+            <div class="track">
+                <span class="track-icon">👨‍👩‍👧‍👦</span>
+                <div class="track-title">Keriuhan Keluarga di Ruang Tamu</div>
+                <div class="slider-cont">
+                    <span style="opacity:0.5">🔇</span>
+                    <input type="range" min="0" max="100" value="0" class="slider" id="v3">
+                    <span style="opacity:0.5">🔊</span>
+                </div>
+            </div>
+            <div class="track">
+                <span class="track-icon">🍳</span>
+                <div class="track-title">Suara Masak Rendang di Dapur</div>
+                <div class="slider-cont">
+                    <span style="opacity:0.5">🔇</span>
+                    <input type="range" min="0" max="100" value="20" class="slider" id="v4">
+                    <span style="opacity:0.5">🔊</span>
+                </div>
+            </div>
+        </div>
+        <div style="margin-top: 50px; opacity: 0.6; font-size: 0.9rem;">
+            *Simulasi UI Mixer. Sambungkan ke Web Audio API untuk implementasi asli.
+        </div>
+    </div>
+</body>
+
+</html>

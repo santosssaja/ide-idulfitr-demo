@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍽️ Resep Khas Lebaran</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #faf6f0;
+            color: #2d2419;
+            min-height: 100vh
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(45, 36, 25, 0.08);
+            border: 1px solid rgba(45, 36, 25, 0.15);
+            color: #2d2419;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s
+        }
+
+        .back-btn:hover {
+            background: rgba(45, 36, 25, 0.15)
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px 40px;
+            background: linear-gradient(180deg, #f0e6d4, #faf6f0)
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            color: #5c3d1e;
+            margin-bottom: 12px
+        }
+
+        .hero p {
+            color: #8a7a6a;
+            max-width: 500px;
+            margin: 0 auto
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            padding: 20px;
+            flex-wrap: wrap
+        }
+
+        .tab {
+            padding: 8px 20px;
+            border: 2px solid #e0d5c5;
+            background: transparent;
+            color: #8a7a6a;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            transition: all 0.3s
+        }
+
+        .tab.active,
+        .tab:hover {
+            background: #5c3d1e;
+            color: #fff;
+            border-color: #5c3d1e
+        }
+
+        .recipes {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px
+        }
+
+        .recipe-card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s;
+            cursor: pointer
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12)
+        }
+
+        .recipe-img {
+            height: 180px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem
+        }
+
+        .recipe-img.kue {
+            background: linear-gradient(135deg, #f8e7c8, #f0d4a4)
+        }
+
+        .recipe-img.lauk {
+            background: linear-gradient(135deg, #fdd9c8, #f0b494)
+        }
+
+        .recipe-img.minuman {
+            background: linear-gradient(135deg, #c8f0e0, #a4e0c4)
+        }
+
+        .recipe-img.snack {
+            background: linear-gradient(135deg, #f0e4c8, #e0d0a4)
+        }
+
+        .recipe-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.9);
+            color: #5c3d1e
+        }
+
+        .recipe-body {
+            padding: 20px
+        }
+
+        .recipe-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: #3d2a14;
+            margin-bottom: 8px
+        }
+
+        .recipe-body .origin {
+            font-size: 0.75rem;
+            color: #a89a8a;
+            margin-bottom: 8px
+        }
+
+        .recipe-body p {
+            font-size: 0.85rem;
+            color: #7a6a5a;
+            line-height: 1.5;
+            margin-bottom: 12px
+        }
+
+        .recipe-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 0.75rem;
+            color: #a89a8a
+        }
+
+        .recipe-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+            padding: 20px
+        }
+
+        .modal-overlay.active {
+            display: flex
+        }
+
+        .modal {
+            background: #fff;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px;
+            position: relative;
+            animation: modalIn 0.3s ease
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95)
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1)
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(0, 0, 0, 0.06);
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .modal h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #3d2a14;
+            margin-bottom: 16px
+        }
+
+        .modal .step {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding: 12px;
+            border-radius: 12px;
+            background: #faf6f0;
+            align-items: flex-start
+        }
+
+        .modal .step-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #5c3d1e;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            flex-shrink: 0
+        }
+
+        .modal .step p {
+            font-size: 0.85rem;
+            color: #5a4a3a;
+            line-height: 1.5
+        }
+
+        .modal .ingredients {
+            margin-bottom: 20px
+        }
+
+        .modal .ingredients h3 {
+            font-size: 0.9rem;
+            color: #5c3d1e;
+            margin-bottom: 8px
+        }
+
+        .modal .ingredients li {
+            font-size: 0.85rem;
+            color: #7a6a5a;
+            margin-bottom: 4px;
+            list-style: none;
+            padding-left: 16px;
+            position: relative
+        }
+
+        .modal .ingredients li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #d4a44c
+        }
+
+        /* Checklist Section */
+        .checklist-section {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px
+        }
+
+        .checklist-section h2 {
+            font-family: 'Playfair Display', serif;
+            color: #5c3d1e;
+            text-align: center;
+            margin-bottom: 20px
+        }
+
+        .checklist {
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06)
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-bottom: 1px solid #f0e6d4;
+            cursor: pointer;
+            transition: background 0.2s
+        }
+
+        .checklist-item:hover {
+            background: #faf6f0
+        }
+
+        .checklist-item:last-child {
+            border-bottom: none
+        }
+
+        .checklist-item input {
+            width: 20px;
+            height: 20px;
+            accent-color: #5c3d1e
+        }
+
+        .checklist-item.checked {
+            opacity: 0.5;
+            text-decoration: line-through
+        }
+
+        .progress-info {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: #a89a8a
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+
+    <header class="hero">
+        <h1>🍽️ Resep Khas Lebaran<br>Nusantara</h1>
+        <p>Koleksi resep masakan & kue Lebaran favorit dari berbagai daerah Indonesia</p>
+    </header>
+
+    <nav class="tabs">
+        <button class="tab active" onclick="filterCat('all',this)">Semua</button>
+        <button class="tab" onclick="filterCat('kue',this)">🍪 Kue Kering</button>
+        <button class="tab" onclick="filterCat('lauk',this)">🍖 Lauk</button>
+        <button class="tab" onclick="filterCat('minuman',this)">🥤 Minuman</button>
+        <button class="tab" onclick="filterCat('snack',this)">🍿 Snack</button>
+    </nav>
+
+    <div class="recipes" id="recipes"></div>
+
+    <section class="checklist-section">
+        <h2>📋 Rencana Menu Lebaran</h2>
+        <div class="checklist" id="checklist"></div>
+        <div class="progress-info" id="checkProgress">0 dari 0 menu siap</div>
+    </section>
+
+    <div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+        <div class="modal" id="modalContent"></div>
+    </div>
+
+    <script>
+        const recipes = [
+            {
+                id: 1, name: 'Nastar', cat: 'kue', emoji: '🍪', origin: 'Nusantara', desc: 'Kue kering isi selai nanas yang lumer di mulut.', time: '120 min', difficulty: 'Sedang', servings: '50 pcs',
+                ingredients: ['250g tepung terigu', '175g mentega', '2 kuning telur', '50g gula halus', 'Selai nanas secukupnya', '1 kuning telur untuk olesan'],
+                steps: ['Kocok mentega dan gula hingga lembut', 'Masukkan kuning telur, aduk rata', 'Tambahkan tepung terigu, aduk hingga kalis', 'Ambil adonan, pipihkan, isi selai nanas, bulatkan', 'Tata di loyang, olesi kuning telur', 'Panggang 160°C selama 25 menit hingga keemasan']
+            },
+            {
+                id: 2, name: 'Kastengel', cat: 'kue', emoji: '🧀', origin: 'Belanda-Indo', desc: 'Kue keju renyah yang gurih dan meleleh di lidah.', time: '90 min', difficulty: 'Mudah', servings: '40 pcs',
+                ingredients: ['250g tepung terigu', '200g mentega', '150g keju edam parut', '2 kuning telur', 'Keju untuk topping'],
+                steps: ['Kocok mentega hingga pucat lembut', 'Masukkan kuning telur dan keju parut', 'Tambahkan tepung terigu, aduk rata', 'Giling adonan, potong bentuk persegi', 'Olesi kuning telur, tabur keju', 'Panggang 150°C selama 20 menit']
+            },
+            {
+                id: 3, name: 'Rendang', cat: 'lauk', emoji: '🥩', origin: 'Minangkabau', desc: 'Masakan daging khas Padang yang dimasak lama dengan santan & rempah.', time: '240 min', difficulty: 'Sulit', servings: '8 porsi',
+                ingredients: ['1 kg daging sapi', '1 liter santan', '10 cabai merah', '8 bawang merah', '5 bawang putih', 'Lengkuas, serai, daun jeruk, kunyit'],
+                steps: ['Haluskan bumbu: cabai, bawang merah, bawang putih, kunyit', 'Tumis bumbu halus hingga harum', 'Masukkan daging, aduk rata dengan bumbu', 'Tuang santan, masukkan serai, lengkuas, daun jeruk', 'Masak dengan api kecil sambil sesekali diaduk', 'Masak hingga santan menyusut dan daging empuk (3-4 jam)']
+            },
+            {
+                id: 4, name: 'Opor Ayam', cat: 'lauk', emoji: '🍗', origin: 'Jawa', desc: 'Ayam dimasak dalam kuah santan kuning yang gurih dan lembut.', time: '90 min', difficulty: 'Sedang', servings: '6 porsi',
+                ingredients: ['1 ekor ayam potong', '500ml santan', '5 bawang merah', '3 bawang putih', 'Kemiri, ketumbar, kunyit', 'Serai, daun salam, lengkuas'],
+                steps: ['Haluskan bumbu: bawang, kemiri, ketumbar, kunyit', 'Tumis bumbu halus hingga harum, masukkan serai dan daun salam', 'Masukkan ayam, aduk hingga berubah warna', 'Tuang santan, masak api kecil', 'Aduk sesekali agar santan tidak pecah', 'Masak hingga ayam empuk dan kuah mengental']
+            },
+            {
+                id: 5, name: 'Ketupat', cat: 'lauk', emoji: '🟩', origin: 'Nusantara', desc: 'Nasi dimasak dalam anyaman daun kelapa, simbol khas Lebaran.', time: '180 min', difficulty: 'Sedang', servings: '10 buah',
+                ingredients: ['Daun kelapa muda', 'Beras secukupnya', 'Air', 'Garam'],
+                steps: ['Anyam daun kelapa menjadi bentuk ketupat', 'Isi dengan beras hingga 3/4 bagian', 'Rebus dalam air mendidih selama 3-4 jam', 'Angkat dan tiriskan', 'Biarkan dingin sebelum dipotong', 'Sajikan dengan opor atau sayur']
+            },
+            {
+                id: 6, name: 'Es Cendol', cat: 'minuman', emoji: '🥤', origin: 'Jawa Barat', desc: 'Minuman segar dari tepung beras hijau, santan, dan gula merah.', time: '45 min', difficulty: 'Mudah', servings: '6 gelas',
+                ingredients: ['100g tepung beras', '1 sdt air daun suji', '500ml santan', '200g gula merah', 'Es batu'],
+                steps: ['Masak tepung beras+air+pewarna hijau hingga kental', 'Cetak cendol dengan saringan ke air es', 'Rebus gula merah dengan air hingga menjadi sirup', 'Siapkan gelas, isi cendol, es batu', 'Siram santan dan sirup gula merah', 'Aduk dan sajikan dingin']
+            },
+            {
+                id: 7, name: 'Putri Salju', cat: 'kue', emoji: '❄️', origin: 'Nusantara', desc: 'Kue kering lembut yang dibalut gula halus seperti salju.', time: '60 min', difficulty: 'Mudah', servings: '40 pcs',
+                ingredients: ['200g tepung terigu', '150g mentega', '30g gula halus', '50g kacang mede halus', 'Gula halus untuk taburan'],
+                steps: ['Kocok mentega dan gula hingga pucat', 'Masukkan tepung dan kacang mede halus', 'Aduk rata hingga bisa dipulung', 'Bentuk bulan sabit, tata di loyang', 'Panggang 150°C selama 20 menit', 'Selagi hangat, gulingkan di gula halus']
+            },
+            {
+                id: 8, name: 'Sirup Markisa', cat: 'minuman', emoji: '🍹', origin: 'Sulawesi', desc: 'Minuman segar khas dari buah markisa asli Makassar.', time: '15 min', difficulty: 'Mudah', servings: '4 gelas',
+                ingredients: ['100ml sirup markisa', 'Es batu', 'Air dingin', 'Gula secukupnya'],
+                steps: ['Siapkan gelas', 'Tuang sirup markisa', 'Tambahkan air dingin dan es batu', 'Aduk rata, tambahkan gula jika perlu', 'Sajikan dingin']
+            },
+        ];
+
+        function renderRecipes(cat = 'all') {
+            const container = document.getElementById('recipes');
+            container.innerHTML = '';
+            const filtered = cat === 'all' ? recipes : recipes.filter(r => r.cat === cat);
+            filtered.forEach(r => {
+                const card = document.createElement('div');
+                card.className = 'recipe-card';
+                card.onclick = () => openModal(r);
+                card.innerHTML = `
+            <div class="recipe-img ${r.cat}">
+                <span style="font-size:4rem">${r.emoji}</span>
+                <span class="recipe-badge">${r.cat === 'kue' ? '🍪 Kue' : r.cat === 'lauk' ? '🍖 Lauk' : r.cat === 'minuman' ? '🥤 Minuman' : '🍿 Snack'}</span>
+            </div>
+            <div class="recipe-body">
+                <h3>${r.name}</h3>
+                <div class="origin">📍 ${r.origin}</div>
+                <p>${r.desc}</p>
+                <div class="recipe-meta">
+                    <span>⏱ ${r.time}</span>
+                    <span>📊 ${r.difficulty}</span>
+                    <span>🍽 ${r.servings}</span>
+                </div>
+            </div>`;
+                container.appendChild(card);
+            });
+        }
+
+        function filterCat(cat, btn) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            renderRecipes(cat);
+        }
+
+        function openModal(r) {
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modalContent');
+            content.innerHTML = `
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <h2>${r.emoji} ${r.name}</h2>
+        <div class="recipe-meta" style="margin-bottom:16px"><span>⏱ ${r.time}</span><span>📊 ${r.difficulty}</span><span>🍽 ${r.servings}</span></div>
+        <p style="color:#7a6a5a;margin-bottom:20px">${r.desc}</p>
+        <div class="ingredients"><h3>🧂 Bahan-bahan</h3><ul>${r.ingredients.map(i => `<li>${i}</li>`).join('')}</ul></div>
+        <h3 style="color:#5c3d1e;margin-bottom:12px">👩‍🍳 Langkah-langkah</h3>
+        ${r.steps.map((s, i) => `<div class="step"><div class="step-num">${i + 1}</div><p>${s}</p></div>`).join('')}`;
+            modal.classList.add('active');
+        }
+        function closeModal() { document.getElementById('modal').classList.remove('active') }
+
+        // Checklist
+        const menuItems = ['Rendang', 'Opor Ayam', 'Ketupat', 'Nastar', 'Kastengel', 'Putri Salju', 'Es Cendol', 'Sirup Markisa'];
+        function renderChecklist() {
+            const cl = document.getElementById('checklist');
+            cl.innerHTML = '';
+            const checked = JSON.parse(localStorage.getItem('lebaranMenu') || '[]');
+            menuItems.forEach(m => {
+                const item = document.createElement('div');
+                item.className = 'checklist-item' + (checked.includes(m) ? ' checked' : '');
+                item.innerHTML = `<input type="checkbox" ${checked.includes(m) ? 'checked' : ''} onchange="toggleMenu('${m}',this)"><span>${m}</span>`;
+                cl.appendChild(item);
+            });
+            document.getElementById('checkProgress').textContent = `${checked.length} dari ${menuItems.length} menu siap ✨`;
+        }
+        function toggleMenu(name, el) {
+            let checked = JSON.parse(localStorage.getItem('lebaranMenu') || '[]');
+            if (el.checked) checked.push(name); else checked = checked.filter(c => c !== name);
+            localStorage.setItem('lebaranMenu', JSON.stringify(checked));
+            renderChecklist();
+        }
+        renderRecipes(); renderChecklist();
+    </script>
+</body>
+
+</html>

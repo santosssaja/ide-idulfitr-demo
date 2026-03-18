@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📖 Cerita Interaktif Ramadan</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0f1a;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px)
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        .story-container {
+            max-width: 600px;
+            width: 100%;
+            padding: 20px;
+            margin-top: 40px
+        }
+
+        .scene {
+            animation: fadeIn 0.6s ease
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .scene-illustration {
+            text-align: center;
+            font-size: 5rem;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 30px rgba(212, 164, 76, 0.2))
+        }
+
+        .scene-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: #f0d78c;
+            text-align: center;
+            margin-bottom: 16px
+        }
+
+        .scene-text {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+            text-align: center;
+            margin-bottom: 24px;
+            padding: 0 10px
+        }
+
+        .choices {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px
+        }
+
+        .choice-btn {
+            padding: 14px 20px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: #ccc;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .choice-btn:hover {
+            background: rgba(212, 164, 76, 0.1);
+            border-color: rgba(212, 164, 76, 0.3);
+            transform: translateX(5px);
+            color: #f0d78c
+        }
+
+        .choice-icon {
+            font-size: 1.3rem;
+            flex-shrink: 0
+        }
+
+        .lesson-box {
+            background: rgba(45, 212, 160, 0.08);
+            border: 1px solid rgba(45, 212, 160, 0.2);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 16px;
+            text-align: center
+        }
+
+        .lesson-box h4 {
+            color: #2dd4a0;
+            font-size: 0.85rem;
+            margin-bottom: 6px
+        }
+
+        .lesson-box p {
+            font-size: 0.8rem;
+            color: #8a8a8a;
+            line-height: 1.5
+        }
+
+        .progress-dots {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            margin-bottom: 20px
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s
+        }
+
+        .dot.active {
+            background: #d4a44c;
+            box-shadow: 0 0 10px rgba(212, 164, 76, 0.4)
+        }
+
+        .dot.done {
+            background: #2dd4a0
+        }
+
+        .tts-btn {
+            display: block;
+            margin: 0 auto 16px;
+            padding: 8px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s
+        }
+
+        .tts-btn:hover {
+            background: rgba(212, 164, 76, 0.1);
+            color: #f0d78c
+        }
+
+        .restart-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #d4a44c, #b8860b);
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-2px)
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+    <div class="story-container">
+        <div class="progress-dots" id="dots"></div>
+        <div id="sceneArea"></div>
+    </div>
+    <script>
+        const scenes = {
+            start: {
+                icon: '🌅', title: 'Hari Pertama Ramadan', text: 'Pagi hari, matahari belum terbit. Suara adzan Subuh membangunkan Aisyah dan adiknya, Haris. Hari ini adalah hari pertama mereka berpuasa penuh!', lesson: null, choices: [
+                    { text: '🌙 Bangun untuk sahur bersama keluarga', next: 'sahur' },
+                    { text: '😴 Tidur lagi karena masih mengantuk', next: 'tidur' }
+                ]
+            },
+            sahur: {
+                icon: '🍚', title: 'Sahur Bersama Keluarga', text: 'Aisyah dan Haris bangun dan bergabung dengan Ibu dan Ayah di meja makan. "Makan yang banyak ya, biar kuat puasa," kata Ibu sambil menyajikan nasi goreng hangat.', lesson: { title: '💡 Pelajaran', text: 'Sahur adalah sunnah yang memberikan kekuatan untuk berpuasa. Rasulullah SAW bersabda: "Bersahurlah kalian karena sesungguhnya pada sahur itu terdapat berkah."' }, choices: [
+                    { text: '🕌 Lanjut sholat Subuh berjamaah', next: 'subuh' },
+                    { text: '📱 Main HP sambil menunggu imsak', next: 'main_hp' }
+                ]
+            },
+            tidur: {
+                icon: '😴', title: 'Ketiduran Lagi', text: 'Aisyah memutuskan tidur lagi. Ketika bangun, waktu sahur sudah lewat! Perutnya keroncongan tapi ia tetap semangat berpuasa meski tanpa sahur.', lesson: { title: '💡 Pelajaran', text: 'Meski melewatkan sahur, puasa tetap sah. Tapi sahur memberi kekuatan dan berkah. Lebih baik bangun meski hanya minum air.' }, choices: [
+                    { text: '💪 Tetap semangat puasa', next: 'sekolah' }
+                ]
+            },
+            subuh: {
+                icon: '🕌', title: 'Sholat Subuh Berjamaah', text: 'Di masjid, Aisyah sholat Subuh bersama Ayah. Setelah sholat, sang imam membaca dzikir pagi. Udara pagi sangat sejuk dan menyegarkan.', lesson: { title: '💡 Pelajaran', text: 'Sholat berjamaah pahalanya 27 kali lipat dibanding sholat sendiri. Dzikir pagi juga melindungi kita sepanjang hari.' }, choices: [
+                    { text: '📚 Berangkat sekolah', next: 'sekolah' }
+                ]
+            },
+            main_hp: {
+                icon: '📱', title: 'Bermain HP', text: 'Aisyah asyik bermain HP hingga tak terasa waktu Subuh hampir habis. Ia buru-buru sholat sendiri. Paginya ia merasa sedikit menyesal.', lesson: { title: '💡 Pelajaran', text: 'Waktu pagi setelah sahur adalah waktu yang berharga. Lebih baik digunakan untuk ibadah daripada bermain gadget.' }, choices: [
+                    { text: '📚 Berangkat sekolah', next: 'sekolah' }
+                ]
+            },
+            sekolah: {
+                icon: '📚', title: 'Di Sekolah', text: 'Siang hari di sekolah. Perut Aisyah mulai terasa lapar. Teman-temannya yang tidak puasa sedang makan siang di kantin. "Aisyah, mau makan?" ajak temannya.', lesson: null, choices: [
+                    { text: '🤲 Tetap berpuasa dan bermain di perpustakaan', next: 'sabar' },
+                    { text: '😋 Menerima tawaran karena kelaparan', next: 'batal' }
+                ]
+            },
+            sabar: {
+                icon: '💪', title: 'Tetap Sabar', text: 'Aisyah memilih tetap berpuasa. Ia pergi ke perpustakaan dan membaca buku cerita. "Aku bisa!" katanya dalam hati. Tak terasa, waktu berbuka pun tiba!', lesson: { title: '💡 Pelajaran', text: 'Sabar adalah inti dari puasa. Allah berfirman: "Sesungguhnya hanya orang-orang yang bersabarlah yang dicukupkan pahala mereka tanpa batas." (QS. Az-Zumar: 10)' }, choices: [
+                    { text: '🌅 Menuju waktu berbuka!', next: 'buka' }
+                ]
+            },
+            batal: {
+                icon: '😔', title: 'Tidak Kuat', text: 'Aisyah akhirnya makan karena tidak kuat menahan lapar. Ia merasa sedih dan menyesal. Tapi Ayahnya berkata, "Tidak apa-apa, tahun depan kamu pasti lebih kuat."', lesson: { title: '💡 Pelajaran', text: 'Jika belum kuat puasa penuh, tidak apa-apa. Yang penting terus berusaha dan berlatih. Allah menilai niat dan usaha kita.' }, choices: [
+                    { text: '💪 Berjanji akan lebih kuat besok', next: 'buka' }
+                ]
+            },
+            buka: {
+                icon: '🌅', title: 'Berbuka Puasa!', text: 'Adzan Maghrib berkumandang! Aisyah berbuka dengan kurma dan air putih, lalu makan bersama keluarga. Masakan Ibu sangat lezat hari ini!', lesson: { title: '💡 Pelajaran', text: 'Sunnah berbuka puasa adalah dengan kurma dan air. Rasulullah bersabda: "Apabila seseorang berbuka, hendaknya berbuka dengan kurma."' }, choices: [
+                    { text: '🕌 Pergi sholat Tarawih', next: 'tarawih' },
+                    { text: '📺 Menonton TV setelah makan', next: 'tv' }
+                ]
+            },
+            tarawih: {
+                icon: '🕌', title: 'Sholat Tarawih', text: 'Aisyah pergi ke masjid untuk sholat Tarawih. Suara imam yang merdu membaca Al-Quran membuat hatinya tenang. Setelah Tarawih, ia dan teman-temannya bermain di halaman masjid.', lesson: { title: '💡 Pelajaran', text: 'Sholat Tarawih adalah sunnah muakkadah di bulan Ramadan. Siapa yang sholat Tarawih dengan iman dan mengharap ridha Allah, akan diampuni dosa-dosanya.' }, choices: [
+                    { text: '🌙 Menjelang Lebaran...', next: 'lebaran' }
+                ]
+            },
+            tv: {
+                icon: '📺', title: 'Menonton TV', text: 'Aisyah menonton TV hingga larut. Keesokan harinya ia kesiangan sahur lagi. Ia mulai belajar bahwa manajemen waktu sangat penting di bulan Ramadan.', lesson: { title: '💡 Pelajaran', text: 'Bulan Ramadan adalah waktu yang sangat berharga. Gunakan untuk ibadah, belajar, dan hal-hal positif. Jangan sia-siakan!' }, choices: [
+                    { text: '🌙 Menjelang Lebaran...', next: 'lebaran' }
+                ]
+            },
+            lebaran: { icon: '🌙✨', title: 'Hari Raya Idul Fitri!', text: 'Akhirnya tiba hari yang dinantikan! Aisyah dan Haris memakai baju baru. Mereka pergi sholat Ied bersama keluarga, lalu bersilaturahmi ke rumah kakek nenek. "Selamat Hari Raya! Mohon maaf lahir dan batin!" 🤲', lesson: { title: '🎉 Selamat!', text: 'Kamu telah menyelesaikan cerita! Ramadan mengajarkan kita tentang kesabaran, keikhlasan, dan rasa syukur. Selamat Hari Raya Idul Fitri!' }, choices: [] }
+        };
+        const sceneOrder = ['start', 'sahur', 'tidur', 'subuh', 'main_hp', 'sekolah', 'sabar', 'batal', 'buka', 'tarawih', 'tv', 'lebaran'];
+        let currentScene = 'start'; let visitedScenes = new Set();
+        function speak(text) { if ('speechSynthesis' in window) { const u = new SpeechSynthesisUtterance(text); u.lang = 'id-ID'; u.rate = 0.9; speechSynthesis.speak(u) } }
+        function renderScene(key) {
+            currentScene = key; visitedScenes.add(key);
+            const s = scenes[key]; const area = document.getElementById('sceneArea');
+            let html = `<div class="scene"><div class="scene-illustration">${s.icon}</div><div class="scene-title">${s.title}</div>`;
+            html += `<button class="tts-btn" onclick="speak('${s.text.replace(/'/g, "\\'")}')">🔊 Dengarkan Cerita</button>`;
+            html += `<div class="scene-text">${s.text}</div>`;
+            if (s.lesson) html += `<div class="lesson-box"><h4>${s.lesson.title}</h4><p>${s.lesson.text}</p></div>`;
+            if (s.choices.length > 0) {
+                html += '<div class="choices">';
+                s.choices.forEach(c => { html += `<div class="choice-btn" onclick="renderScene('${c.next}')"><span class="choice-icon">➤</span>${c.text}</div>` });
+                html += '</div>';
+            } else {
+                html += '<button class="restart-btn" onclick="renderScene(\'start\')">🔄 Mulai Lagi dari Awal</button>';
+            }
+            html += '</div>';
+            area.innerHTML = html;
+            // Update dots
+            const dots = document.getElementById('dots'); dots.innerHTML = '';
+            sceneOrder.forEach(sk => { const d = document.createElement('div'); d.className = 'dot' + (sk === key ? ' active' : '') + (visitedScenes.has(sk) && sk !== key ? ' done' : ''); dots.appendChild(d) });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        renderScene('start');
+    </script>
+</body>
+
+</html>

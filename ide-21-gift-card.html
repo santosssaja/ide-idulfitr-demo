@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💳 Gift Card & Voucher Generator</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0f1a;
+            color: #fff;
+            min-height: 100vh
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px)
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px 30px
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            background: linear-gradient(135deg, #f0d78c, #d4a44c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px
+        }
+
+        .hero p {
+            color: #8a8a8a;
+            max-width: 500px;
+            margin: 0 auto
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 30px
+        }
+
+        @media(max-width:768px) {
+            .container {
+                grid-template-columns: 1fr
+            }
+        }
+
+        /* Form panel */
+        .editor-panel {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 24px
+        }
+
+        .editor-panel h2 {
+            font-family: 'Playfair Display', serif;
+            color: #f0d78c;
+            font-size: 1.2rem;
+            margin-bottom: 20px
+        }
+
+        .form-group {
+            margin-bottom: 16px
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            color: #aaa;
+            margin-bottom: 6px
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.3s
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #d4a44c
+        }
+
+        select option {
+            background: #111
+        }
+
+        .color-options {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px
+        }
+
+        .color-opt {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s
+        }
+
+        .color-opt.active {
+            border-color: #fff;
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5)
+        }
+
+        /* Preview panel */
+        .preview-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: sticky;
+            top: 20px
+        }
+
+        .voucher-container {
+            width: 100%;
+            max-width: 450px;
+            aspect-ratio: 1.8/1;
+            perspective: 1000px;
+            margin-bottom: 30px
+        }
+
+        .voucher {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            transition: transform 0.5s;
+            transform-style: preserve-3d;
+            cursor: pointer
+        }
+
+        .voucher.flip {
+            transform: rotateY(180deg)
+        }
+
+        .v-front,
+        .v-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column
+        }
+
+        /* Themes */
+        .v-theme-gold {
+            background: linear-gradient(135deg, #d4a44c, #b8860b);
+            color: #111;
+            border: 1px solid #f0d78c
+        }
+
+        .v-theme-green {
+            background: linear-gradient(135deg, #1b8a5a, #0d3320);
+            color: #fff;
+            border: 1px solid #2dd4a0
+        }
+
+        .v-theme-dark {
+            background: linear-gradient(135deg, #1a1a2e, #0f0f1a);
+            color: #f0d78c;
+            border: 1px solid #d4a44c
+        }
+
+        /* Front content */
+        .v-front {
+            justify-content: space-between
+        }
+
+        .v-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .v-brand {
+            font-weight: 900;
+            letter-spacing: 1px;
+            font-size: 1.1rem
+        }
+
+        .v-type {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.8
+        }
+
+        .v-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-align: center;
+            line-height: 1
+        }
+
+        .v-text {
+            text-align: center;
+            font-size: 1rem;
+            margin-top: 8px;
+            font-weight: 600
+        }
+
+        .v-footer {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            display: flex;
+            justify-content: space-between
+        }
+
+        /* Back content */
+        .v-back {
+            transform: rotateY(180deg);
+            background: #fff;
+            color: #111;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border: 1px solid #ddd
+        }
+
+        .v-qr {
+            width: 100px;
+            height: 100px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect x="10" y="10" width="30" height="30" fill="none" stroke="%23000" stroke-width="4"/><rect x="60" y="10" width="30" height="30" fill="none" stroke="%23000" stroke-width="4"/><rect x="10" y="60" width="30" height="30" fill="none" stroke="%23000" stroke-width="4"/><rect x="20" y="20" width="10" height="10" fill="%23000"/><rect x="70" y="20" width="10" height="10" fill="%23000"/><rect x="20" y="70" width="10" height="10" fill="%23000"/><rect x="50" y="50" width="10" height="10" fill="%23000"/><rect x="70" y="50" width="20" height="10" fill="%23000"/><rect x="60" y="70" width="10" height="20" fill="%23000"/><rect x="80" y="80" width="10" height="10" fill="%23000"/></svg>') no-repeat center;
+            margin-bottom: 16px
+        }
+
+        .v-code {
+            font-family: monospace;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            font-weight: bold;
+            margin-bottom: 8px
+        }
+
+        .v-msg {
+            font-size: 0.8rem;
+            color: #666;
+            line-height: 1.5
+        }
+
+        .v-decor {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.2) 0%, transparent 40%), radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.1) 0%, transparent 40%)
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            width: 100%;
+            max-width: 450px
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px;
+            background: linear-gradient(135deg, #d4a44c, #b8860b);
+            color: #000;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.3s
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 164, 76, 0.4)
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #d4a44c;
+            color: #f0d78c
+        }
+
+        .btn-outline:hover {
+            background: rgba(212, 164, 76, 0.1)
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+    <header class="hero">
+        <h1>💳 Gift Card & Voucher Generator</h1>
+        <p>Buat voucher digital kustom bertema Lebaran untuk promosi bisnismu</p>
+    </header>
+    <div class="container">
+        <div class="editor-panel">
+            <h2>🛠️ Kustomisasi Voucher</h2>
+            <div class="form-group"><label>Nama Bisnis / Brand</label><input type="text" id="inBrand" value="BRAND NAME"
+                    oninput="updateVoucher()"></div>
+            <div class="form-group"><label>Jenis Voucher</label>
+                <select id="inType" onchange="updateVoucher()">
+                    <option value="GIFT CARD LEBARAN">Gift Card Lebaran</option>
+                    <option value="VOUCHER DISKON">Voucher Diskon</option>
+                    <option value="CASHBACK">Voucher Cashback</option>
+                </select>
+            </div>
+            <div class="form-group"><label>Nominal / Diskon</label><input type="text" id="inValue" value="Rp 100.000"
+                    oninput="updateVoucher()"></div>
+            <div class="form-group"><label>Pesan Tambahan</label><input type="text" id="inMsg"
+                    value="Selamat Hari Raya Idul Fitri" oninput="updateVoucher()"></div>
+            <div class="form-group"><label>Kode Unik</label><input type="text" id="inCode" value="LBRN2026"
+                    oninput="updateVoucher()" style="text-transform:uppercase"></div>
+            <div class="form-group"><label>Tema Warna</label>
+                <div class="color-options">
+                    <div class="color-opt active" style="background:#d4a44c" onclick="setTheme('gold',this)"></div>
+                    <div class="color-opt" style="background:#1b8a5a" onclick="setTheme('green',this)"></div>
+                    <div class="color-opt" style="background:#1a1a2e" onclick="setTheme('dark',this)"></div>
+                </div>
+            </div>
+        </div>
+        <div class="preview-panel">
+            <p style="color:#8a8a8a;font-size:0.8rem;margin-bottom:12px">💡 Klik kartu untuk melihat sisi belakang (QR
+                Code)</p>
+            <div class="voucher-container" onclick="document.getElementById('voucher').classList.toggle('flip')">
+                <div class="voucher v-theme-gold" id="voucher">
+                    <div class="v-front">
+                        <div class="v-decor"></div>
+                        <div class="v-header">
+                            <div class="v-brand" id="outBrand">BRAND NAME</div>
+                            <div class="v-type" id="outType">GIFT CARD LEBARAN</div>
+                        </div>
+                        <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+                            <div class="v-value" id="outValue">Rp 100.000</div>
+                            <div class="v-text" id="outMsg">Selamat Hari Raya Idul Fitri</div>
+                        </div>
+                        <div class="v-footer">
+                            <div>Valid until: 30 Mei 2026</div>
+                            <div>🌙 1447 H</div>
+                        </div>
+                    </div>
+                    <div class="v-back">
+                        <div class="v-qr"></div>
+                        <div class="v-code" id="outCode">LBRN2026</div>
+                        <div class="v-msg">Tunjukkan QR atau masukkan kode promo ini saat checkout.<br>Syarat &
+                            ketentuan berlaku.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="actions">
+                <button class="btn btn-outline" onclick="alert('Link berhasil di-copy! 🔗')">🔗 Copy Link</button>
+                <button class="btn" onclick="downloadVoucher()">⬇️ Download Image</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        function updateVoucher() {
+            document.getElementById('outBrand').textContent = document.getElementById('inBrand').value || 'BRAND NAME';
+            document.getElementById('outType').textContent = document.getElementById('inType').value;
+            document.getElementById('outValue').textContent = document.getElementById('inValue').value || '0';
+            document.getElementById('outMsg').textContent = document.getElementById('inMsg').value;
+            document.getElementById('outCode').textContent = document.getElementById('inCode').value.toUpperCase() || 'CODE';
+        }
+        function setTheme(theme, btn) {
+            document.querySelectorAll('.color-opt').forEach(b => b.classList.remove('active')); btn.classList.add('active');
+            const v = document.getElementById('voucher'); v.className = 'voucher v-theme-' + theme + (v.classList.contains('flip') ? ' flip' : '');
+        }
+        function downloadVoucher() { alert('Mendownload desain voucher... ⬇️') }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⏰ Time Capsule Lebaran</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+
+        .bg-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.2) 0%, transparent 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 600px;
+            padding: 40px;
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: #d4a44c;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #cbd5e1;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            text-align: left;
+        }
+
+        label {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #7c3aed;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            color: #fff;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Inter', sans-serif;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(124, 58, 237, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-glow"></div>
+    <a href="index.html" class="back-btn">← Kembali</a>
+
+    <div class="container">
+        <div class="icon">⌛</div>
+        <h1>Time Capsule Lebaran</h1>
+        <p>Tulis pesan, doa, atau target untuk dirimu sendiri di Lebaran tahun depan. Kapsul ini akan terkunci dan
+            dikirim otomatis via email saat Idul Fitri 1448 H.</p>
+
+        <form onsubmit="sealCapsule(event)">
+            <div>
+                <label>Email Tujuan</label>
+                <input type="email" placeholder="email@contoh.com" required>
+            </div>
+            <div>
+                <label>Pesan untuk Dirimu Tahun Depan</label>
+                <textarea placeholder="Hai diriku di tahun depan! Semoga tahun ini kamu sudah..." required></textarea>
+            </div>
+            <button type="submit" class="btn">Segel Kapsul Waktu 🔒</button>
+        </form>
+    </div>
+
+    <script>
+        function sealCapsule(e) {
+            e.preventDefault();
+            const btn = document.querySelector('.btn');
+            btn.innerHTML = 'Menyegel... ⏳';
+            btn.style.opacity = '0.7';
+            setTimeout(() => {
+                document.querySelector('.container').innerHTML = `
+                    <div class="icon" style="font-size: 5rem; animation: none; transform: scale(1.2);">🔒✨</div>
+                    <h1 style="color: #10b981;">Terkunci Rapat!</h1>
+                    <p style="font-size: 1.1rem;">Kapsul waktumu telah disegel dengan aman di server.<br><br>Pesan ini akan dikirimkan ke emailmu pada <strong>Idul Fitri tahun depan</strong>. Sampai jumpa!</p>
+                `;
+            }, 1500);
+        }
+    </script>
+</body>
+
+</html>

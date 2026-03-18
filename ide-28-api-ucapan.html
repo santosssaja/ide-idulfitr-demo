@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚙️ API Ucapan Lebaran</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fafafa;
+            color: #333;
+            min-height: 100vh
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: #fff;
+            border: 1px solid #ddd;
+            color: #333;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05)
+        }
+
+        .back-btn:hover {
+            background: #f0f0f0
+        }
+
+        .header {
+            background: #111827;
+            color: #fff;
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 4px solid #10b981
+        }
+
+        .header h1 {
+            font-family: 'Fira Code', monospace;
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            color: #10b981
+        }
+
+        .header p {
+            color: #9ca3af;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px
+        }
+
+        .endpoint-card {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03)
+        }
+
+        .ep-header {
+            padding: 16px 24px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            background: #f9fafb
+        }
+
+        .ep-method {
+            background: #10b981;
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            font-weight: 700
+        }
+
+        .ep-path {
+            font-family: 'Fira Code', monospace;
+            font-size: 1rem;
+            color: #111827;
+            font-weight: 600
+        }
+
+        .ep-desc {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-left: auto
+        }
+
+        .ep-body {
+            padding: 24px;
+            display: block
+        }
+
+        h3 {
+            font-size: 0.95rem;
+            color: #374151;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px
+        }
+
+        .params-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px
+        }
+
+        .params-table th {
+            text-align: left;
+            padding: 10px;
+            border-bottom: 2px solid #e5e7eb;
+            font-size: 0.8rem;
+            color: #6b7280;
+            text-transform: uppercase
+        }
+
+        .params-table td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 0.9rem
+        }
+
+        .params-table code {
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            color: #ef4444
+        }
+
+        .req-res {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px
+        }
+
+        @media(max-width:768px) {
+            .req-res {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .code-block {
+            background: #1f2937;
+            border-radius: 8px;
+            overflow: hidden
+        }
+
+        .cb-header {
+            background: #111827;
+            padding: 8px 16px;
+            font-size: 0.75rem;
+            color: #9ca3af;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #374151
+        }
+
+        .cb-content {
+            padding: 16px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            color: #d1d5db;
+            overflow-x: auto
+        }
+
+        .string {
+            color: #10b981
+        }
+
+        .key {
+            color: #93c5fd
+        }
+
+        .num {
+            color: #f59e0b
+        }
+
+        .playground {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 40px
+        }
+
+        .play-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background: #10b981;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: background 0.2s
+        }
+
+        .btn:hover {
+            background: #059669
+        }
+
+        .demo-result {
+            background: #111827;
+            border-radius: 8px;
+            padding: 16px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            color: #10b981;
+            min-height: 100px;
+            margin-top: 16px;
+            white-space: pre-wrap
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    <header class="header">
+        <h1>🚀 EidGreeting API</h1>
+        <p>A free JSON API for generating random Eid al-Fitr greetings in multiple languages and tones. Perfect for your
+            Lebaran projects.</p>
+    </header>
+    <div class="container">
+        <div class="playground">
+            <div class="play-header">
+                <div>
+                    <h2 style="color:#065f46;margin-bottom:4px">🎮 Try it out!</h2>
+                    <p style="font-size:0.85rem;color:#047857">Hit the endpoint to get a random greeting.</p>
+                </div>
+                <button class="btn" onclick="fetchGreeting()">Fetch /api/greetings/random</button>
+            </div>
+            <div class="demo-result" id="demoResult">
+                // Click fetch to run...
+            </div>
+        </div>
+
+        <div class="endpoint-card">
+            <div class="ep-header">
+                <span class="ep-method">GET</span><span class="ep-path">/api/greetings/random</span><span
+                    class="ep-desc">Get a random Eid greeting</span>
+            </div>
+            <div class="ep-body">
+                <h3>Query Parameters</h3>
+                <table class="params-table">
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td><code>lang</code></td>
+                        <td>string</td>
+                        <td>Language code: <code>id</code> (Indonesian), <code>en</code> (English), <code>ar</code>
+                            (Arabic). Default: random.</td>
+                    </tr>
+                    <tr>
+                        <td><code>tone</code></td>
+                        <td>string</td>
+                        <td>Style of greeting: <code>formal</code>, <code>casual</code>, <code>poetic</code>. Default:
+                            random.</td>
+                    </tr>
+                </table>
+
+                <div class="req-res">
+                    <div class="code-block">
+                        <div class="cb-header"><span>Example Request</span></div>
+                        <div class="cb-content">curl
+                            "https://api.lebaran.id/v1/greetings/random?lang=id&amp;tone=formal"</div>
+                    </div>
+                    <div class="code-block">
+                        <div class="cb-header"><span>200 OK Response</span></div>
+                        <div class="cb-content">{
+                            <span class="key">"status"</span>: <span class="num">200</span>,
+                            <span class="key">"data"</span>: {
+                            <span class="key">"id"</span>: <span class="string">"gr_0x8f2a"</span>,
+                            <span class="key">"language"</span>: <span class="string">"id"</span>,
+                            <span class="key">"tone"</span>: <span class="string">"formal"</span>,
+                            <span class="key">"text"</span>: <span class="string">"Selamat Hari Raya Idul Fitri 1447 H.
+                                Mohon maaf lahir dan batin atas segala khilaf dan kesahalan yang pernah ada. Semoga
+                                Allah menerima amal ibadah kita."</span>
+                            }
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="endpoint-card">
+            <div class="ep-header">
+                <span class="ep-method">GET</span><span class="ep-path">/api/greetings</span><span class="ep-desc">List
+                    multiple greetings with pagination</span>
+            </div>
+            <div class="ep-body">
+                <h3>Query Parameters</h3>
+                <table class="params-table">
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td><code>limit</code></td>
+                        <td>integer</td>
+                        <td>Number of results to return (max 50). Default: 10.</td>
+                    </tr>
+                    <tr>
+                        <td><code>page</code></td>
+                        <td>integer</td>
+                        <td>Page offset for pagination. Default: 1.</td>
+                    </tr>
+                </table>
+                <div class="code-block">
+                    <div class="cb-header"><span>Example Request</span></div>
+                    <div class="cb-content">curl "https://api.lebaran.id/v1/greetings?limit=3"</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const samples = [
+            { id: "g_1", language: "id", tone: "formal", text: "Selamat Hari Raya Idul Fitri 1447 H. Mohon maaf lahir dan batin." },
+            { id: "g_2", language: "id", tone: "casual", text: "Met lebaran ya bro/sis! Maafin salah-salah kata yg disengaja maupun ngga. 🙏" },
+            { id: "g_3", language: "id", tone: "poetic", text: "Takbir berkumandang, hati kembali bersih. Di hari yang suci, pintaku hanyalah maafmu. Selamat Idul Fitri." },
+            { id: "g_4", language: "en", tone: "formal", text: "Eid Mubarak! May Allah bless you with happiness, peace and prosperity on this holy occasion." },
+            { id: "g_5", language: "ar", tone: "formal", text: "تَقَبَّلَ اللهُ مِنَّا وَمِنْكُمْ، صِيَامَنَا وَصِيَامَكُمْ. عِيْدٌ مُبَارَكٌ." }
+        ];
+        function fetchGreeting() {
+            const res = document.getElementById('demoResult');
+            res.innerHTML = 'Fetching... ⏳';
+            setTimeout(() => {
+                const rand = samples[Math.floor(Math.random() * samples.length)];
+                const json = { status: 200, data: rand };
+                res.innerHTML = `<span style="color:#e5e7eb">{</span>
+  <span class="key">"status"</span>: <span class="num">${json.status}</span><span style="color:#e5e7eb">,</span>
+  <span class="key">"data"</span>: <span style="color:#e5e7eb">{</span>
+    <span class="key">"id"</span>: <span class="string">"${json.data.id}"</span><span style="color:#e5e7eb">,</span>
+    <span class="key">"language"</span>: <span class="string">"${json.data.language}"</span><span style="color:#e5e7eb">,</span>
+    <span class="key">"tone"</span>: <span class="string">"${json.data.tone}"</span><span style="color:#e5e7eb">,</span>
+    <span class="key">"text"</span>: <span class="string">"${json.data.text}"</span>
+  <span style="color:#e5e7eb">}</span>
+<span style="color:#e5e7eb">}</span>`;
+            }, 600);
+        }
+    </script>
+</body>
+
+</html>

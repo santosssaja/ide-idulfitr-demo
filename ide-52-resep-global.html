@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍲 Menu Lebaran Dunia</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fff8f0;
+            color: #333;
+            min-height: 100vh
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #e2e8f0;
+            color: #1e293b;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s
+        }
+
+        .back-btn:hover {
+            background: #f8fafc;
+            transform: translateY(-2px)
+        }
+
+        .hero {
+            height: 60vh;
+            min-height: 400px;
+            background: linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.8)), url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="%23f59e0b"/><circle cx="50" cy="50" r="40" fill="%23d97706" opacity="0.3"/></svg>') center/cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            color: #fff
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            margin-bottom: 16px;
+            line-height: 1.1;
+            text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.3)
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            max-width: 600px;
+            line-height: 1.6
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: -50px auto 0;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10
+        }
+
+        .filters {
+            background: #fff;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            margin-bottom: 40px
+        }
+
+        .f-btn {
+            padding: 10px 24px;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            border-radius: 50px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            color: #64748b;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s
+        }
+
+        .f-btn.active {
+            background: #f59e0b;
+            color: #fff;
+            border-color: #d97706
+        }
+
+        .f-btn:hover:not(.active) {
+            background: #f1f5f9;
+            color: #333
+        }
+
+        .recipe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            padding-bottom: 60px
+        }
+
+        .recipe-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 1px solid #f1f5f9
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1)
+        }
+
+        .r-img {
+            height: 200px;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative
+        }
+
+        .r-flag {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 40px;
+            height: 40px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1)
+        }
+
+        .r-content {
+            padding: 24px
+        }
+
+        .r-cat {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #f59e0b;
+            font-weight: 600;
+            margin-bottom: 8px
+        }
+
+        .r-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: #1e293b;
+            margin-bottom: 12px;
+            line-height: 1.3
+        }
+
+        .r-desc {
+            font-size: 0.9rem;
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 20px
+        }
+
+        .r-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 16px;
+            font-size: 0.85rem;
+            color: #94a3b8
+        }
+
+        .r-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+    <header class="hero">
+        <h1>Cita Rasa Lebaran Lintas Benua</h1>
+        <p>Jelajahi hidangan khas Idul Fitri dari berbagai negara. Dari Opor Nusantara hingga Ma'amoul Timur Tengah.</p>
+    </header>
+    <div class="container">
+        <div class="filters">
+            <button class="f-btn active">Semua Wilayah</button>
+            <button class="f-btn">🌏 Asia Tenggara</button>
+            <button class="f-btn">🏜️ Timur Tengah</button>
+            <button class="f-btn">🕌 Asia Selatan</button>
+            <button class="f-btn">🌍 Afrika Utara</button>
+        </div>
+
+        <div class="recipe-grid">
+            <!-- Indonesia -->
+            <div class="recipe-card" onclick="alert('Buka resep detail: Opor Ayam')">
+                <div class="r-img" style="background:#fde68a">🥘<div class="r-flag">🇮🇩</div>
+                </div>
+                <div class="r-content">
+                    <div class="r-cat">Main Course</div>
+                    <div class="r-title">Opor Ayam & Ketupat</div>
+                    <div class="r-desc">Sajian wajib Lebaran Nusantara. Ayam yang dimasak perlahan dalam kuah santan
+                        bumbu kuning kaya rempah.</div>
+                    <div class="r-meta"><span>⏱️ 90 Menit</span><span>🔥 Sulit</span></div>
+                </div>
+            </div>
+
+            <!-- Timur Tengah (Arab Saudi/Lebanon) -->
+            <div class="recipe-card" onclick="alert('Buka resep detail: Ma\\'amoul')">
+                <div class="r-img" style="background:#fed7aa">🍪<div class="r-flag">🇱🇧</div>
+                </div>
+                <div class="r-content">
+                    <div class="r-cat">Dessert / Pastry</div>
+                    <div class="r-title">Ma'amoul (Kue Kurma)</div>
+                    <div class="r-desc">Kue kering isi kurma atau kacang pistachio dengan aroma mawar. Sangat populer di
+                        Lebanon dan Timur Tengah saat Idul Fitri.</div>
+                    <div class="r-meta"><span>⏱️ 60 Menit</span><span>🔥 Sedang</span></div>
+                </div>
+            </div>
+
+            <!-- Turki -->
+            <div class="recipe-card" onclick="alert('Buka resep detail: Baklava')">
+                <div class="r-img" style="background:#fecaca">🍯<div class="r-flag">🇹🇷</div>
+                </div>
+                <div class="r-content">
+                    <div class="r-cat">Seker Bayram (Dessert)</div>
+                    <div class="r-title">Baklava Pistachio</div>
+                    <div class="r-desc">Pastry berlapis tipis renyah bertabur kacang pistachio dan disiram sirup gula
+                        manis madu.</div>
+                    <div class="r-meta"><span>⏱️ 120 Menit</span><span>🔥 Sangat Sulit</span></div>
+                </div>
+            </div>
+
+            <!-- Maroko -->
+            <div class="recipe-card" onclick="alert('Buka resep detail: Tagine')">
+                <div class="r-img" style="background:#d9f99d">🍲<div class="r-flag">🇲🇦</div>
+                </div>
+                <div class="r-content">
+                    <div class="r-cat">Main Course</div>
+                    <div class="r-title">Lamb Tagine with Prunes</div>
+                    <div class="r-desc">Semur daging domba khas Afrika Utara yang dimasak perlahan bersama buah prem
+                        kering dan kacang almond panggang.</div>
+                    <div class="r-meta"><span>⏱️ 180 Menit</span><span>🔥 Sedang</span></div>
+                </div>
+            </div>
+
+            <!-- India/Pakistan -->
+            <div class="recipe-card" onclick="alert('Buka resep detail: Sheer Khurma')">
+                <div class="r-img" style="background:#bfdbfe">🍜<div class="r-flag">🇵🇰</div>
+                </div>
+                <div class="r-content">
+                    <div class="r-cat">Dessert (Pagi Ied)</div>
+                    <div class="r-title">Sheer Khurma</div>
+                    <div class="r-desc">Puding bihun susu hangat yang diperkaya dengan kurma, safron, dan aneka kacang.
+                        Sajian pagi hari setelah sholat Ied.</div>
+                    <div class="r-meta"><span>⏱️ 40 Menit</span><span>🔥 Mudah</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

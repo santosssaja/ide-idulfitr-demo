@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧠 Quiz & Trivia Ramadan–Lebaran</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0f1a;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            padding: 20px;
+            margin-top: 60px
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 30px
+        }
+
+        .quiz-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            background: linear-gradient(135deg, #f0d78c, #d4a44c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px
+        }
+
+        .quiz-header p {
+            color: #8a8a8a;
+            font-size: 0.9rem
+        }
+
+        .progress {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #d4a44c, #2dd4a0);
+            border-radius: 3px;
+            transition: width 0.5s ease
+        }
+
+        .progress-text {
+            font-size: 0.8rem;
+            color: #8a8a8a;
+            min-width: 40px;
+            text-align: right
+        }
+
+        .score-display {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 24px
+        }
+
+        .score-item {
+            text-align: center
+        }
+
+        .score-num {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #f0d78c
+        }
+
+        .score-label {
+            font-size: 0.7rem;
+            color: #666
+        }
+
+        .question-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            animation: slideIn 0.4s ease
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0)
+            }
+        }
+
+        .q-number {
+            font-size: 0.75rem;
+            color: #d4a44c;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 12px
+        }
+
+        .q-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 20px
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        .option {
+            padding: 14px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .option:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateX(4px)
+        }
+
+        .option.correct {
+            background: rgba(45, 212, 160, 0.15);
+            border-color: #2dd4a0;
+            color: #2dd4a0
+        }
+
+        .option.wrong {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: #ef4444;
+            color: #ef4444
+        }
+
+        .option .letter {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            flex-shrink: 0
+        }
+
+        .fact-box {
+            margin-top: 16px;
+            padding: 14px;
+            background: rgba(212, 164, 76, 0.08);
+            border-radius: 12px;
+            border-left: 3px solid #d4a44c;
+            font-size: 0.8rem;
+            color: #ccc;
+            line-height: 1.6;
+            display: none;
+            animation: fadeIn 0.3s
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0
+            }
+
+            to {
+                opacity: 1
+            }
+        }
+
+        .next-btn {
+            display: none;
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #d4a44c, #b8860b);
+            color: #000;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 16px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s
+        }
+
+        .next-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 164, 76, 0.4)
+        }
+
+        /* Result */
+        .result-screen {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.5s
+        }
+
+        .result-screen .big-emoji {
+            font-size: 5rem;
+            margin-bottom: 16px
+        }
+
+        .result-screen h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #f0d78c;
+            margin-bottom: 12px
+        }
+
+        .result-screen .result-score {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #2dd4a0, #f0d78c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 12px 0
+        }
+
+        .result-screen p {
+            color: #8a8a8a;
+            line-height: 1.6
+        }
+
+        .restart-btn {
+            padding: 14px 40px;
+            background: linear-gradient(135deg, #d4a44c, #b8860b);
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 24px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-2px)
+        }
+
+        /* Reward animation */
+        .reward {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            animation: rewardPop 0.8s ease forwards;
+            pointer-events: none;
+            z-index: 200
+        }
+
+        @keyframes rewardPop {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 1
+            }
+
+            50% {
+                transform: translate(-50%, -50%) scale(1.5);
+                opacity: 1
+            }
+
+            100% {
+                transform: translate(-50%, -80%) scale(1);
+                opacity: 0
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+    <div class="container">
+        <div class="quiz-header">
+            <h1>🧠 Quiz Ramadan & Lebaran</h1>
+            <p>Uji pengetahuanmu seputar Ramadan dan Idul Fitri!</p>
+        </div>
+        <div id="quizArea">
+            <div class="progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progFill" style="width:0%"></div>
+                </div><span class="progress-text" id="progText">0/10</span>
+            </div>
+            <div class="score-display">
+                <div class="score-item">
+                    <div class="score-num" id="scoreNum">0</div>
+                    <div class="score-label">SKOR</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-num" id="streakNum">0</div>
+                    <div class="score-label">STREAK</div>
+                </div>
+            </div>
+            <div class="question-card" id="qCard"></div>
+        </div>
+        <div class="result-screen" id="resultScreen">
+            <div class="big-emoji" id="resultEmoji">🏆</div>
+            <h2 id="resultTitle">Hasil Quiz</h2>
+            <div class="result-score" id="resultScore">0/10</div>
+            <p id="resultMsg"></p>
+            <button class="restart-btn" onclick="startQuiz()">🔄 Main Lagi</button>
+        </div>
+    </div>
+    <script>
+        const questions = [
+            { q: "Berapa jumlah rakaat sholat Idul Fitri?", options: ["2 rakaat", "4 rakaat", "3 rakaat", "1 rakaat"], correct: 0, fact: "Sholat Idul Fitri terdiri dari 2 rakaat. Rakaat pertama 7 takbir dan rakaat kedua 5 takbir." },
+            { q: "Kapan waktu membayar zakat fitrah paling utama?", options: ["Sebelum sholat Ied", "Awal Ramadan", "Setelah sholat Ied", "Hari ke-15 Ramadan"], correct: 0, fact: "Waktu paling utama membayar zakat fitrah adalah sebelum sholat Ied. Jika dibayar setelahnya, maka dihitung sebagai sedekah biasa." },
+            { q: "Berapa lama umat Muslim berpuasa di bulan Ramadan?", options: ["29 atau 30 hari", "28 hari", "31 hari", "Selalu 30 hari"], correct: 0, fact: "Bulan Ramadan bisa berlangsung 29 atau 30 hari, tergantung pada penampakan hilal (bulan sabit)." },
+            { q: "Apa nama malam yang lebih baik dari 1000 bulan?", options: ["Lailatul Qadar", "Isra Mi'raj", "Nuzulul Quran", "Malam Nisfu Sya'ban"], correct: 0, fact: "Lailatul Qadar atau Malam Kemuliaan lebih baik dari 1000 bulan (~83 tahun). Diperkirakan jatuh pada malam ganjil 10 hari terakhir Ramadan." },
+            { q: "Berapa takaran zakat fitrah per orang?", options: ["2.5 kg atau 3.5 liter beras", "1 kg beras", "5 kg beras", "10 kg beras"], correct: 0, fact: "Zakat fitrah per orang adalah 1 sha' atau sekitar 2.5-3.5 kg makanan pokok (beras). Bisa juga dibayar dengan uang senilai." },
+            { q: "Apa makna kata 'Ied' dalam Idul Fitri?", options: ["Kembali / Berulang", "Suci", "Senang", "Maaf"], correct: 0, fact: "Kata 'Ied' berasal dari bahasa Arab yang berarti 'kembali' atau 'berulang', karena hari raya datang berulang setiap tahun." },
+            { q: "Makanan khas Lebaran yang terbuat dari anyaman daun kelapa?", options: ["Ketupat", "Lontong", "Nasi kuning", "Lemang"], correct: 0, fact: "Ketupat terbuat dari nasi yang dimasak dalam anyaman daun kelapa muda (janur). Bentuk anyamannya melambangkan permohonan maaf." },
+            { q: "Apa hukum puasa di hari raya Idul Fitri?", options: ["Haram", "Makruh", "Sunnah", "Mubah"], correct: 0, fact: "Berpuasa pada hari raya Idul Fitri (1 Syawwal) dan Idul Adha (10 Dzulhijjah) hukumnya HARAM. Kedua hari ini adalah hari untuk bersuka cita." },
+            { q: "Takbiran biasanya dilantunkan mulai kapan?", options: ["Malam 1 Syawwal setelah maghrib", "1 Ramadan", "15 Ramadan", "Setelah sholat Ied"], correct: 0, fact: "Takbir Idul Fitri dilantunkan mulai setelah sholat Maghrib pada malam 1 Syawwal (malam Lebaran) hingga sebelum sholat Ied." },
+            { q: "Apa arti 'Taqabbalallahu minna wa minkum'?", options: ["Semoga Allah menerima dari kita dan dari kalian", "Selamat Hari Raya", "Mohon maaf lahir batin", "Semoga diberi rezeki"], correct: 0, fact: "Ucapan ini bermakna 'Semoga Allah menerima (amal ibadah) dari kita dan dari kalian'. Ini adalah doa yang biasa diucapkan saat Lebaran." }
+        ];
+        let current = 0, score = 0, streak = 0, answered = false;
+        function startQuiz() {
+            current = 0; score = 0; streak = 0; answered = false;
+            questions.sort(() => Math.random() - 0.5);
+            document.getElementById('quizArea').style.display = 'block';
+            document.getElementById('resultScreen').style.display = 'none';
+            updateScore(); showQuestion();
+        }
+        function showQuestion() {
+            answered = false;
+            const q = questions[current];
+            const pct = ((current) / questions.length * 100);
+            document.getElementById('progFill').style.width = pct + '%';
+            document.getElementById('progText').textContent = `${current + 1}/${questions.length}`;
+            const shuffled = q.options.map((o, i) => ({ text: o, orig: i })).sort(() => Math.random() - 0.5);
+            document.getElementById('qCard').innerHTML = `
+        <div class="q-number">PERTANYAAN ${current + 1}</div>
+        <div class="q-text">${q.q}</div>
+        <div class="options">${shuffled.map((o, i) => `<div class="option" onclick="answer(${o.orig},this)" data-idx="${o.orig}"><span class="letter">${'ABCD'[i]}</span><span>${o.text}</span></div>`).join('')}</div>
+        <div class="fact-box" id="factBox">💡 ${q.fact}</div>
+        <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Selanjutnya →</button>`;
+        }
+        function answer(idx, el) {
+            if (answered) return; answered = true;
+            const q = questions[current];
+            const options = document.querySelectorAll('.option');
+            options.forEach(o => {
+                o.style.pointerEvents = 'none';
+                if (parseInt(o.dataset.idx) === q.correct) o.classList.add('correct');
+            });
+            if (idx === q.correct) { score++; streak++; el.classList.add('correct'); showReward(); }
+            else { streak = 0; el.classList.add('wrong'); }
+            updateScore();
+            document.getElementById('factBox').style.display = 'block';
+            document.getElementById('nextBtn').style.display = 'block';
+        }
+        function nextQuestion() {
+            current++;
+            if (current >= questions.length) { showResult(); return; }
+            showQuestion();
+        }
+        function updateScore() {
+            document.getElementById('scoreNum').textContent = score;
+            document.getElementById('streakNum').textContent = streak;
+        }
+        function showReward() {
+            const r = document.createElement('div'); r.className = 'reward';
+            r.textContent = ['⭐', '🌙', '✨', '🕌', '🎉'][Math.floor(Math.random() * 5)];
+            document.body.appendChild(r); setTimeout(() => r.remove(), 1000);
+        }
+        function showResult() {
+            document.getElementById('quizArea').style.display = 'none';
+            document.getElementById('resultScreen').style.display = 'block';
+            document.getElementById('resultScore').textContent = `${score}/${questions.length}`;
+            const pct = score / questions.length;
+            if (pct >= 0.9) { document.getElementById('resultEmoji').textContent = '🏆'; document.getElementById('resultTitle').textContent = 'Luar Biasa!'; document.getElementById('resultMsg').textContent = 'Pengetahuan Ramadan & Lebaran kamu sangat mengesankan! 🌟'; }
+            else if (pct >= 0.7) { document.getElementById('resultEmoji').textContent = '🌟'; document.getElementById('resultTitle').textContent = 'Hebat!'; document.getElementById('resultMsg').textContent = 'Kamu sudah cukup mengenal tradisi Ramadan & Lebaran!'; }
+            else if (pct >= 0.5) { document.getElementById('resultEmoji').textContent = '👍'; document.getElementById('resultTitle').textContent = 'Bagus!'; document.getElementById('resultMsg').textContent = 'Terus belajar tentang Ramadan & Lebaran ya!'; }
+            else { document.getElementById('resultEmoji').textContent = '💪'; document.getElementById('resultTitle').textContent = 'Semangat!'; document.getElementById('resultMsg').textContent = 'Yuk pelajari lebih dalam tentang Ramadan & Lebaran!'; }
+            document.getElementById('progFill').style.width = '100%';
+        }
+        startQuiz();
+    </script>
+</body>
+
+</html>

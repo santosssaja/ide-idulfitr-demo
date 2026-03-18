@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💻 Terminal Lebaran Greeter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            background: #000;
+            color: #0f0;
+            font-family: 'Fira Code', monospace;
+            height: 100vh;
+            overflow: hidden;
+            padding: 20px;
+            display: flex;
+            flex-direction: column
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            color: #0f0;
+            text-decoration: none;
+            border: 1px solid #0f0;
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            transition: 0.2s
+        }
+
+        .back-btn:hover {
+            background: #0f0;
+            color: #000
+        }
+
+        #terminal {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto
+        }
+
+        .line {
+            margin-bottom: 8px;
+            line-height: 1.4;
+            word-break: break-all
+        }
+
+        .prompt {
+            color: #a855f7;
+            font-weight: 600
+        }
+
+        .cmd-text {
+            color: #fff
+        }
+
+        .ascii-art {
+            color: #f59e0b;
+            white-space: pre;
+            font-size: clamp(0.4rem, 1.2vw, 0.9rem);
+            line-height: 1.1;
+            margin: 16px 0
+        }
+
+        .sys-msg {
+            color: #3b82f6
+        }
+
+        .err-msg {
+            color: #ef4444
+        }
+
+        .success-msg {
+            color: #10b981
+        }
+
+        .input-line {
+            display: flex;
+            align-items: center;
+            margin-top: 10px
+        }
+
+        #cmdInput {
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-family: 'Fira Code', monospace;
+            font-size: 1rem;
+            flex: 1;
+            outline: none;
+            caret-color: #0f0
+        }
+
+        /* Easter Egg Matrix Mode */
+        body.matrix-mode {
+            background: #000;
+            color: #0f0;
+            text-shadow: 0 0 5px #0f0
+        }
+
+        /* CSS scanline effect */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 4px, 3px 100%;
+            pointer-events: none;
+            z-index: 1000
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">[ESC] Exit</a>
+    <div class="scanlines"></div>
+    <div id="terminal">
+        <div class="line sys-msg">Welcome to LebaranOS v1.4.4.7 (GNU/Linux 6.9.0 x86_64)</div>
+        <div class="line sys-msg">System is ready. Type 'help' to see available commands.</div>
+
+        <div id="outputArea"></div>
+
+        <div class="input-line">
+            <span class="prompt">user@lebaran:~$</span>&nbsp;
+            <input type="text" id="cmdInput" autocomplete="off" autofocus>
+        </div>
+    </div>
+
+    <script>
+        const input = document.getElementById('cmdInput');
+        const output = document.getElementById('outputArea');
+        const app = document.getElementById('terminal');
+
+        const ascii = {
+            ketupat: `
+       /\\
+      /  \\
+     /____\\
+     \\    /
+      \\  /
+       \\/
+    `,
+            masjid: `
+        _|_
+       /   \\
+      |     |
+     /       \\
+    |_________|
+    |  _   _  |
+    | | | | | |
+    |_|_|_|_|_|
+    `,
+            moon: `
+       _..._
+     .::::. \`.
+    :::::::.  :
+    ::::::::  :
+    \`::::::' .'
+      \`'::'-'
+    `
+        };
+
+        const commands = {
+            'help': 'Available commands: help, greet, ketupat, masjid, clear, date, sudo',
+            'greet': 'Selamat Hari Raya Idul Fitri 1447 H. Mohon maaf lahir dan batin! 🙏',
+            'date': 'Syawal 1, 1447 AH / March 20, 2026',
+            'sudo': 'nice try, but you need fasting privileges to use sudo.',
+            'matrix': 'Initializing Eid Matrix...'
+        };
+
+        input.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+                const cmd = this.value.trim().toLowerCase();
+                if (cmd) {
+                    printLine(`<span class="prompt">user@lebaran:~$</span> <span class="cmd-text">${this.value}</span>`);
+                    processCommand(cmd);
+                    app.scrollTop = app.scrollHeight;
+                }
+                this.value = '';
+            }
+        });
+
+        function printLine(html) {
+            const div = document.createElement('div');
+            div.className = 'line';
+            div.innerHTML = html;
+            output.appendChild(div);
+        }
+
+        function processCommand(cmd) {
+            if (cmd === 'clear') { output.innerHTML = ''; return; }
+
+            if (cmd === 'ketupat') { printLine(`<div class="ascii-art">${ascii.ketupat}</div><span class="success-msg">Ketupat initialized successfully!</span>`); return; }
+            if (cmd === 'masjid') { printLine(`<div class="ascii-art">${ascii.masjid}</div><span class="success-msg">Mosque ready for Eid prayer.</span>`); return; }
+            if (cmd === 'moon' || cmd === 'hilal') { printLine(`<div class="ascii-art">${ascii.moon}</div><span class="success-msg">Hilal sighted! Tomorrow is Eid.</span>`); return; }
+
+            if (cmd === 'matrix') {
+                document.body.classList.add('matrix-mode');
+                printLine(`<span class="success-msg">Matrix mode activated. Look for the green ketupat.</span>`);
+                return;
+            }
+
+            if (commands[cmd]) {
+                printLine(commands[cmd]);
+            } else {
+                printLine(`<span class="err-msg">bash: ${cmd}: command not found</span>`);
+            }
+        }
+
+        // Keep focus on input
+        document.addEventListener('click', () => input.focus());
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>😂 Meme Generator Lebaran</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #fff;
+            min-height: 100vh
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px)
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px 30px;
+            background: linear-gradient(180deg, #1e293b, #0f172a)
+        }
+
+        .hero h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            color: #facc15;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 4px 4px 0 #ef4444;
+            margin-bottom: 12px
+        }
+
+        .hero p {
+            color: #cbd5e1;
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 0 auto
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 30px
+        }
+
+        @media(max-width:800px) {
+            .container {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .c-panel {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 24px
+        }
+
+        h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            color: #facc15;
+            margin-bottom: 16px
+        }
+
+        .meme-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 24px
+        }
+
+        .meme-tmpl {
+            aspect-ratio: 1;
+            background: #334155;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem
+        }
+
+        .meme-tmpl:hover {
+            border-color: #38bdf8
+        }
+
+        .meme-tmpl.active {
+            border-color: #facc15;
+            border-width: 3px
+        }
+
+        .meme-canvas-wrapper {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px dashed #64748b;
+            margin-bottom: 20px
+        }
+
+        .meme-canvas {
+            width: 400px;
+            height: 400px;
+            max-width: 100%;
+            background: linear-gradient(135deg, #0ea5e9, #0284c7);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+            text-align: center
+        }
+
+        .m-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            font-size: 12rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.6;
+            pointer-events: none
+        }
+
+        .m-text {
+            font-family: 'Anton', sans-serif;
+            font-size: 2.5rem;
+            color: #fff;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 0 2px 0 #000, 2px 0 0 #000, 0 -2px 0 #000, -2px 0 0 #000;
+            line-height: 1.2;
+            z-index: 10;
+            word-wrap: break-word
+        }
+
+        .form-group {
+            margin-bottom: 16px
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            margin-bottom: 6px
+        }
+
+        .required {
+            color: #ef4444
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            outline: none
+        }
+
+        input:focus {
+            border-color: #facc15
+        }
+
+        .ai-btn {
+            width: 100%;
+            padding: 10px;
+            background: rgba(250, 204, 21, 0.1);
+            border: 1px dashed #facc15;
+            color: #facc15;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 16px;
+            transition: all 0.2s
+        }
+
+        .ai-btn:hover {
+            background: rgba(250, 204, 21, 0.2)
+        }
+
+        .btn-dl {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Anton', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+            transition: transform 0.2s
+        }
+
+        .btn-dl:hover {
+            transform: scale(1.02)
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Back</a>
+    <header class="hero">
+        <h1>😂 Meme Gen Lebaran</h1>
+        <p>Bikin meme mudik, THR, atau pertanyaan "kapan nikah" paling kocak untuk di-share ke grup WA keluarga!</p>
+    </header>
+    <div class="container">
+        <div class="c-panel">
+            <div class="meme-canvas-wrapper">
+                <div class="meme-canvas" id="canvas">
+                    <div class="m-bg" id="bgEmoji">🤦‍♂️</div>
+                    <div class="m-text" id="topTextOut">KAPAN NIKAH?</div>
+                    <div class="m-text" id="botTextOut">TAHUN DEPAN KALO GAK HUJAN</div>
+                </div>
+            </div>
+        </div>
+        <div class="c-panel">
+            <h3>🖼️ Pilih Template Jagoan</h3>
+            <div class="meme-grid">
+                <div class="meme-tmpl active" onclick="setTmpl('🤦‍♂️','linear-gradient(135deg,#0ea5e9,#0284c7)',this)">
+                    🤦‍♂️ (Facepalm)</div>
+                <div class="meme-tmpl" onclick="setTmpl('💸','linear-gradient(135deg,#ef4444,#dc2626)',this)">💸 (THR
+                    Habis)</div>
+                <div class="meme-tmpl" onclick="setTmpl('🚗','linear-gradient(135deg,#facc15,#ca8a04)',this)">🚗 (Macet
+                    Mudik)</div>
+                <div class="meme-tmpl" onclick="setTmpl('🤤','linear-gradient(135deg,#22c55e,#16a34a)',this)">🤤 (Liat
+                    Opor)</div>
+            </div>
+
+            <h3>📝 Isi Teksnya</h3>
+            <button class="ai-btn" onclick="genAIMeme()">✨ AI Generate Ide Meme Bebas</button>
+            <div class="form-group"><label>Teks Atas</label><input type="text" id="topText" value="KAPAN NIKAH?"
+                    oninput="un(this,'topTextOut')"></div>
+            <div class="form-group"><label>Teks Bawah</label><input type="text" id="botText"
+                    value="TAHUN DEPAN KALO GAK HUJAN" oninput="un(this,'botTextOut')"></div>
+
+            <button class="btn-dl" onclick="alert('Downloading MEME_KOCAK_LEBARAN.png 😂')">DOWNLOAD MEME ↓</button>
+        </div>
+    </div>
+    <script>
+        function un(el, id) { document.getElementById(id).textContent = el.value.toUpperCase() }
+        function setTmpl(emoji, bg, btn) {
+            document.querySelectorAll('.meme-tmpl').forEach(t => t.classList.remove('active')); btn.classList.add('active');
+            document.getElementById('bgEmoji').textContent = emoji; document.getElementById('canvas').style.background = bg;
+        }
+        const jokes = [
+            { t: "DOMPET SEBELUM LEBARAN", b: "DOMPET SESUDAH BAGI THR", e: "💸" },
+            { t: "DITANYA KAPAN LULUS", b: "PURA-PURA MAKAN KASTENGEL", e: "🤦‍♂️" },
+            { t: "EKSPEKTASI MUDIK LANCAR", b: "REALITA: 12 JAM DI TOL", e: "🚗" },
+            { t: "HARI PERTAMA LEBARAN", b: "BAJU KEKECILAN MASUK OPOR", e: "🤤" }
+        ];
+        function genAIMeme() {
+            const j = jokes[Math.floor(Math.random() * jokes.length)];
+            document.getElementById('topText').value = j.t; document.getElementById('botText').value = j.b;
+            un(document.getElementById('topText'), 'topTextOut'); un(document.getElementById('botText'), 'botTextOut');
+            document.getElementById('bgEmoji').textContent = j.e;
+        }
+    </script>
+</body>
+
+</html>

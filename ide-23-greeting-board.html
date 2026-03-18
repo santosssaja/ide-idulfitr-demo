@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤝 Internal Greeting Board Perusahaan</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #05110a;
+            color: #fff;
+            min-height: 100vh;
+            background-image: radial-gradient(circle at 10% 20%, rgba(27, 138, 90, 0.1) 0%, transparent 40%), radial-gradient(circle at 90% 80%, rgba(212, 164, 76, 0.1) 0%, transparent 40%)
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px)
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px 40px
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            background: linear-gradient(135deg, #f0d78c, #d4a44c, #2dd4a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px
+        }
+
+        .hero p {
+            color: #8a8a8a;
+            max-width: 600px;
+            margin: 0 auto
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px
+        }
+
+        /* Dashboard Header */
+        .dash-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 16px
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 16px
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1b8a5a, #2dd4a0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700
+        }
+
+        .user-info .name {
+            font-weight: 600;
+            font-size: 1.1rem
+        }
+
+        .user-info .dept {
+            font-size: 0.8rem;
+            color: #8a8a8a
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px
+        }
+
+        .stat-item {
+            text-align: center
+        }
+
+        .stat-val {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #f0d78c
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: #aaa
+        }
+
+        .post-btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #d4a44c, #b8860b);
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s
+        }
+
+        .post-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 164, 76, 0.3)
+        }
+
+        /* Masonry Grid */
+        .board-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            align-items: start
+        }
+
+        .post-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s;
+            position: relative;
+            animation: fadeInUp 0.6s ease-out backwards
+        }
+
+        .post-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(45, 212, 160, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2)
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px
+        }
+
+        .p-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #334155;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem
+        }
+
+        .p-info .name {
+            font-size: 0.9rem;
+            font-weight: 600
+        }
+
+        .p-info .dept {
+            font-size: 0.7rem;
+            color: #8a8a8a
+        }
+
+        .p-time {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            font-size: 0.7rem;
+            color: #666
+        }
+
+        .post-content {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #e8e6e3;
+            margin-bottom: 16px
+        }
+
+        .post-image {
+            width: 100%;
+            height: 150px;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.2);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            background-size: cover;
+            background-position: center
+        }
+
+        .post-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 12px
+        }
+
+        .action {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #8a8a8a;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: color 0.2s
+        }
+
+        .action:hover,
+        .action.liked {
+            color: #f0d78c
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: all
+        }
+
+        .modal-content {
+            background: #0a1a14;
+            border: 1px solid rgba(45, 212, 160, 0.2);
+            width: 100%;
+            max-width: 500px;
+            border-radius: 16px;
+            padding: 30px;
+            transform: translateY(30px);
+            transition: transform 0.4s
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0)
+        }
+
+        textarea {
+            width: 100%;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            min-height: 120px;
+            resize: vertical;
+            margin-bottom: 16px;
+            outline: none
+        }
+
+        textarea:focus {
+            border-color: #2dd4a0
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px
+        }
+
+        .btn-cancel {
+            padding: 10px 20px;
+            background: transparent;
+            color: #aaa;
+            border: none;
+            cursor: pointer;
+            font-weight: 600
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+    <div class="container">
+        <header class="hero">
+            <h1>🤝 TechCorp Lebaran Board</h1>
+            <p>Saling bermaafan dan berbagi momen Lebaran bersama keluarga TechCorp</p>
+        </header>
+        <div class="dash-header">
+            <div class="profile">
+                <div class="avatar">👨‍💻</div>
+                <div class="user-info">
+                    <div class="name">Budi Santoso</div>
+                    <div class="dept">Engineering Dept</div>
+                </div>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-val" id="totalPosts">32</div>
+                    <div class="stat-label">Ucapan</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-val">105</div>
+                    <div class="stat-label">Likes</div>
+                </div>
+            </div>
+            <button class="post-btn" onclick="openModal()">✍️ Tulis Ucapan</button>
+        </div>
+        <div class="board-grid" id="boardGrid">
+            <div class="post-card" style="animation-delay:0.1s">
+                <div class="post-header">
+                    <div class="p-avatar" style="background:#1b8a5a">👩‍💼</div>
+                    <div class="p-info">
+                        <div class="name">Sarah CEO</div>
+                        <div class="dept">Management</div>
+                    </div>
+                    <div class="p-time">2 jam lalu</div>
+                </div>
+                <div class="post-content">Selamat Hari Raya Idul Fitri 1447 H untuk semua keluarga besar TechCorp.
+                    Terima kasih atas kerja kerasnya tahun ini. Semoga amal ibadah puasa kita diterima, dan mari kita
+                    kembali fitrah. Selamat berkumpul dengan keluarga! 🕌✨</div>
+                <div class="post-footer">
+                    <div class="action liked">❤️ 45</div>
+                    <div class="action">💬 12</div>
+                </div>
+            </div>
+            <div class="post-card" style="animation-delay:0.2s;border-color:rgba(212,164,76,0.5)">
+                <div class="post-header">
+                    <div class="p-avatar" style="background:#d4a44c;color:#000">🎨</div>
+                    <div class="p-info">
+                        <div class="name">Rizki Design</div>
+                        <div class="dept">Design Team</div>
+                    </div>
+                    <div class="p-time">4 jam lalu</div>
+                </div>
+                <div class="post-image">📸</div>
+                <div class="post-content">Mohon maaf lahir batin teman-teman! Maafkan kalau design revisi terus hehe.
+                    Salam dari Purwokerto! 🚂</div>
+                <div class="post-footer">
+                    <div class="action">❤️ 28</div>
+                    <div class="action">💬 5</div>
+                </div>
+            </div>
+            <div class="post-card" style="animation-delay:0.3s">
+                <div class="post-header">
+                    <div class="p-avatar" style="background:#ef4444">👨‍🔧</div>
+                    <div class="p-info">
+                        <div class="name">Dika QA</div>
+                        <div class="dept">Quality Assurance</div>
+                    </div>
+                    <div class="p-time">5 jam lalu</div>
+                </div>
+                <div class="post-content">Minal Aidin Wal Faizin! Maaf ya kalau sering nolak PR kalian karena banyak bug
+                    🐛. Semoga setelah Lebaran kode kita sebersih hati kita hari ini! 🤣</div>
+                <div class="post-footer">
+                    <div class="action liked">❤️ 62</div>
+                    <div class="action">💬 8</div>
+                </div>
+            </div>
+            <div class="post-card" style="animation-delay:0.4s">
+                <div class="post-header">
+                    <div class="p-avatar" style="background:#8b5cf6">👩‍💻</div>
+                    <div class="p-info">
+                        <div class="name">Aisyah Dev</div>
+                        <div class="dept">Engineering Dept</div>
+                    </div>
+                    <div class="p-time">Kemarin</div>
+                </div>
+                <div class="post-content">Selamat Lebaran semua! Yang nggak mudik, ntar mampir kosan ya, aku masak
+                    ketupat sama opor nih (hasil berguru dari YouTube) 🥘✨</div>
+                <div class="post-footer">
+                    <div class="action">❤️ 15</div>
+                    <div class="action">💬 14</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal -->
+    <div class="modal" id="postModal">
+        <div class="modal-content">
+            <h2 style="color:#2dd4a0;margin-bottom:16px">Tulis Ucapan Selamat</h2>
+            <textarea id="postText"
+                placeholder="Tuliskan ucapan mohon maaf lahir batin, bagikan foto ketupat, atau cerita mudikmu..."></textarea>
+            <div style="display:flex;gap:12px;margin-bottom:20px">
+                <button
+                    style="padding:8px 16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#ccc;border-radius:8px;cursor:pointer;font-size:0.8rem">📷
+                    Tambah Foto</button>
+                <button
+                    style="padding:8px 16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#ccc;border-radius:8px;cursor:pointer;font-size:0.8rem">😊
+                    Emoji</button>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeModal()">Batal</button>
+                <button class="post-btn" onclick="submitPost()">Kirim Ucapan</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        let total = 32;
+        function openModal() { document.getElementById('postModal').classList.add('active') }
+        function closeModal() { document.getElementById('postModal').classList.remove('active'); document.getElementById('postText').value = '' }
+        function submitPost() {
+            const text = document.getElementById('postText').value;
+            if (!text) return;
+            const grid = document.getElementById('boardGrid');
+            const html = `<div class="post-card" style="animation-delay:0s;border-color:#2dd4a0"><div class="post-header"><div class="p-avatar" style="background:#1b8a5a">👨‍💻</div><div class="p-info"><div class="name">Budi Santoso</div><div class="dept">Engineering Dept</div></div><div class="p-time">Baru saja</div></div><div class="post-content">${text}</div><div class="post-footer"><div class="action" onclick="this.classList.toggle('liked');this.innerHTML='❤️ '+(this.classList.contains('liked')?'1':'0')">🤍 0</div><div class="action">💬 0</div></div></div>`;
+            grid.insertAdjacentHTML('afterbegin', html);
+            total++; document.getElementById('totalPosts').textContent = total;
+            closeModal();
+        }
+        // Add like interaction to existing posts
+        document.querySelectorAll('.action').forEach(btn => {
+            if (btn.innerHTML.includes('❤️') || btn.innerHTML.includes('🤍')) {
+                btn.onclick = function () {
+                    const isLiked = this.classList.contains('liked'); const num = parseInt(this.innerHTML.split(' ')[1]);
+                    this.classList.toggle('liked'); this.innerHTML = (!isLiked ? '❤️ ' : '🤍 ') + (isLiked ? num - 1 : num + 1);
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

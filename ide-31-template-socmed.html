@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📱 Template Social Media Lebaran</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0f1a;
+            color: #fff;
+            min-height: 100vh
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px)
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px 30px
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            background: linear-gradient(135deg, #f0d78c, #d4a44c, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px
+        }
+
+        .hero p {
+            color: #8a8a8a;
+            max-width: 500px;
+            margin: 0 auto
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px
+        }
+
+        @media(max-width:768px) {
+            .container {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 24px;
+            position: sticky;
+            top: 20px;
+            height: fit-content
+        }
+
+        .sidebar h3 {
+            font-family: 'Playfair Display', serif;
+            color: #f0d78c;
+            margin-bottom: 16px
+        }
+
+        .filter-group {
+            margin-bottom: 24px
+        }
+
+        .filter-label {
+            font-size: 0.8rem;
+            color: #8a8a8a;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        .f-btn {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s
+        }
+
+        .f-btn:hover {
+            background: rgba(255, 255, 255, 0.1)
+        }
+
+        .f-btn.active {
+            background: rgba(212, 164, 76, 0.2);
+            border-color: #d4a44c;
+            color: #f0d78c
+        }
+
+        .canvas-area {
+            background: linear-gradient(135deg, #111827, #0f172a);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+            position: relative
+        }
+
+        .editor-tools {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px 20px;
+            border-radius: 50px
+        }
+
+        .tool {
+            background: transparent;
+            border: none;
+            color: #ccc;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 4px 8px;
+            transition: color 0.2s
+        }
+
+        .tool:hover {
+            color: #f0d78c
+        }
+
+        .canvas {
+            width: 1080px;
+            height: 1080px;
+            max-width: 100%;
+            max-height: 60vh;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #1b8a5a, #0d3320);
+            position: relative;
+            border-radius: 0;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            transform-origin: top center;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 10%;
+            text-align: center
+        }
+
+        /* Templates */
+        .canvas.t-ig-square {
+            aspect-ratio: 1
+        }
+
+        .canvas.t-ig-story {
+            aspect-ratio: 9/16;
+            max-height: 80vh
+        }
+
+        .canvas.t-twitter {
+            aspect-ratio: 16/9;
+            max-height: 50vh
+        }
+
+        /* Elements */
+        .c-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 8cqw, 5rem);
+            color: #f0d78c;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 900;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3)
+        }
+
+        .c-text {
+            font-size: clamp(1rem, 3cqw, 2rem);
+            color: #e2e8f0;
+            line-height: 1.5
+        }
+
+        .c-decor-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 30%;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M0 0 L50 30 L100 0 Z" fill="rgba(212,164,76,0.2)"/></svg>') no-repeat top center;
+            background-size: cover
+        }
+
+        .c-logo {
+            position: absolute;
+            bottom: 5%;
+            font-weight: 700;
+            font-size: 1.5cqw;
+            letter-spacing: 4px;
+            color: #d4a44c
+        }
+
+        .export-panel {
+            margin-top: 30px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px
+        }
+
+        .btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #d4a44c, #b8860b);
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 164, 76, 0.4)
+        }
+
+        container {
+            container-type: inline-size
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+    <header class="hero">
+        <h1>📱 Social Media Editor</h1>
+        <p>Desain post Lebaran tanpa ribet. Pilih format, customize text, export!</p>
+    </header>
+    <div class="container">
+        <div class="sidebar">
+            <h3>🎨 Layout & Desain</h3>
+            <div class="filter-group">
+                <div class="filter-label">Format</div>
+                <div class="btn-group">
+                    <button class="f-btn active" onclick="setFormat('t-ig-square',this)">IG Square (1:1)</button>
+                    <button class="f-btn" onclick="setFormat('t-ig-story',this)">IG Story (9:16)</button>
+                    <button class="f-btn" onclick="setFormat('t-twitter',this)">Twitter (16:9)</button>
+                </div>
+            </div>
+            <div class="filter-group">
+                <div class="filter-label">Tema Warna</div>
+                <div class="btn-group">
+                    <button class="f-btn active" onclick="setTheme('linear-gradient(135deg,#1b8a5a,#0d3320)')"
+                        style="background:#1b8a5a"></button>
+                    <button class="f-btn" onclick="setTheme('linear-gradient(135deg,#1a1a2e,#0f0f1a)')"
+                        style="background:#1a1a2e"></button>
+                    <button class="f-btn" onclick="setTheme('linear-gradient(135deg,#d4a44c,#8b6c2d)')"
+                        style="background:#d4a44c"></button>
+                    <button class="f-btn" onclick="setTheme('linear-gradient(135deg,#7c3aed,#4c1d95)')"
+                        style="background:#7c3aed"></button>
+                </div>
+            </div>
+            <div class="filter-group">
+                <div class="filter-label">AI Caption Suggestion</div>
+                <p style="font-size:0.8rem;color:#8a8a8a;margin-bottom:8px">"Taqabbalallahu minna wa minkum. Selamat
+                    Hari Raya Idul Fitri 1447 H! Maafkan segala khilaf dan salah."</p>
+                <button class="f-btn" onclick="alert('Copied to clipboard!')" style="width:100%">Copy Caption
+                    📋</button>
+            </div>
+        </div>
+
+        <div class="canvas-area">
+            <div class="editor-tools">
+                <button class="tool" title="Ganti Teks Text" onclick="editContent('title')">T</button>
+                <button class="tool" title="Ganti Paragraf" onclick="editContent('text')">Para</button>
+                <button class="tool" title="Ganti Gambar Background"
+                    onclick="alert('Upload image background')">🖼️</button>
+                <button class="tool" title="Tambah Stiker Lebaran" onclick="alert('Sticker modal')">🌙</button>
+            </div>
+
+            <container style="width:100%;display:flex;justify-content:center">
+                <div class="canvas t-ig-square" id="mainCanvas">
+                    <div class="c-decor-top"></div>
+                    <div class="c-title" id="eTitle" contenteditable="true" spellcheck="false">Eid<br>Mubarak</div>
+                    <div class="c-text" id="eText" contenteditable="true" spellcheck="false">Semoga Allah memberkahi
+                        harimu<br>dan mengabulkan doa-doamu.</div>
+                    <div class="c-logo" contenteditable="true" spellcheck="false">YOUR BRAND</div>
+                </div>
+            </container>
+
+            <div class="export-panel">
+                <div style="font-size:0.8rem;color:#8a8a8a">Klik elemen pada kanvas untuk mengedit teks langsung.</div>
+                <button class="btn" onclick="alert('Exporting to JPG/PNG... 📥')">⬇️ Download JPEG</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        function setFormat(fmt, btn) {
+            document.querySelectorAll('.f-btn').forEach(b => { if (b.parentElement === btn.parentElement) b.classList.remove('active') });
+            btn.classList.add('active');
+            const c = document.getElementById('mainCanvas');
+            c.className = 'canvas ' + fmt;
+        }
+        function setTheme(grad) { document.getElementById('mainCanvas').style.background = grad }
+        function editContent(id) { document.getElementById('e' + (id === 'title' ? 'Title' : 'Text')).focus() }
+    </script>
+</body>
+
+</html>

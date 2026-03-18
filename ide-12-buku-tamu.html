@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📋 Buku Tamu Digital Lebaran</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0f1a;
+            color: #fff;
+            min-height: 100vh
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px 40px
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            background: linear-gradient(135deg, #f0d78c, #d4a44c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px
+        }
+
+        .hero p {
+            color: #8a8a8a;
+            max-width: 500px;
+            margin: 0 auto
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 20px
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 24px
+        }
+
+        .stat {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center
+        }
+
+        .stat .num {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #f0d78c
+        }
+
+        .stat .label {
+            font-size: 0.7rem;
+            color: #666;
+            margin-top: 4px
+        }
+
+        .qr-section {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 24px
+        }
+
+        .qr-box {
+            width: 180px;
+            height: 180px;
+            margin: 16px auto;
+            background: #fff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: #333;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .qr-box .qr-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 2px;
+            width: 120px
+        }
+
+        .qr-box .qr-cell {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 1px
+        }
+
+        .qr-box .qr-cell.b {
+            background: #000
+        }
+
+        .qr-box .qr-cell.w {
+            background: #fff
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px
+        }
+
+        .card h2 {
+            font-family: 'Playfair Display', serif;
+            color: #f0d78c;
+            font-size: 1.2rem;
+            margin-bottom: 16px
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+            margin-bottom: 10px
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #d4a44c
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 60px
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #d4a44c, #b8860b);
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s
+        }
+
+        .btn:hover {
+            transform: translateY(-2px)
+        }
+
+        .guest-list {
+            margin-top: 16px
+        }
+
+        .guest-item {
+            display: flex;
+            gap: 12px;
+            padding: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            animation: guestIn 0.4s ease
+        }
+
+        @keyframes guestIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0)
+            }
+        }
+
+        .guest-item:last-child {
+            border: none
+        }
+
+        .guest-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0
+        }
+
+        .guest-avatar.c1 {
+            background: rgba(212, 164, 76, 0.15)
+        }
+
+        .guest-avatar.c2 {
+            background: rgba(45, 212, 160, 0.15)
+        }
+
+        .guest-avatar.c3 {
+            background: rgba(124, 58, 237, 0.15)
+        }
+
+        .guest-avatar.c4 {
+            background: rgba(236, 72, 153, 0.15)
+        }
+
+        .guest-info .name {
+            font-weight: 600;
+            font-size: 0.9rem
+        }
+
+        .guest-info .city {
+            font-size: 0.75rem;
+            color: #d4a44c
+        }
+
+        .guest-info .msg {
+            font-size: 0.8rem;
+            color: #8a8a8a;
+            margin-top: 4px
+        }
+
+        .guest-info .time {
+            font-size: 0.65rem;
+            color: #555;
+            margin-top: 4px
+        }
+
+        .map-section {
+            margin-top: 24px
+        }
+
+        .city-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px
+        }
+
+        .city-tag {
+            padding: 4px 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            color: #ccc;
+            display: flex;
+            align-items: center;
+            gap: 6px
+        }
+
+        .city-tag .count {
+            background: rgba(212, 164, 76, 0.2);
+            color: #f0d78c;
+            padding: 2px 6px;
+            border-radius: 50px;
+            font-size: 0.65rem;
+            font-weight: 700
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+    <header class="hero">
+        <h1>📋 Buku Tamu Digital<br>Lebaran</h1>
+        <p>Scan QR code di rumah → isi pesan → lihat siapa saja yang berkunjung</p>
+    </header>
+    <div class="container">
+        <div class="stats">
+            <div class="stat">
+                <div class="num" id="totalGuest">0</div>
+                <div class="label">Tamu</div>
+            </div>
+            <div class="stat">
+                <div class="num" id="totalCity">0</div>
+                <div class="label">Kota</div>
+            </div>
+            <div class="stat">
+                <div class="num" id="todayGuest">0</div>
+                <div class="label">Hari Ini</div>
+            </div>
+        </div>
+        <div class="qr-section">
+            <h3 style="color:#f0d78c;font-size:1rem;margin-bottom:8px">📱 Scan QR untuk Isi Buku Tamu</h3>
+            <p style="color:#8a8a8a;font-size:0.8rem">Tampilkan QR ini di pintu masuk rumah</p>
+            <div class="qr-box">
+                <div class="qr-grid" id="qrGrid"></div>
+                <span style="font-size:0.65rem;color:#999">QR Simulasi</span>
+            </div>
+        </div>
+        <div class="card">
+            <h2>✍️ Isi Buku Tamu</h2>
+            <input type="text" id="guestName" placeholder="Nama lengkap...">
+            <input type="text" id="guestCity" placeholder="Kota asal...">
+            <textarea id="guestMsg" placeholder="Pesan / ucapan..."></textarea>
+            <button class="btn" onclick="addGuest()">📋 Kirim</button>
+        </div>
+        <div class="card">
+            <h2>👥 Daftar Tamu (<span id="guestCount">0</span>)</h2>
+            <div class="guest-list" id="guestList"></div>
+        </div>
+        <div class="card map-section">
+            <h2>🗺️ Peta Asal Tamu</h2>
+            <p style="font-size:0.8rem;color:#8a8a8a">Kota-kota asal tamu yang sudah berkunjung:</p>
+            <div class="city-tags" id="cityTags"></div>
+        </div>
+    </div>
+    <script>
+        // QR simulation
+        const qr = document.getElementById('qrGrid');
+        for (let i = 0; i < 49; i++) { const c = document.createElement('div'); c.className = 'qr-cell ' + (Math.random() > 0.5 ? 'b' : 'w'); qr.appendChild(c) }
+        let guests = [
+            { name: 'Pak Ahmad', city: 'Jakarta', msg: 'Selamat Lebaran! Rumahnya makin bagus 😊', time: '10:30' },
+            { name: 'Bu Siti & Keluarga', city: 'Bandung', msg: 'Mohon maaf lahir batin, opor ayamnya enak!', time: '11:15' },
+            { name: 'Adi & Rina', city: 'Yogyakarta', msg: 'Jauh-jauh dari Jogja demi ketupat Tante! 🤣', time: '13:00' },
+            { name: 'Keluarga Budi', city: 'Semarang', msg: 'Alhamdulillah bisa silaturahmi tahun ini', time: '14:30' },
+        ];
+        const avatarColors = ['c1', 'c2', 'c3', 'c4']; const avatarEmojis = ['😊', '🤗', '😄', '🥰', '👋', '✨'];
+        function renderGuests() {
+            const list = document.getElementById('guestList'); list.innerHTML = '';
+            guests.forEach((g, i) => {
+                list.innerHTML += `<div class="guest-item"><div class="guest-avatar ${avatarColors[i % 4]}">${avatarEmojis[i % avatarEmojis.length]}</div><div class="guest-info"><div class="name">${g.name}</div><div class="city">📍 ${g.city}</div><div class="msg">"${g.msg}"</div><div class="time">🕐 ${g.time}</div></div></div>`;
+            });
+            document.getElementById('guestCount').textContent = guests.length;
+            document.getElementById('totalGuest').textContent = guests.length;
+            document.getElementById('todayGuest').textContent = guests.length;
+            const cities = new Set(guests.map(g => g.city));
+            document.getElementById('totalCity').textContent = cities.size;
+            const tags = document.getElementById('cityTags'); tags.innerHTML = '';
+            const cityCount = {}; guests.forEach(g => { cityCount[g.city] = (cityCount[g.city] || 0) + 1 });
+            Object.entries(cityCount).forEach(([city, count]) => { tags.innerHTML += `<span class="city-tag">📍 ${city} <span class="count">${count}</span></span>`; });
+        }
+        function addGuest() {
+            const name = document.getElementById('guestName').value; const city = document.getElementById('guestCity').value; const msg = document.getElementById('guestMsg').value;
+            if (!name) { alert('Isi nama dulu ya!'); return }
+            const now = new Date(); const time = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+            guests.unshift({ name, city: city || 'Unknown', msg: msg || 'Selamat Hari Raya! 🌙', time }); renderGuests();
+            document.getElementById('guestName').value = ''; document.getElementById('guestCity').value = ''; document.getElementById('guestMsg').value = '';
+        }
+        renderGuests();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌐 Metaverse Halal Bi Halal Hub</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Orbitron:wght@500;700;900&family=Inter:wght@400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #050505;
+            color: #fff;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px);
+            font-family: 'Fira Code', monospace
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        .verse-view {
+            flex: 1;
+            position: relative;
+            background: radial-gradient(ellipse at center, #1b2735 0%, #090a0f 100%);
+            perspective: 1000px;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        /* 3D Grid Floor Animation */
+        .grid-floor {
+            position: absolute;
+            bottom: -30%;
+            left: -50%;
+            width: 200%;
+            height: 100%;
+            background-image: linear-gradient(rgba(45, 212, 160, 0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(45, 212, 160, 0.2) 1px, transparent 1px);
+            background-size: 50px 50px;
+            transform: rotateX(75deg);
+            transform-origin: top;
+            animation: moveGrid 10s linear infinite
+        }
+
+        @keyframes moveGrid {
+            0% {
+                background-position: 0 0
+            }
+
+            100% {
+                background-position: 0 50px
+            }
+        }
+
+        /* Metaverse Avatars */
+        .avatar-space {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            pointer-events: none
+        }
+
+        .av {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s ease;
+            animation: floatAv 3s ease-in-out infinite alternate
+        }
+
+        @keyframes floatAv {
+            from {
+                transform: translateY(0)
+            }
+
+            to {
+                transform: translateY(-15px)
+            }
+        }
+
+        .av-model {
+            width: 100px;
+            height: 150px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="30" r="20" fill="%232dd4a0"/><path d="M20 140 Q 50 50 80 140 Z" fill="rgba(45,212,160,0.8)"/><rect x="40" y="30" width="20" height="5" fill="%23f0d78c"/></svg>') center/contain no-repeat;
+            filter: drop-shadow(0 0 15px rgba(45, 212, 160, 0.4))
+        }
+
+        .av-model.gold {
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="30" r="20" fill="%23f0d78c"/><path d="M20 140 Q 50 50 80 140 Z" fill="rgba(240,215,140,0.8)"/><rect x="40" y="20" width="20" height="15" fill="%232dd4a0"/></svg>') center/contain no-repeat;
+            filter: drop-shadow(0 0 15px rgba(240, 215, 140, 0.4))
+        }
+
+        .av-name {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #2dd4a0;
+            color: #2dd4a0;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            margin-top: 10px;
+            text-shadow: 0 0 5px #2dd4a0
+        }
+
+        .av-chat {
+            position: absolute;
+            top: -40px;
+            background: #fff;
+            color: #000;
+            padding: 6px 14px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0
+        }
+
+        .av-chat::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 6px 6px 0;
+            border-style: solid;
+            border-color: #fff transparent transparent
+        }
+
+        .a1 {
+            bottom: 30%;
+            left: 20%;
+            animation-delay: 0s;
+            z-index: 2
+        }
+
+        .a2 {
+            bottom: 45%;
+            left: 45%;
+            animation-delay: 0.5s;
+            z-index: 1
+        }
+
+        .a3 {
+            bottom: 25%;
+            right: 25%;
+            animation-delay: 1s;
+            z-index: 3
+        }
+
+        /* UI Overlay */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between
+        }
+
+        .header-ui {
+            align-self: center;
+            text-align: center;
+            pointer-events: auto;
+            margin-top: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 16px 30px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px)
+        }
+
+        .header-ui h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: #f0d78c;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(240, 215, 140, 0.5)
+        }
+
+        .loc-badge {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            color: #2dd4a0;
+            margin-top: 8px
+        }
+
+        .chat-ui {
+            width: 350px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(45, 212, 160, 0.3);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            pointer-events: auto;
+            backdrop-filter: blur(10px)
+        }
+
+        .c-log {
+            height: 200px;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.85rem
+        }
+
+        .msg span.n {
+            color: #2dd4a0;
+            font-weight: 700
+        }
+
+        .msg span.g {
+            color: #f0d78c;
+            font-weight: 700
+        }
+
+        .c-input {
+            display: flex;
+            border-top: 1px solid rgba(255, 255, 255, 0.1)
+        }
+
+        input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 12px;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            font-size: 0.9rem
+        }
+
+        .btn-snd {
+            background: rgba(45, 212, 160, 0.2);
+            border: none;
+            color: #2dd4a0;
+            padding: 0 16px;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700
+        }
+
+        .controls {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            pointer-events: auto
+        }
+
+        .ctrl-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s
+        }
+
+        .ctrl-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1)
+        }
+
+        /* Central Eid Object */
+        .bedug {
+            position: absolute;
+            top: 30%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 250px;
+            height: 120px;
+            background: linear-gradient(90deg, #d4a44c 10%, #8b6c2d 50%, #d4a44c 90%);
+            border-radius: 50%;
+            box-shadow: inset 0 0 20px #000, 0 20px 50px rgba(0, 0, 0, 0.8);
+            z-index: 0
+        }
+
+        .bedug::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 230px;
+            height: 100px;
+            border: 3px dashed rgba(0, 0, 0, 0.4);
+            border-radius: 50%
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← [EXIT_SIMULATION]</a>
+    <div class="verse-view">
+        <div class="grid-floor"></div>
+        <div class="bedug"></div>
+
+        <div class="avatar-space">
+            <div class="av a1" id="av1">
+                <div class="av-chat" id="chat1">Maaf lahir batin semuanya! 🙏</div>
+                <div class="av-model"></div>
+                <div class="av-name">User_Hafiz [ID]</div>
+            </div>
+            <div class="av a2" id="av2">
+                <div class="av-model gold"></div>
+                <div class="av-name" style="color:#f0d78c;border-color:#f0d78c">Bude_Siti [US]</div>
+            </div>
+            <div class="av a3" id="av3">
+                <div class="av-model"></div>
+                <div class="av-name">Guest_004 [JP]</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay">
+        <div class="header-ui">
+            <h1>Bale Kampung Virtual</h1>
+            <div class="loc-badge">SERVER: ID-JKT-01 // PING: 24ms</div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:flex-end">
+            <div class="chat-ui">
+                <div class="c-log" id="log">
+                    <div class="msg"><span class="n">System:</span> Anda memasuki ruang 'Keluarga Besar H. Hasan'</div>
+                    <div class="msg"><span class="g">Bude_Siti:</span> Wah, udah pada kumpul di metaverse nih!</div>
+                </div>
+                <div class="c-input">
+                    <input type="text" id="ipt" placeholder="Ketik ucapan..."
+                        onkeypress="if(event.key==='Enter') snd()">
+                    <button class="btn-snd" onclick="snd()">ENCODE</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="ctrl-btn" title="Mic ON/OFF" onclick="alert('Voice Chat: Muted')">🎙️</button>
+            <button class="ctrl-btn" title="Emote: Saling Memaafkan (Sungkeman Anim)"
+                onclick="showC('Maaf lahir batin semuanya! 🙏')">🙏</button>
+            <button class="ctrl-btn" title="Emote: Makan Ketupat"
+                onclick="showC('Makan ketupat virtual nih 🤤')">🍙</button>
+            <button class="ctrl-btn" title="Teleport ke Ruang Makan"
+                onclick="alert('Teleporting to Server_Dapur...')">🚪</button>
+        </div>
+    </div>
+
+    <script>
+        function snd() {
+            const t = document.getElementById('ipt').value.trim(); if (!t) return;
+            document.getElementById('log').innerHTML += `<div class="msg"><span class="n">User_Hafiz:</span> ${t}</div>`;
+            document.getElementById('log').scrollTop = 1000;
+            showC(t);
+            document.getElementById('ipt').value = '';
+        }
+
+        let timer;
+        function showC(txt) {
+            const c = document.getElementById('chat1');
+            c.innerText = txt; c.style.opacity = 1;
+            clearTimeout(timer);
+            timer = setTimeout(() => c.style.opacity = 0, 3000);
+        }
+
+        // Sim guest typing
+        setTimeout(() => {
+            const c = document.createElement('div');
+            c.className = 'av-chat'; c.innerText = 'Kapan THR crypto-nya cair hafiz? 😂'; c.style.opacity = 1;
+            document.getElementById('av2').appendChild(c);
+            document.getElementById('log').innerHTML += `<div class="msg"><span class="g">Bude_Siti:</span> Kapan THR crypto-nya cair hafiz? 😂</div>`;
+            document.getElementById('log').scrollTop = 1000;
+            setTimeout(() => c.style.opacity = 0, 4000);
+        }, 5000);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📦 Lebaran UI Component Library</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0d1117;
+            color: #c9d1d9;
+            min-height: 100vh
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px)
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px 40px;
+            border-bottom: 1px solid #30363d;
+            background: radial-gradient(ellipse at bottom, rgba(45, 212, 160, 0.1), transparent 70%)
+        }
+
+        .hero h1 {
+            font-family: 'Fira Code', monospace;
+            font-size: 2.5rem;
+            color: #f0d78c;
+            margin-bottom: 12px;
+            letter-spacing: -1px
+        }
+
+        .hero p {
+            color: #8b949e;
+            font-size: 1.1rem;
+            margin-bottom: 24px
+        }
+
+        .tags {
+            display: flex;
+            justify-content: center;
+            gap: 12px
+        }
+
+        .tag {
+            padding: 6px 16px;
+            background: #21262d;
+            border: 1px solid #30363d;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: #c9d1d9;
+            font-family: 'Fira Code', monospace
+        }
+
+        .tag.react {
+            color: #61dafb;
+            border-color: rgba(97, 218, 251, 0.3)
+        }
+
+        .tag.vue {
+            color: #41b883;
+            border-color: rgba(65, 184, 131, 0.3)
+        }
+
+        .tag.css {
+            color: #2965f1;
+            border-color: rgba(41, 101, 241, 0.3)
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 40px
+        }
+
+        @media(max-width:768px) {
+            .container {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 40px;
+            height: max-content
+        }
+
+        .nav-group {
+            margin-bottom: 24px
+        }
+
+        .nav-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: #8b949e;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            padding-left: 12px
+        }
+
+        .nav-link {
+            display: block;
+            padding: 8px 12px;
+            color: #c9d1d9;
+            text-decoration: none;
+            font-size: 0.9rem;
+            border-radius: 6px;
+            transition: background 0.2s
+        }
+
+        .nav-link:hover {
+            background: #21262d
+        }
+
+        .nav-link.active {
+            background: rgba(45, 212, 160, 0.1);
+            color: #2dd4a0;
+            font-weight: 600
+        }
+
+        .main h2 {
+            font-size: 1.8rem;
+            color: #f0f6fc;
+            margin-bottom: 8px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #30363d
+        }
+
+        .main p {
+            color: #8b949e;
+            margin-bottom: 24px;
+            line-height: 1.6
+        }
+
+        .component-box {
+            margin-bottom: 40px;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #010409
+        }
+
+        .preview-area {
+            padding: 40px;
+            background: #0d1117;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid #30363d;
+            position: relative;
+            min-height: 200px
+        }
+
+        .preview-bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(#30363d 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.5;
+            pointer-events: none
+        }
+
+        .code-area {
+            padding: 20px;
+            background: #161b22;
+            position: relative
+        }
+
+        .code-area pre {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            color: #e6edf3;
+            overflow-x: auto
+        }
+
+        .code-token.tag {
+            color: #7ee787
+        }
+
+        .code-token.attr {
+            color: #79c0ff
+        }
+
+        .code-token.val {
+            color: #a5d6ff
+        }
+
+        .code-token.kw {
+            color: #ff7b72
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            padding: 6px 12px;
+            background: #21262d;
+            border: 1px solid #30363d;
+            color: #c9d1d9;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            transition: all 0.2s
+        }
+
+        .copy-btn:hover {
+            background: #30363d;
+            border-color: #8b949e
+        }
+
+        /* Demo Components */
+        /* Spinner */
+        .eid-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(45, 212, 160, 0.2);
+            border-top-color: #2dd4a0;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            position: relative
+        }
+
+        .eid-spinner::after {
+            content: '🌙';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.2rem
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        /* Button */
+        .eid-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #d4a44c, #b8860b);
+            color: #111;
+            font-weight: 700;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(212, 164, 76, 0.2);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden
+        }
+
+        .eid-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transform: skewX(-20deg);
+            transition: 0.5s
+        }
+
+        .eid-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 164, 76, 0.4)
+        }
+
+        .eid-btn:hover::before {
+            left: 150%
+        }
+
+        /* Card */
+        .eid-card {
+            background: linear-gradient(145deg, #1f2937, #111827);
+            border: 1px solid rgba(212, 164, 76, 0.3);
+            border-radius: 16px;
+            padding: 24px;
+            width: 300px;
+            text-align: center;
+            position: relative;
+            overflow: hidden
+        }
+
+        .eid-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle at top right, rgba(45, 212, 160, 0.2), transparent);
+            pointer-events: none
+        }
+
+        .eid-card h3 {
+            color: #f0d78c;
+            margin-bottom: 8px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem
+        }
+
+        .eid-card p {
+            color: #9ca3af;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 16px
+        }
+
+        .eid-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(45, 212, 160, 0.1);
+            color: #2dd4a0;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    <header class="hero">
+        <h1>&lt;LebaranUI /&gt;</h1>
+        <p>Open source UI components tailored for Ramadan & Eid al-Fitr web projects.</p>
+        <div class="tags"><span class="tag react">React</span><span class="tag vue">Vue</span><span
+                class="tag css">Vanilla CSS</span><span class="tag">Tailwind</span></div>
+    </header>
+    <div class="container">
+        <div class="sidebar">
+            <div class="nav-group">
+                <div class="nav-title">Getting Started</div>
+                <a href="#" class="nav-link">Installation</a>
+                <a href="#" class="nav-link">Theming</a>
+            </div>
+            <div class="nav-group">
+                <div class="nav-title">Components</div>
+                <a href="#button" class="nav-link active">Eid Button</a>
+                <a href="#spinner" class="nav-link">Moon Spinner</a>
+                <a href="#card" class="nav-link">Greeting Card</a>
+                <a href="#" class="nav-link">Pattern Backgrounds</a>
+                <a href="#" class="nav-link">Festive Modals</a>
+            </div>
+        </div>
+
+        <div class="main">
+            <h2 id="button">Eid Button</h2>
+            <p>A festive button with a subtle gold gradient, shiny hover effect, and elegant drop shadow.</p>
+            <div class="component-box">
+                <div class="preview-area">
+                    <div class="preview-bg-pattern"></div><button class="eid-btn">Kirim Hampers 🎁</button>
+                </div>
+                <div class="code-area">
+                    <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                    <pre><code><span class="code-token tag">.eid-btn</span> {
+  <span class="code-token attr">background</span>: <span class="code-token val">linear-gradient(135deg, #d4a44c, #b8860b)</span>;
+  <span class="code-token attr">color</span>: <span class="code-token val">#111</span>;
+  <span class="code-token attr">border-radius</span>: <span class="code-token val">8px</span>;
+  <span class="code-token attr">box-shadow</span>: <span class="code-token val">0 4px 15px rgba(212,164,76,0.2)</span>;
+  <span class="code-token attr">overflow</span>: <span class="code-token val">hidden</span>;
+  <span class="code-token attr">position</span>: <span class="code-token val">relative</span>;
+  <span class="code-token attr">transition</span>: <span class="code-token val">all 0.3s</span>;
+}
+
+<span class="code-token tag">.eid-btn</span><span class="code-token kw">::before</span> {
+  <span class="code-token attr">content</span>: <span class="code-token val">''</span>;
+  <span class="code-token attr">position</span>: <span class="code-token val">absolute</span>;
+  <span class="code-token attr">top</span>: <span class="code-token val">0</span>; <span class="code-token attr">left</span>: <span class="code-token val">-100%</span>;
+  <span class="code-token attr">width</span>: <span class="code-token val">50%</span>; <span class="code-token attr">height</span>: <span class="code-token val">100%</span>;
+  <span class="code-token attr">background</span>: <span class="code-token val">linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent)</span>;
+  <span class="code-token attr">transform</span>: <span class="code-token val">skewX(-20deg)</span>;
+  <span class="code-token attr">transition</span>: <span class="code-token val">0.5s</span>;
+}
+
+<span class="code-token tag">.eid-btn</span><span class="code-token kw">:hover</span> { <span class="code-token attr">transform</span>: <span class="code-token val">translateY(-2px)</span>; }
+<span class="code-token tag">.eid-btn</span><span class="code-token kw">:hover::before</span> { <span class="code-token attr">left</span>: <span class="code-token val">150%</span>; }</code></pre>
+                </div>
+            </div>
+
+            <h2 id="spinner">Moon Spinner</h2>
+            <p>A loading indicator featuring the crescent moon (hilal), perfect for fetching Ramadan data.</p>
+            <div class="component-box">
+                <div class="preview-area">
+                    <div class="preview-bg-pattern"></div>
+                    <div class="eid-spinner"></div>
+                </div>
+                <div class="code-area"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                    <pre><code><span class="code-token tag">&lt;div</span> <span class="code-token attr">class</span>=<span class="code-token val">"eid-spinner"</span><span class="code-token tag">&gt;&lt;/div&gt;</span></code></pre>
+                </div>
+            </div>
+
+            <h2 id="card">Greeting Card</h2>
+            <p>A decorative dark-mode card with gold accents and a subtle radial gradient highlight.</p>
+            <div class="component-box">
+                <div class="preview-area">
+                    <div class="preview-bg-pattern"></div>
+                    <div class="eid-card">
+                        <h3>Selamat Idul Fitri</h3>
+                        <p>Mohon maaf lahir dan batin atas segala khilaf dan salah yang pernah ada.</p>
+                        <span class="eid-badge">1 Syawal 1447 H</span>
+                    </div>
+                </div>
+                <div class="code-area"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                    <pre><code><span class="code-token tag">&lt;div</span> <span class="code-token attr">class</span>=<span class="code-token val">"eid-card"</span><span class="code-token tag">&gt;</span>
+  <span class="code-token tag">&lt;h3&gt;</span>Selamat Idul Fitri<span class="code-token tag">&lt;/h3&gt;</span>
+  <span class="code-token tag">&lt;p&gt;</span>Mohon maaf lahir dan batin...<span class="code-token tag">&lt;/p&gt;</span>
+  <span class="code-token tag">&lt;span</span> <span class="code-token attr">class</span>=<span class="code-token val">"eid-badge"</span><span class="code-token tag">&gt;</span>1 Syawal 1447 H<span class="code-token tag">&lt;/span&gt;</span>
+<span class="code-token tag">&lt;/div&gt;</span></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function copyCode(btn) { btn.textContent = '✓ Copied!'; btn.style.borderColor = '#2dd4a0'; btn.style.color = '#2dd4a0'; setTimeout(() => { btn.textContent = '📋 Copy'; btn.style.borderColor = '#30363d'; btn.style.color = '#c9d1d9' }, 2000) }
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function (e) {
+                if (this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active')); this.classList.add('active');
+                    const target = document.querySelector(this.getAttribute('href')); if (target) { window.scrollTo({ top: target.offsetTop - 20, behavior: 'smooth' }) }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤳 Stiker & Filter Lebaran</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0f1a;
+            color: #fff;
+            min-height: 100vh
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px)
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px 30px
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            background: linear-gradient(135deg, #f0d78c, #d4a44c, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px
+        }
+
+        .hero p {
+            color: #8a8a8a;
+            max-width: 500px;
+            margin: 0 auto
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            color: #f0d78c;
+            font-size: 1.3rem;
+            text-align: center;
+            margin: 30px 0 16px
+        }
+
+        .sticker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 16px;
+            margin-bottom: 30px
+        }
+
+        .sticker-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative
+        }
+
+        .sticker-card:hover {
+            transform: translateY(-5px) scale(1.05);
+            border-color: rgba(212, 164, 76, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2)
+        }
+
+        .sticker-emoji {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 8px
+        }
+
+        .sticker-name {
+            font-size: 0.7rem;
+            color: #8a8a8a
+        }
+
+        .sticker-dl {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 24px;
+            height: 24px;
+            background: rgba(212, 164, 76, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            opacity: 0;
+            transition: opacity 0.3s
+        }
+
+        .sticker-card:hover .sticker-dl {
+            opacity: 1
+        }
+
+        /* Frame section */
+        .frame-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px
+        }
+
+        .frame-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer
+        }
+
+        .frame-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 164, 76, 0.3)
+        }
+
+        .frame-preview {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden
+        }
+
+        .frame-preview .inner-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem
+        }
+
+        .frame-border {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none
+        }
+
+        .frame-border.gold {
+            border: 8px solid;
+            border-image: linear-gradient(135deg, #d4a44c, #f0d78c, #d4a44c) 1
+        }
+
+        .frame-border.green {
+            border: 8px solid;
+            border-image: linear-gradient(135deg, #1b8a5a, #2dd4a0, #1b8a5a) 1
+        }
+
+        .frame-border.purple {
+            border: 8px solid;
+            border-image: linear-gradient(135deg, #7c3aed, #a78bfa, #7c3aed) 1
+        }
+
+        .frame-border.floral {
+            border: 12px solid transparent;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='8' fill='%23d4a44c' opacity='0.3'/%3E%3C/svg%3E") border-box, linear-gradient(#0a0f1a, #0a0f1a) padding-box
+        }
+
+        .frame-info {
+            padding: 12px;
+            text-align: center
+        }
+
+        .frame-info h4 {
+            font-size: 0.85rem;
+            color: #e8e6e3;
+            margin-bottom: 4px
+        }
+
+        .frame-info p {
+            font-size: 0.7rem;
+            color: #666
+        }
+
+        .frame-info .dl-btn {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 6px 16px;
+            background: linear-gradient(135deg, #d4a44c, #b8860b);
+            color: #000;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s
+        }
+
+        .frame-info .dl-btn:hover {
+            transform: scale(1.05)
+        }
+
+        /* Webcam */
+        .webcam-section {
+            text-align: center;
+            margin: 30px 0;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 30px
+        }
+
+        .webcam-placeholder {
+            width: 300px;
+            height: 300px;
+            margin: 16px auto;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 12px;
+            border: 2px dashed rgba(255, 255, 255, 0.1)
+        }
+
+        .cam-btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #d4a44c, #b8860b);
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s
+        }
+
+        .cam-btn:hover {
+            transform: translateY(-2px)
+        }
+
+        video {
+            border-radius: 16px;
+            max-width: 300px
+        }
+
+        .filter-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            font-size: 4rem;
+            padding-top: 20px
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+    <header class="hero">
+        <h1>🤳 Stiker & Filter<br>Lebaran</h1>
+        <p>Koleksi stiker digital & bingkai foto untuk selfie Lebaran — download gratis!</p>
+    </header>
+    <div class="container">
+        <h2 class="section-title">✨ Koleksi Stiker Lebaran</h2>
+        <div class="sticker-grid">
+            <div class="sticker-card" onclick="alert('Stiker disalin! ✨')"><span class="sticker-emoji">🌙</span><span
+                    class="sticker-name">Bulan Sabit</span><span class="sticker-dl">📋</span></div>
+            <div class="sticker-card" onclick="alert('Stiker disalin! ✨')"><span class="sticker-emoji">⭐</span><span
+                    class="sticker-name">Bintang</span><span class="sticker-dl">📋</span></div>
+            <div class="sticker-card" onclick="alert('Stiker disalin! ✨')"><span class="sticker-emoji">🕌</span><span
+                    class="sticker-name">Masjid</span><span class="sticker-dl">📋</span></div>
+            <div class="sticker-card" onclick="alert('Stiker disalin! ✨')"><span class="sticker-emoji">🟩</span><span
+                    class="sticker-name">Ketupat</span><span class="sticker-dl">📋</span></div>
+            <div class="sticker-card" onclick="alert('Stiker disalin! ✨')"><span class="sticker-emoji">🏮</span><span
+                    class="sticker-name">Lentera</span><span class="sticker-dl">📋</span></div>
+            <div class="sticker-card" onclick="alert('Stiker disalin! ✨')"><span class="sticker-emoji">☪️</span><span
+                    class="sticker-name">Hilal</span><span class="sticker-dl">📋</span></div>
+            <div class="sticker-card" onclick="alert('Stiker disalin! ✨')"><span class="sticker-emoji">🤲</span><span
+                    class="sticker-name">Doa</span><span class="sticker-dl">📋</span></div>
+            <div class="sticker-card" onclick="alert('Stiker disalin! ✨')"><span class="sticker-emoji">🎉</span><span
+                    class="sticker-name">Celebrasi</span><span class="sticker-dl">📋</span></div>
+            <div class="sticker-card" onclick="alert('Stiker disalin! ✨')"><span class="sticker-emoji">💐</span><span
+                    class="sticker-name">Bunga</span><span class="sticker-dl">📋</span></div>
+            <div class="sticker-card" onclick="alert('Stiker disalin! ✨')"><span class="sticker-emoji">🎊</span><span
+                    class="sticker-name">Confetti</span><span class="sticker-dl">📋</span></div>
+            <div class="sticker-card" onclick="alert('Stiker disalin! ✨')"><span class="sticker-emoji">💌</span><span
+                    class="sticker-name">Surat</span><span class="sticker-dl">📋</span></div>
+            <div class="sticker-card" onclick="alert('Stiker disalin! ✨')"><span class="sticker-emoji">✨</span><span
+                    class="sticker-name">Sparkle</span><span class="sticker-dl">📋</span></div>
+        </div>
+        <h2 class="section-title">🖼️ Bingkai Foto Lebaran</h2>
+        <div class="frame-grid">
+            <div class="frame-card">
+                <div class="frame-preview" style="background:linear-gradient(135deg,#1a1a0d,#2d2419)">
+                    <div class="frame-border gold"></div>
+                    <div class="inner-photo">📸</div>
+                </div>
+                <div class="frame-info">
+                    <h4>Gold Elegance</h4>
+                    <p>Bingkai emas mewah</p><span class="dl-btn" onclick="alert('Download bingkai! 🖼️')">⬇️
+                        Download</span>
+                </div>
+            </div>
+            <div class="frame-card">
+                <div class="frame-preview" style="background:linear-gradient(135deg,#0d1f2d,#122218)">
+                    <div class="frame-border green"></div>
+                    <div class="inner-photo">📸</div>
+                </div>
+                <div class="frame-info">
+                    <h4>Green Harmony</h4>
+                    <p>Bingkai hijau islami</p><span class="dl-btn" onclick="alert('Download bingkai! 🖼️')">⬇️
+                        Download</span>
+                </div>
+            </div>
+            <div class="frame-card">
+                <div class="frame-preview" style="background:linear-gradient(135deg,#1a1028,#2d1b4e)">
+                    <div class="frame-border purple"></div>
+                    <div class="inner-photo">📸</div>
+                </div>
+                <div class="frame-info">
+                    <h4>Royal Purple</h4>
+                    <p>Bingkai ungu premium</p><span class="dl-btn" onclick="alert('Download bingkai! 🖼️')">⬇️
+                        Download</span>
+                </div>
+            </div>
+            <div class="frame-card">
+                <div class="frame-preview" style="background:linear-gradient(135deg,#0d1f2d,#1a1a0d)">
+                    <div class="frame-border floral"></div>
+                    <div class="inner-photo">📸</div>
+                </div>
+                <div class="frame-info">
+                    <h4>Floral Pattern</h4>
+                    <p>Bingkai motif bunga</p><span class="dl-btn" onclick="alert('Download bingkai! 🖼️')">⬇️
+                        Download</span>
+                </div>
+            </div>
+        </div>
+        <div class="webcam-section">
+            <h2 class="section-title" style="margin-top:0">📹 Live Camera Filter</h2>
+            <p style="color:#8a8a8a;font-size:0.85rem">Coba filter Lebaran langsung dari webcam!</p>
+            <div id="camContainer">
+                <div class="webcam-placeholder" id="placeholder"><span style="font-size:3rem">📹</span><span
+                        style="color:#666;font-size:0.85rem">Klik tombol untuk nyalakan kamera</span></div>
+            </div>
+            <button class="cam-btn" onclick="startCam()" style="margin-top:16px">📸 Nyalakan Kamera</button>
+        </div>
+    </div>
+    <script>
+        async function startCam() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
+                const container = document.getElementById('camContainer');
+                const ph = document.getElementById('placeholder'); if (ph) ph.remove();
+                const wrapper = document.createElement('div'); wrapper.style.position = 'relative'; wrapper.style.display = 'inline-block';
+                const video = document.createElement('video'); video.srcObject = stream; video.autoplay = true; video.playsInline = true; video.style.borderRadius = '16px'; video.style.maxWidth = '300px';
+                const overlay = document.createElement('div'); overlay.className = 'filter-overlay'; overlay.innerHTML = '🕌'; overlay.style.position = 'absolute';
+                wrapper.appendChild(video); wrapper.appendChild(overlay); container.appendChild(wrapper);
+            } catch (e) { alert('Tidak bisa mengakses kamera. Pastikan izin kamera diberikan.') }
+        }
+    </script>
+</body>
+
+</html>

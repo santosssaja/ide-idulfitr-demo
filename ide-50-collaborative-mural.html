@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🖼️ Collaborative Mural Lebaran</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #fff;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .canvas-area {
+            flex: 1;
+            background: #1e293b;
+            position: relative;
+            overflow: hidden;
+            cursor: crosshair;
+        }
+
+        #muralCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+            background: #e2e8f0;
+        }
+
+        .toolbar {
+            padding: 15px 20px;
+            background: #0f172a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #334155;
+        }
+
+        .tools-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .color-picker {
+            width: 35px;
+            height: 35px;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            cursor: pointer;
+            padding: 0;
+            outline: none;
+        }
+
+        .brush-sizes {
+            display: flex;
+            gap: 8px;
+        }
+
+        .brush-btn {
+            width: 35px;
+            height: 35px;
+            background: #334155;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .brush-btn.active {
+            background: #d4a44c;
+            border-color: #d4a44c;
+            color: #000;
+            font-weight: bold;
+        }
+
+        .online-count {
+            font-size: 0.85rem;
+            color: #2dd4a0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: #2dd4a0;
+            border-radius: 50%;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        .info-overlay {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            pointer-events: none;
+        }
+
+        .info-overlay h3 {
+            color: #d4a44c;
+            margin-bottom: 2px;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+
+    <div class="canvas-area">
+        <canvas id="muralCanvas"></canvas>
+        <div class="info-overlay">
+            <h3>Kanvas Bersama: "Lebaran Kita"</h3>
+            <p>Gambarlah sesuatu tentang Idul Fitri</p>
+        </div>
+    </div>
+
+    <div class="toolbar">
+        <div class="tools-group">
+            <input type="color" id="colorPicker" class="color-picker" value="#10b981">
+            <div class="brush-sizes">
+                <button class="brush-btn" onclick="setBrush(3)" id="b3">S</button>
+                <button class="brush-btn active" onclick="setBrush(6)" id="b6">M</button>
+                <button class="brush-btn" onclick="setBrush(12)" id="b12">L</button>
+            </div>
+        </div>
+
+        <div class="online-count">
+            <div class="dot"></div> 124 Orang Sedang Menggambar
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('muralCanvas');
+        const ctx = canvas.getContext('2d');
+        let painting = false;
+        let brushSize = 6;
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight - document.querySelector('.toolbar').offsetHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        function startPosition(e) {
+            painting = true;
+            draw(e);
+        }
+        function endPosition() {
+            painting = false;
+            ctx.beginPath();
+        }
+        function draw(e) {
+            if (!painting) return;
+            ctx.lineWidth = brushSize;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = document.getElementById('colorPicker').value;
+
+            const rect = canvas.getBoundingClientRect();
+            const x = (e.clientX || e.touches[0].clientX) - rect.left;
+            const y = (e.clientY || e.touches[0].clientY) - rect.top;
+
+            ctx.lineTo(x, y);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+        }
+
+        // Mouse events
+        canvas.addEventListener('mousedown', startPosition);
+        canvas.addEventListener('mouseup', endPosition);
+        canvas.addEventListener('mousemove', draw);
+
+        // Touch events
+        canvas.addEventListener('touchstart', startPosition);
+        canvas.addEventListener('touchend', endPosition);
+        canvas.addEventListener('touchmove', function (e) {
+            e.preventDefault();
+            draw(e);
+        });
+
+        // Set Brush
+        window.setBrush = function (size) {
+            brushSize = size;
+            document.querySelectorAll('.brush-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('b' + size).classList.add('active');
+        }
+
+        // Simulate others drawing
+        setInterval(() => {
+            if (Math.random() > 0.3) {
+                const cx = Math.random() * canvas.width;
+                const cy = Math.random() * canvas.height;
+                ctx.beginPath();
+                ctx.arc(cx, cy, Math.random() * 5 + 2, 0, Math.PI * 2);
+                ctx.fillStyle = ['#d4a44c', '#ef4444', '#3b82f6'][Math.floor(Math.random() * 3)];
+                ctx.fill();
+            }
+        }, 800);
+    </script>
+</body>
+
+</html>

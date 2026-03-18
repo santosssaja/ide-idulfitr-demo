@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 AI Chef: Sisa Lebaran</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fffaf0;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            color: #1e293b;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s
+        }
+
+        .back-btn:hover {
+            background: #f8fafc;
+            transform: translateY(-2px)
+        }
+
+        .header {
+            background: #f59e0b;
+            padding: 30px 20px 20px;
+            text-align: center;
+            color: #fff;
+            border-bottom: 4px solid #d97706
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 8px
+        }
+
+        .header p {
+            font-size: 0.9rem;
+            opacity: 0.9
+        }
+
+        .chat-container {
+            flex: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.05)
+        }
+
+        .chat-area {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px
+        }
+
+        .msg {
+            display: flex;
+            gap: 12px;
+            max-width: 85%
+        }
+
+        .msg.bot {
+            align-self: flex-start
+        }
+
+        .msg.user {
+            align-self: flex-end;
+            flex-direction: row-reverse
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0
+        }
+
+        .bot .avatar {
+            background: #fef3c7;
+            border: 1px solid #fcd34d
+        }
+
+        .user .avatar {
+            background: #e0f2fe;
+            border: 1px solid #bae6fd
+        }
+
+        .bubble {
+            padding: 14px 18px;
+            border-radius: 18px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            position: relative
+        }
+
+        .bot .bubble {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-bottom-left-radius: 4px
+        }
+
+        .user .bubble {
+            background: #f59e0b;
+            color: #fff;
+            border-bottom-right-radius: 4px
+        }
+
+        /* Recipe Card UI inside chat */
+        .recipe-card {
+            margin-top: 12px;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden
+        }
+
+        .rc-img {
+            height: 120px;
+            background: #fef3c7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem
+        }
+
+        .rc-body {
+            padding: 16px
+        }
+
+        .rc-h {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: #b45309;
+            margin-bottom: 8px
+        }
+
+        .rc-t {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 12px
+        }
+
+        .rc-btn {
+            width: 100%;
+            padding: 10px;
+            background: #f59e0b;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer
+        }
+
+        .input-area {
+            padding: 20px;
+            background: #fff;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 12px
+        }
+
+        .inp-wrap {
+            flex: 1;
+            background: #f1f5f9;
+            border-radius: 50px;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #e2e8f0
+        }
+
+        .inp-wrap:focus-within {
+            border-color: #f59e0b;
+            background: #fff
+        }
+
+        input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            color: #333
+        }
+
+        .btn-send {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #f59e0b;
+            color: #fff;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            flex-shrink: 0
+        }
+
+        .btn-send:hover {
+            background: #d97706;
+            transform: scale(1.05)
+        }
+
+        /* Predefined tags */
+        .tags {
+            display: flex;
+            gap: 8px;
+            padding: 0 24px 16px;
+            overflow-x: auto
+        }
+
+        .tags::-webkit-scrollbar {
+            display: none
+        }
+
+        .tag {
+            padding: 6px 14px;
+            background: #fef3c7;
+            color: #b45309;
+            border: 1px solid #fde68a;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s
+        }
+
+        .tag:hover {
+            background: #fde68a
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+    <header class="header">
+        <h1>👨‍🍳 AI Chef Sisa Lebaran</h1>
+        <p>Punya sisa opor, rendang, atau ketupat berlebih? Biar AI Chef sulap jadi menu baru yang lezat!</p>
+    </header>
+    <div class="chat-container">
+        <div class="chat-area" id="chat">
+            <div class="msg bot">
+                <div class="avatar">👨‍🍳</div>
+                <div class="bubble">Halo! Selamat Hari Raya Idul Fitri. 🌙 Punya sisa makanan Lebaran apa di kulkas yang
+                    mau saya bantu olah? Sebutkan bahan-bahannya!</div>
+            </div>
+        </div>
+
+        <div class="tags" id="tags">
+            <div class="tag" onclick="fill('Sisa opor ayam dan ketupat')">Sisa Opor Ayam + Ketupat</div>
+            <div class="tag" onclick="fill('Daging rendang keras sisa kmrn')">Sisa Daging Rendang</div>
+            <div class="tag" onclick="fill('Sambal goreng ati dikit')">Sambal Goreng Ati</div>
+            <div class="tag" onclick="fill('Kue nastar hancur')">Remahan Kue Kering</div>
+        </div>
+
+        <div class="input-area">
+            <div class="inp-wrap">
+                <span style="font-size:1.2rem;color:#94a3b8">🥗</span>
+                <input type="text" id="userInput" placeholder="Ketik bahan yang tersisa..."
+                    onkeypress="if(event.key==='Enter') send()">
+            </div>
+            <button class="btn-send" onclick="send()">✈️</button>
+        </div>
+    </div>
+
+    <script>
+        const c = document.getElementById('chat');
+        const i = document.getElementById('userInput');
+
+        function fill(t) { i.value = t; send() }
+
+        function send() {
+            const v = i.value.trim(); if (!v) return;
+            // user msg
+            c.innerHTML += `<div class="msg user"><div class="avatar">👤</div><div class="bubble">${v}</div></div>`;
+            i.value = '';
+            scrollToBot();
+
+            // bot response
+            setTimeout(() => {
+                let reply = "";
+                if (v.toLowerCase().includes('opor')) {
+                    reply = `Ide brilian! Kita buat <b>Nasi Bakar Ayam Suwir Bumbu Opor</b>. Sangat gampang dan mengubah tekstur opor yang dihangatkan berulang.<br>
+            <div class="recipe-card">
+                <div class="rc-img">🍙</div>
+                <div class="rc-body">
+                    <div class="rc-h">Nasi Bakar Suwir Opor</div>
+                    <div class="rc-t">Suwir ayam opor sisa, campur dengan nasi hangat dan sedikit kuah opor kental. Bungkus daun pisang, tambah kemangi, lalu bakar teflon 10 menit.</div>
+                    <button class="rc-btn" onclick="alert('Langkah demi langkah di-download')">Lihat Resep Lengkap</button>
+                </div>
+            </div>`;
+                } else if (v.toLowerCase().includes('nastar') || v.toLowerCase().includes('kue')) {
+                    reply = `Remahan nastar jangan dibuang! Kita bikin <b>Nastar Cheese Cake in a Jar</b> tanpa oven (No-Bake).<br>
+            <div class="recipe-card">
+                <div class="rc-img">🍰</div>
+                <div class="rc-body">
+                    <div class="rc-h">Nastar Cheese Dessert</div>
+                    <div class="rc-t">Hancurkan nastar jadi base/layer bawah di dalam jar. Lapisi atasnya dengan campuran cream cheese & susu kental manis. Dinginkan semalaman!</div>
+                </div>
+            </div>`;
+                } else {
+                    reply = "Hmm, bahan yang menarik! Gimana kalau kita olah dengan cara ditumis kering dengan tambahan bawang merah dan cabai iris biar rasanya kembali segar? Atau mau dicampur jadi isian risoles?";
+                }
+
+                c.innerHTML += `<div class="msg bot"><div class="avatar">👨‍🍳</div><div class="bubble">${reply}</div></div>`;
+                scrollToBot();
+            }, 1000);
+        }
+
+        function scrollToBot() { c.scrollTop = c.scrollHeight }
+    </script>
+</body>
+
+</html>

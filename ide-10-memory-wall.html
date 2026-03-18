@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📸 Memory Wall Keluarga</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0f1a;
+            color: #fff;
+            min-height: 100vh
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px 40px
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            background: linear-gradient(135deg, #f0d78c, #d4a44c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px
+        }
+
+        .hero p {
+            color: #8a8a8a;
+            max-width: 500px;
+            margin: 0 auto
+        }
+
+        .timeline {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: rgba(212, 164, 76, 0.2);
+            transform: translateX(-50%)
+        }
+
+        @media(max-width:600px) {
+            .timeline::before {
+                left: 20px
+            }
+        }
+
+        .memory-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 30px;
+            position: relative;
+            width: 45%;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(30px)
+        }
+
+        .memory-card.visible {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        .memory-card:nth-child(odd) {
+            margin-left: 5%
+        }
+
+        .memory-card:nth-child(even) {
+            margin-left: 50%
+        }
+
+        @media(max-width:600px) {
+
+            .memory-card,
+            .memory-card:nth-child(odd),
+            .memory-card:nth-child(even) {
+                width: calc(100% - 50px);
+                margin-left: 40px
+            }
+        }
+
+        .memory-card:hover {
+            transform: translateY(-4px) !important;
+            border-color: rgba(212, 164, 76, 0.3);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3)
+        }
+
+        .memory-card::before {
+            content: '';
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background: #d4a44c;
+            border-radius: 50%;
+            top: 24px;
+            box-shadow: 0 0 15px rgba(212, 164, 76, 0.4)
+        }
+
+        .memory-card:nth-child(odd)::before {
+            right: -33px
+        }
+
+        .memory-card:nth-child(even)::before {
+            left: -33px
+        }
+
+        @media(max-width:600px) {
+            .memory-card::before {
+                left: -28px !important;
+                right: auto !important
+            }
+        }
+
+        .year-badge {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #d4a44c, #b8860b);
+            color: #000;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 10px
+        }
+
+        .memory-img {
+            width: 100%;
+            height: 150px;
+            border-radius: 10px;
+            object-fit: cover;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem
+        }
+
+        .memory-img.bg1 {
+            background: linear-gradient(135deg, #1b5e3f, #0d3320)
+        }
+
+        .memory-img.bg2 {
+            background: linear-gradient(135deg, #2d1b4e, #4a1942)
+        }
+
+        .memory-img.bg3 {
+            background: linear-gradient(135deg, #1a3a5c, #0c2d48)
+        }
+
+        .memory-img.bg4 {
+            background: linear-gradient(135deg, #5c3d1e, #3d2a14)
+        }
+
+        .memory-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            margin-bottom: 6px
+        }
+
+        .memory-text {
+            font-size: 0.8rem;
+            color: #8a8a8a;
+            line-height: 1.5
+        }
+
+        .memory-author {
+            font-size: 0.75rem;
+            color: #d4a44c;
+            margin-top: 8px;
+            font-style: italic
+        }
+
+        /* Photo flip effect */
+        .flip-album {
+            max-width: 400px;
+            margin: 20px auto;
+            perspective: 1000px;
+            cursor: pointer
+        }
+
+        .flip-inner {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            border-radius: 16px
+        }
+
+        .flip-album:hover .flip-inner {
+            transform: rotateY(180deg)
+        }
+
+        .flip-front,
+        .flip-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 20px;
+            text-align: center
+        }
+
+        .flip-front {
+            background: linear-gradient(135deg, rgba(212, 164, 76, 0.15), rgba(27, 138, 90, 0.1));
+            border: 1px solid rgba(212, 164, 76, 0.2)
+        }
+
+        .flip-back {
+            background: linear-gradient(135deg, rgba(27, 138, 90, 0.15), rgba(212, 164, 76, 0.1));
+            border: 1px solid rgba(45, 212, 160, 0.2);
+            transform: rotateY(180deg)
+        }
+
+        /* Post form */
+        .post-form {
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 20px
+        }
+
+        .post-form .card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 24px
+        }
+
+        .post-form h2 {
+            font-family: 'Playfair Display', serif;
+            color: #f0d78c;
+            text-align: center;
+            margin-bottom: 16px
+        }
+
+        .post-form input,
+        .post-form textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            margin-bottom: 10px;
+            outline: none
+        }
+
+        .post-form input:focus,
+        .post-form textarea:focus {
+            border-color: #d4a44c
+        }
+
+        .post-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #d4a44c, #b8860b);
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s
+        }
+
+        .post-btn:hover {
+            transform: translateY(-2px)
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+    <header class="hero">
+        <h1>📸 Memory Wall<br>Keluarga</h1>
+        <p>Kumpulan kenangan Lebaran dari tahun ke tahun — hover untuk buka album!</p>
+    </header>
+
+    <div class="flip-album">
+        <div class="flip-inner">
+            <div class="flip-front"><span style="font-size:4rem;margin-bottom:12px">📸</span><span
+                    style="font-family:'Playfair Display',serif;font-size:1.2rem;color:#f0d78c">Album
+                    Lebaran</span><span style="font-size:0.8rem;color:#8a8a8a;margin-top:8px">Hover / tap untuk membuka
+                    →</span></div>
+            <div class="flip-back"><span style="font-size:4rem;margin-bottom:12px">👨‍👩‍👧‍👦</span><span
+                    style="font-family:'Playfair Display',serif;font-size:1.2rem;color:#2dd4a0">Kenangan
+                    Terindah</span><span style="font-size:0.8rem;color:#8a8a8a;margin-top:8px">Lebaran bersama keluarga
+                    tercinta</span></div>
+        </div>
+    </div>
+
+    <div class="timeline" id="timeline">
+        <div class="memory-card"><span class="year-badge">Lebaran 2025</span>
+            <div class="memory-img bg1">👨‍👩‍👧‍👦</div>
+            <div class="memory-title">Kumpul Keluarga Besar</div>
+            <div class="memory-text">Tahun ini semua bisa kumpul di rumah Kakek. Anak-anak bermain di halaman, ibu-ibu
+                masak bersama. Momen yang sangat berharga!</div>
+            <div class="memory-author">— Bu Siti</div>
+        </div>
+        <div class="memory-card"><span class="year-badge">Lebaran 2024</span>
+            <div class="memory-img bg2">🕌</div>
+            <div class="memory-title">Sholat Ied Pertama Aisyah</div>
+            <div class="memory-text">Pertama kalinya Aisyah ikut sholat Ied. Lucunya pakai baju koko mini dan peci
+                putih. Semua gemas!</div>
+            <div class="memory-author">— Pak Ahmad</div>
+        </div>
+        <div class="memory-card"><span class="year-badge">Lebaran 2023</span>
+            <div class="memory-img bg3">🍽️</div>
+            <div class="memory-title">Opor Ayam Nenek</div>
+            <div class="memory-text">Nenek masak opor ayam resep rahasia. Semua cucu rebutan paha ayam. Tahun ini Nenek
+                masak double porsi! 😄</div>
+            <div class="memory-author">— Adi</div>
+        </div>
+        <div class="memory-card"><span class="year-badge">Lebaran 2022</span>
+            <div class="memory-img bg4">🤲</div>
+            <div class="memory-title">Lebaran Pertama Tanpa Kakek</div>
+            <div class="memory-text">Lebaran pertama setelah Kakek berpulang. Kami semua berkumpul, berdoa bersama, dan
+                saling menguatkan. Kakek selalu di hati.</div>
+            <div class="memory-author">— Dewi</div>
+        </div>
+        <div class="memory-card"><span class="year-badge">Lebaran 2021</span>
+            <div class="memory-img bg1">📱</div>
+            <div class="memory-title">Lebaran Virtual COVID</div>
+            <div class="memory-text">Masih pandemi, kita Lebaran via Zoom. Meskipun layar, rasa hangatnya tetap sama.
+                Nenek belajar video call!</div>
+            <div class="memory-author">— Rina</div>
+        </div>
+    </div>
+
+    <div class="post-form">
+        <h2>✍️ Tambah Kenangan</h2>
+        <div class="card">
+            <input type="text" id="memName" placeholder="Nama kamu...">
+            <input type="text" id="memYear" placeholder="Tahun (contoh: 2020)">
+            <input type="text" id="memTitle" placeholder="Judul kenangan...">
+            <textarea id="memText" placeholder="Ceritakan kenangan Lebaranmu..."></textarea>
+            <button class="post-btn" onclick="addMemory()">📸 Tambah Kenangan</button>
+        </div>
+    </div>
+
+    <script>
+        const observer = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target) } }) }, { threshold: 0.2 });
+        document.querySelectorAll('.memory-card').forEach((c, i) => { c.style.transitionDelay = (i * 0.15) + 's'; observer.observe(c) });
+
+        function addMemory() {
+            const name = document.getElementById('memName').value || 'Anonim';
+            const year = document.getElementById('memYear').value || '2026';
+            const title = document.getElementById('memTitle').value;
+            const text = document.getElementById('memText').value;
+            if (!title || !text) { alert('Isi judul dan ceritanya ya! 📸'); return }
+            const bgs = ['bg1', 'bg2', 'bg3', 'bg4'];
+            const emojis = ['📸', '👨‍👩‍👧‍👦', '🕌', '🍽️', '🤲', '🎉'];
+            const card = document.createElement('div');
+            card.className = 'memory-card visible';
+            card.innerHTML = `<span class="year-badge">Lebaran ${year}</span><div class="memory-img ${bgs[Math.floor(Math.random() * bgs.length)]}">${emojis[Math.floor(Math.random() * emojis.length)]}</div><div class="memory-title">${title}</div><div class="memory-text">${text}</div><div class="memory-author">— ${name}</div>`;
+            document.getElementById('timeline').prepend(card);
+            document.getElementById('memName').value = ''; document.getElementById('memYear').value = ''; document.getElementById('memTitle').value = ''; document.getElementById('memText').value = '';
+            alert('Kenangan berhasil ditambahkan! 📸');
+        }
+    </script>
+</body>
+
+</html>

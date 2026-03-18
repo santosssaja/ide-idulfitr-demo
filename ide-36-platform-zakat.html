@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤝 Platform Pengumpulan & Distribusi Zakat</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #05110a;
+            color: #fff;
+            min-height: 100vh
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px)
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px 40px;
+            background: linear-gradient(180deg, rgba(45, 212, 160, 0.15) 0%, #05110a 100%)
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 3.5rem);
+            background: linear-gradient(135deg, #2dd4a0, #1b8a5a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px
+        }
+
+        .hero p {
+            color: #8a8a8a;
+            max-width: 600px;
+            margin: 0 auto
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1فر 2fr;
+            gap: 30px
+        }
+
+        @media(max-width:800px) {
+            .container {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .panel {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(45, 212, 160, 0.2);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: #f0d78c;
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 12px
+        }
+
+        /* Stats Dashboard */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 30px
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(27, 138, 90, 0.1), transparent);
+            border: 1px solid rgba(27, 138, 90, 0.3);
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center
+        }
+
+        .s-val {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2dd4a0;
+            font-family: 'Playfair Display', serif;
+            margin: 8px 0
+        }
+
+        .s-label {
+            font-size: 0.8rem;
+            color: #8a8a8a;
+            text-transform: uppercase;
+            letter-spacing: 1px
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 16px
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            color: #ccc;
+            margin-bottom: 8px
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px 14px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            outline: none
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #2dd4a0
+        }
+
+        .calc-result {
+            background: rgba(45, 212, 160, 0.1);
+            border: 1px dashed #2dd4a0;
+            padding: 16px;
+            border-radius: 12px;
+            margin: 20px 0;
+            text-align: center;
+            display: none
+        }
+
+        .cr-val {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2dd4a0;
+            margin-top: 4px
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #2dd4a0, #1b8a5a);
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(27, 138, 90, 0.3)
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(27, 138, 90, 0.5)
+        }
+
+        /* Realtime Feed */
+        .feed-container {
+            max-height: 500px;
+            overflow-y: auto;
+            padding-right: 8px
+        }
+
+        .feed-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border-left: 3px solid transparent
+        }
+
+        .feed-item.in {
+            border-left-color: #2dd4a0
+        }
+
+        .feed-item.out {
+            border-left-color: #f0d78c
+        }
+
+        .f-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem
+        }
+
+        .feed-item.in .f-icon {
+            background: rgba(45, 212, 160, 0.1);
+            color: #2dd4a0
+        }
+
+        .feed-item.out .f-icon {
+            background: rgba(240, 215, 140, 0.1);
+            color: #f0d78c
+        }
+
+        .f-details {
+            flex: 1
+        }
+
+        .f-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 2px
+        }
+
+        .f-meta {
+            font-size: 0.75rem;
+            color: #8a8a8a
+        }
+
+        .f-amount {
+            font-weight: 700;
+            font-size: 1rem
+        }
+
+        .feed-item.in .f-amount {
+            color: #2dd4a0
+        }
+
+        .feed-item.out .f-amount {
+            color: #f0d78c
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+    <header class="hero">
+        <h1>ZakatHub.org</h1>
+        <p>Platform transparan untuk menyalurkan dan memantau pendistribusian Zakat Fitrah dan Zakat Mal Anda di Bulan
+            Ramadan.</p>
+    </header>
+    <div class="container">
+        <div class="stats-grid" style="grid-column:1/-1">
+            <div class="stat-card">
+                <div class="s-label">Total Zakat Terkumpul</div>
+                <div class="s-val">Rp 1.45 M</div>
+                <div style="color:#2dd4a0;font-size:0.8rem">↑ 12% dari kemarin</div>
+            </div>
+            <div class="stat-card">
+                <div class="s-label">Telah Didistribusikan</div>
+                <div class="s-val">Rp 850 Jt</div>
+                <div style="font-size:0.8rem;color:#8a8a8a">Ke 4,250 Mustahik</div>
+            </div>
+            <div class="stat-card">
+                <div class="s-label">Muzakki (Donatur)</div>
+                <div class="s-val">12,405</div>
+                <div style="font-size:0.8rem;color:#8a8a8a">Orang</div>
+            </div>
+            <div class="stat-card">
+                <div class="s-label">Penyaluran Zakat Fitrah</div>
+                <div class="s-val">65%</div>
+                <div style="font-size:0.8rem;color:#8a8a8a">Target 100% H-1 Ied</div>
+            </div>
+        </div>
+
+        <div class="l-panel">
+            <div class="panel">
+                <h2>💰 Kalkulasi & Bayar Zakat</h2>
+                <div class="tabs" style="display:flex;margin-bottom:20px;gap:10px">
+                    <button
+                        style="flex:1;padding:8px;background:rgba(45,212,160,0.2);border:1px solid #2dd4a0;color:#fff;border-radius:8px">Zakat
+                        Fitrah</button>
+                    <button
+                        style="flex:1;padding:8px;background:transparent;border:1px solid rgba(255,255,255,0.2);color:#8a8a8a;border-radius:8px">Zakat
+                        Mal</button>
+                </div>
+
+                <div class="form-group"><label>Jumlah Jiwa (Anggota Keluarga)</label><input type="number" id="jml"
+                        value="4" min="1" oninput="calcF()"></div>
+                <div class="form-group"><label>Kualitas Beras Konsumsi</label><select id="brs" onchange="calcF()">
+                        <option value="15000">Kualitas Menengah (Rp 15.000/liter)</option>
+                        <option value="18000">Kualitas Premium (Rp 18.000/liter)</option>
+                        <option value="12000">Kualitas Biasa (Rp 12.000/liter)</option>
+                    </select></div>
+
+                <div class="calc-result" id="res">Zakat Fitrah Anda:<div class="cr-val" id="totalF">Rp 150.000</div>
+                    <div style="font-size:0.75rem;color:#8a8a8a;margin-top:8px">3.5 liter × Rp 15.000 × 4 jiwa</div>
+                </div>
+
+                <button class="btn"
+                    onclick="alert('Membuka Payment Gateway untuk pembayaran zakat. Niat Zakat akan ditampilkan.')">Bayar
+                    Zakat Sekarang</button>
+            </div>
+        </div>
+
+        <div class="r-panel">
+            <div class="panel">
+                <h2>📉 Transparansi Real-time</h2>
+                <p style="font-size:0.85rem;color:#8a8a8a;margin-bottom:16px">Laporan transaksi penerimaan dan
+                    penyaluran dana zakat secara instan.</p>
+                <div class="feed-container">
+                    <div class="feed-item out">
+                        <div class="f-icon">📦</div>
+                        <div class="f-details">
+                            <div class="f-title">Penyaluran ke Panti Asuhan Al-Hijrah</div>
+                            <div class="f-meta">2 menit lalu • Zakat Mal (Pendidikan)</div>
+                        </div>
+                        <div class="f-amount">- Rp 25.000.000</div>
+                    </div>
+                    <div class="feed-item in">
+                        <div class="f-icon">Hamba</div>
+                        <div class="f-details">
+                            <div class="f-title">Penerimaan Hamba Allah</div>
+                            <div class="f-meta">5 menit lalu • Zakat Fitrah (4 Jiwa)</div>
+                        </div>
+                        <div class="f-amount">+ Rp 150.000</div>
+                    </div>
+                    <div class="feed-item in">
+                        <div class="f-icon">Budi</div>
+                        <div class="f-details">
+                            <div class="f-title">Penerimaan Budi Santoso</div>
+                            <div class="f-meta">12 menit lalu • Zakat Mal</div>
+                        </div>
+                        <div class="f-amount">+ Rp 2.500.000</div>
+                    </div>
+                    <div class="feed-item out">
+                        <div class="f-icon">🍚</div>
+                        <div class="f-details">
+                            <div class="f-title">Distribusi Beras Keluarga Prasejahtera</div>
+                            <div class="f-meta">30 menit lalu • Zakat Fitrah (Desa Sukamaju)</div>
+                        </div>
+                        <div class="f-amount">- Beras 500 Kg</div>
+                    </div>
+                    <div class="feed-item in">
+                        <div class="f-icon">PT</div>
+                        <div class="f-details">
+                            <div class="f-title">CSR PT Mula Karya</div>
+                            <div class="f-meta">1 jam lalu • Infak & Sedekah</div>
+                        </div>
+                        <div class="f-amount">+ Rp 50.000.000</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function calcF() {
+            const j = document.getElementById('jml').value;
+            const p = document.getElementById('brs').value;
+            const t = j * parseFloat(3.5) * p;
+            document.getElementById('res').style.display = 'block';
+            document.getElementById('totalF').innerText = 'Rp ' + t.toLocaleString('id-ID');
+            document.getElementById('res').querySelector('div:last-child').innerText = `3.5 liter × Rp ${parseInt(p).toLocaleString('id-ID')} × ${j} jiwa`;
+        }
+        calcF();
+    </script>
+</body>
+
+</html>

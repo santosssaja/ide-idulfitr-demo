@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 Game Ketupat Collector</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0f1a;
+            color: #fff;
+            min-height: 100vh;
+            overflow: hidden
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        canvas {
+            display: block;
+            margin: 0 auto;
+            background: linear-gradient(180deg, #0d1a2d, #0a0f1a);
+            cursor: none
+        }
+
+        .game-ui {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10;
+            display: flex;
+            gap: 12px
+        }
+
+        .ui-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.15)
+        }
+
+        .ui-item .val {
+            color: #f0d78c
+        }
+
+        .start-screen,
+        .game-over {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 15, 26, 0.95);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+            text-align: center;
+            padding: 20px
+        }
+
+        .start-screen h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #f0d78c, #d4a44c, #2dd4a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px
+        }
+
+        .start-screen p {
+            color: #8a8a8a;
+            margin-bottom: 8px;
+            font-size: 0.9rem
+        }
+
+        .play-btn {
+            padding: 16px 50px;
+            background: linear-gradient(135deg, #d4a44c, #b8860b);
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 900;
+            cursor: pointer;
+            margin-top: 24px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s;
+            letter-spacing: 1px
+        }
+
+        .play-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(212, 164, 76, 0.4)
+        }
+
+        .game-over {
+            display: none
+        }
+
+        .game-over h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #f0d78c;
+            margin-bottom: 8px
+        }
+
+        .final-score {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #2dd4a0, #f0d78c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+        }
+
+        .leaderboard {
+            margin-top: 20px;
+            width: 100%;
+            max-width: 300px
+        }
+
+        .lb-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 0.85rem
+        }
+
+        .lb-item .rank {
+            color: #d4a44c;
+            font-weight: 700
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+    <div class="game-ui" id="gameUI" style="display:none">
+        <div class="ui-item">🏆 <span class="val" id="scoreDisplay">0</span></div>
+        <div class="ui-item">❤️ <span class="val" id="livesDisplay">3</span></div>
+        <div class="ui-item">⏱ <span class="val" id="timeDisplay">60</span></div>
+    </div>
+    <div class="start-screen" id="startScreen">
+        <div style="font-size:5rem;margin-bottom:16px">🟩</div>
+        <h1>Ketupat Collector</h1>
+        <p>Tangkap ketupat yang jatuh dari langit!</p>
+        <p>🟩 Ketupat = +10 &nbsp; 🌙 Bulan = +25 &nbsp; ⭐ Bintang = +50</p>
+        <p>💣 Hindari bom! Kamu punya 3 nyawa</p>
+        <p style="color:#666;font-size:0.8rem">Gerakkan mouse / sentuh layar untuk menangkap</p>
+        <button class="play-btn" onclick="startGame()">🎮 MULAI</button>
+    </div>
+    <div class="game-over" id="gameOver">
+        <div style="font-size:4rem;margin-bottom:12px">🏆</div>
+        <h2>Game Over!</h2>
+        <div class="final-score" id="finalScore">0</div>
+        <p style="color:#8a8a8a;margin-top:8px">Skor Akhir</p>
+        <div class="leaderboard" id="leaderboard"></div>
+        <button class="play-btn" onclick="startGame()">🔄 MAIN LAGI</button>
+    </div>
+    <canvas id="gameCanvas"></canvas>
+    <script>
+        const canvas = document.getElementById('gameCanvas'); const ctx = canvas.getContext('2d');
+        let W, H; function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight }
+        resize(); window.addEventListener('resize', resize);
+        let score = 0, lives = 3, timeLeft = 60, gameRunning = false, playerX = W / 2, items = [], particles = [];
+        const itemTypes = [
+            { emoji: '🟩', points: 10, speed: 2, size: 30, prob: 0.5 },
+            { emoji: '🌙', points: 25, speed: 2.5, size: 28, prob: 0.2 },
+            { emoji: '⭐', points: 50, speed: 3, size: 24, prob: 0.1 },
+            { emoji: '💣', points: -1, speed: 2.5, size: 28, prob: 0.15 },
+            { emoji: '🕌', points: 30, speed: 1.5, size: 32, prob: 0.05 }
+        ];
+        const basket = { width: 80, height: 40 };
+        let stars = []; for (let i = 0; i < 80; i++)stars.push({ x: Math.random() * 2000, y: Math.random() * 2000, s: Math.random() * 2 + 1, a: Math.random() });
+        function spawnItem() {
+            let r = Math.random(), cumProb = 0;
+            for (const t of itemTypes) { cumProb += t.prob; if (r <= cumProb) { items.push({ x: Math.random() * (W - 60) + 30, y: -40, type: t, vy: t.speed * (1 + score / 500), rotation: Math.random() * 6 }); break } }
+        }
+        function addParticles(x, y, emoji, count = 5) {
+            for (let i = 0; i < count; i++)particles.push({ x, y, vx: (Math.random() - 0.5) * 6, vy: (Math.random() - 0.5) * 6 - 3, life: 1, emoji, size: Math.random() * 12 + 8 });
+        }
+        function update() {
+            if (!gameRunning) return;
+            items.forEach(item => { item.y += item.vy; item.rotation += 0.02 });
+            items = items.filter(item => {
+                if (item.y > H + 50) return false;
+                const dx = item.x - playerX; const dy = item.y - (H - 60);
+                if (Math.abs(dx) < basket.width / 2 + item.type.size / 2 && Math.abs(dy) < basket.height / 2 + item.type.size / 2) {
+                    if (item.type.points < 0) { lives--; addParticles(item.x, item.y, '💥', 8); if (lives <= 0) endGame(); }
+                    else { score += item.type.points; addParticles(item.x, item.y, item.type.emoji); }
+                    return false;
+                }
+                return true;
+            });
+            particles.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += 0.15; p.life -= 0.02; p.size *= 0.98 });
+            particles = particles.filter(p => p.life > 0);
+        }
+        function draw() {
+            ctx.clearRect(0, 0, W, H);
+            // Stars
+            stars.forEach(s => { ctx.fillStyle = `rgba(255,255,255,${s.a * 0.5})`; ctx.beginPath(); ctx.arc(s.x % W, s.y % H, s.s, 0, Math.PI * 2); ctx.fill() });
+            // Items
+            items.forEach(item => { ctx.save(); ctx.translate(item.x, item.y); ctx.rotate(item.rotation); ctx.font = item.type.size + 'px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(item.type.emoji, 0, 0); ctx.restore() });
+            // Player basket
+            ctx.save(); ctx.translate(playerX, H - 60);
+            ctx.fillStyle = 'rgba(212,164,76,0.3)'; ctx.beginPath(); ctx.roundRect(-basket.width / 2, -basket.height / 2, basket.width, basket.height, 10); ctx.fill();
+            ctx.strokeStyle = '#d4a44c'; ctx.lineWidth = 2; ctx.stroke();
+            ctx.font = '24px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('🧺', 0, 0);
+            ctx.restore();
+            // Particles
+            particles.forEach(p => { ctx.globalAlpha = p.life; ctx.font = p.size + 'px serif'; ctx.textAlign = 'center'; ctx.fillText(p.emoji, p.x, p.y); ctx.globalAlpha = 1 });
+            updateUI();
+        }
+        function updateUI() {
+            document.getElementById('scoreDisplay').textContent = score;
+            document.getElementById('livesDisplay').textContent = lives;
+            document.getElementById('timeDisplay').textContent = Math.max(0, Math.ceil(timeLeft));
+        }
+        function gameLoop() { if (gameRunning) { update(); draw(); requestAnimationFrame(gameLoop) } }
+        let spawnInterval, timerInterval;
+        function startGame() {
+            score = 0; lives = 3; timeLeft = 60; gameRunning = true; items = []; particles = [];
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('gameOver').style.display = 'none';
+            document.getElementById('gameUI').style.display = 'flex';
+            spawnInterval = setInterval(spawnItem, 800);
+            timerInterval = setInterval(() => { timeLeft -= 1; if (timeLeft <= 0) endGame() }, 1000);
+            gameLoop();
+        }
+        function endGame() {
+            gameRunning = false; clearInterval(spawnInterval); clearInterval(timerInterval);
+            document.getElementById('gameUI').style.display = 'none';
+            document.getElementById('gameOver').style.display = 'flex';
+            document.getElementById('finalScore').textContent = score;
+            // Leaderboard
+            let lb = JSON.parse(localStorage.getItem('ketupatLB') || '[]');
+            lb.push(score); lb.sort((a, b) => b - a); lb = lb.slice(0, 5);
+            localStorage.setItem('ketupatLB', JSON.stringify(lb));
+            const lbEl = document.getElementById('leaderboard');
+            lbEl.innerHTML = '<div style="text-align:center;color:#f0d78c;font-size:0.85rem;margin-bottom:8px;font-weight:700">🏆 Top 5 Skor</div>';
+            lb.forEach((s, i) => { lbEl.innerHTML += `<div class="lb-item"><span class="rank">#${i + 1}</span><span>${s}</span></div>` });
+        }
+        // Input
+        canvas.addEventListener('mousemove', e => { playerX = e.clientX });
+        canvas.addEventListener('touchmove', e => { e.preventDefault(); playerX = e.touches[0].clientX }, { passive: false });
+        canvas.addEventListener('touchstart', e => { e.preventDefault(); playerX = e.touches[0].clientX }, { passive: false });
+    </script>
+</body>
+
+</html>

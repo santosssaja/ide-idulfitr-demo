@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🪄 AR Ketupat & Decoration</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000;
+            color: #fff;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .camera-view {
+            flex: 1;
+            background: url('https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&q=80&w=1000') center/cover;
+            position: relative;
+        }
+
+        .camera-view::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.2);
+            pointer-events: none;
+        }
+
+        .ar-item {
+            position: absolute;
+            font-size: 6rem;
+            filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.5));
+            cursor: move;
+            transition: transform 0.2s;
+        }
+
+        .ar-item:active {
+            transform: scale(1.1);
+        }
+
+        .toolbar {
+            background: #1e293b;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            border-top: 1px solid #334155;
+            z-index: 10;
+        }
+
+        .toolbar-title {
+            text-align: center;
+            color: #d4a44c;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+        }
+
+        .items-scroll {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+            justify-content: center;
+        }
+
+        .item-btn {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .item-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #2dd4a0;
+            transform: translateY(-3px);
+        }
+
+        .action-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-capture {
+            background: #2dd4a0;
+            color: #000;
+            box-shadow: 0 0 15px rgba(45, 212, 160, 0.4);
+        }
+
+        .btn-clear {
+            background: #ef4444;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+
+    <div class="camera-view" id="camView">
+        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: rgba(255,255,255,0.7); font-size: 0.9rem; pointer-events: none; text-align: center;"
+            id="hint">
+            Kamera Aktif (Simulasi)<br>Pilih dekorasi di bawah untuk menempatkannya di ruangan.
+        </div>
+    </div>
+
+    <div class="toolbar">
+        <div class="toolbar-title">Tambahkan Dekorasi Virtual</div>
+        <div class="items-scroll">
+            <button class="item-btn" onclick="addDecoration('🟩')">🟩</button> <!-- Ketupat emoji closest -->
+            <button class="item-btn" onclick="addDecoration('🏮')">🏮</button>
+            <button class="item-btn" onclick="addDecoration('✨')">✨</button>
+            <button class="item-btn" onclick="addDecoration('🕌')">🕌</button>
+            <button class="item-btn" style="font-size:1rem; font-weight:bold"
+                onclick="addDecoration('Selamat Lebaran')">Teks</button>
+        </div>
+        <div class="action-btns">
+            <button class="btn btn-clear" onclick="document.getElementById('camView').innerHTML = ''">Hapus
+                Semua</button>
+            <button class="btn btn-capture" onclick="alert('Screenshot disimpan ke Galeri!')">📸 Jepret Foto</button>
+        </div>
+    </div>
+
+    <script>
+        function addDecoration(content) {
+            document.getElementById('hint') && document.getElementById('hint').remove();
+
+            const item = document.createElement('div');
+            item.className = 'ar-item';
+            item.textContent = content;
+            if (content.length > 2) {
+                // If text
+                item.style.fontSize = '2rem';
+                item.style.fontWeight = 'bold';
+                item.style.color = '#d4a44c';
+                item.style.textShadow = '0 2px 4px #000';
+            }
+
+            // Random position near center
+            const x = 30 + Math.random() * 40;
+            const y = 30 + Math.random() * 40;
+            item.style.left = `${x}%`;
+            item.style.top = `${y}%`;
+
+            document.getElementById('camView').appendChild(item);
+        }
+    </script>
+</body>
+
+</html>

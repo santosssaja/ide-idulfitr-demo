@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎥 Lebaran Around the World — Documentary</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .section {
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .bg-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            filter: brightness(0.6) contrast(1.1);
+            transition: transform 0.5s;
+        }
+
+        .section:hover .bg-img {
+            transform: scale(1.05);
+        }
+
+        .content {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            margin-bottom: 20px;
+            color: #f0d78c;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.8);
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #f8f9fa;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+        }
+
+        .country-tag {
+            display: inline-block;
+            background: #d4a44c;
+            color: #000;
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            color: #fff;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: bounce 2s infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0) translateX(-50%);
+            }
+
+            40% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+
+            60% {
+                transform: translateY(-5px) translateX(-50%);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+
+    <div class="section">
+        <img src="https://images.unsplash.com/photo-1596404928091-88f5a2f5df83?auto=format&fit=crop&q=80&w=2000"
+            class="bg-img" alt="Indonesia">
+        <div class="content">
+            <div class="country-tag">Indonesia</div>
+            <h2>Mudik & Sungkeman</h2>
+            <p>Tradisi jutaan orang kembali ke kampung halaman untuk bersimpuh memohon maaf kepada orang tua,
+                dikelilingi aroma ketupat dan opor ayam yang khas.</p>
+        </div>
+        <div class="scroll-indicator">Scroll ke bawah ↓</div>
+    </div>
+
+    <div class="section">
+        <img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&q=80&w=2000"
+            class="bg-img" alt="Turki">
+        <div class="content">
+            <div class="country-tag">Turki</div>
+            <h2>Şeker Bayramı</h2>
+            <p>Dikenal sebagai "Festival Gula". Anak-anak berkeliling memakai baju baru, mengetuk pintu tetangga untuk
+                mendapatkan permen, cokelat, atau uang saku tradisional.</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <img src="https://images.unsplash.com/photo-1563720743-69dfbb81f7ba?auto=format&fit=crop&q=80&w=2000"
+            class="bg-img" alt="Mesir">
+        <div class="content">
+            <div class="country-tag">Mesir</div>
+            <h2>Kahk & Keceriaan Nil</h2>
+            <p>Keluarga berkumpul menikmati Kahk (kue kering isi kacang berbalut gula halus) sambil menyusuri indahnya
+                sungai Nil di sore Idul Fitri.</p>
+        </div>
+    </div>
+</body>
+
+</html>

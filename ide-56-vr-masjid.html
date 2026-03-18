@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🕌 VR Tur Masjid Nabawi</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000;
+            color: #fff;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px)
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        .vr-view {
+            flex: 1;
+            position: relative;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="%23d4a44c"/><path d="M0 80 Q 50 20 100 80 L100 100 L0 100 Z" fill="%23fff" opacity="0.1"/><circle cx="50" cy="50" r="10" fill="%23fff" opacity="0.2"/></svg>') center/cover;
+            cursor: grab;
+            transition: background-position 0.1s;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .vr-view:active {
+            cursor: grabbing
+        }
+
+        .overlay-ui {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            pointer-events: none
+        }
+
+        .title-box {
+            pointer-events: auto
+        }
+
+        .title-box h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #f0d78c;
+            margin-bottom: 8px;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.8)
+        }
+
+        .title-box p {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            max-width: 400px;
+            line-height: 1.5
+        }
+
+        .controls {
+            pointer-events: auto;
+            display: flex;
+            gap: 16px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 12px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2)
+        }
+
+        .c-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.4);
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .c-btn:hover {
+            background: #d4a44c;
+            color: #000;
+            transform: translateY(-2px)
+        }
+
+        .c-btn.active {
+            background: #22c55e;
+            color: #fff
+        }
+
+        /* Guide Pins in VR */
+        .hotspot {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: rgba(212, 164, 76, 0.6);
+            border: 2px solid #f0d78c;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(212, 164, 76, 0.8);
+            animation: bounce 2s infinite;
+            pointer-events: auto
+        }
+
+        .hotspot::after {
+            content: 'Raudhah';
+            position: absolute;
+            bottom: -25px;
+            white-space: nowrap;
+            font-size: 0.8rem;
+            text-shadow: 0 2px 4px #000;
+            font-weight: 600
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-10px)
+            }
+        }
+
+        .compass {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ef4444;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 900;
+            backdrop-filter: blur(5px);
+            pointer-events: none
+        }
+
+        .compass::after {
+            content: 'N';
+            position: absolute;
+            top: 4px;
+            font-size: 0.75rem;
+            color: #fff
+        }
+
+        /* Modal Info */
+        .modal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid #d4a44c;
+            border-radius: 20px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            backdrop-filter: blur(10px);
+            z-index: 200;
+            display: none;
+            opacity: 0;
+            transition: all 0.3s;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8)
+        }
+
+        .modal.show {
+            display: block;
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1)
+        }
+
+        .m-close {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 1.5rem;
+            cursor: pointer
+        }
+
+        .m-img {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem
+        }
+
+        .m-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #f0d78c;
+            margin-bottom: 12px
+        }
+
+        .m-desc {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            line-height: 1.6
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+    <div class="vr-view" id="vr">
+        <div class="compass" id="comp">^</div>
+        <div class="hotspot" style="top:40%;left:30%"
+            onclick="showM('Raudhah','Taman Surga di dunia, tempat mustajab berdoa antara rumah Rasulullah dan mimbar beliau.','🕌')">
+            i</div>
+        <div class="hotspot" style="top:50%;left:70%"
+            onclick="showM('Payung Masjid Nabawi','Payung raksasa ikonik yang terbuka otomatis di pagi hari untuk melindungi jamaah dari terik sinar matahari.','☀️')">
+            i</div>
+    </div>
+
+    <div class="overlay-ui">
+        <div class="title-box">
+            <h1>Tur Virtual Masjid Nabawi 360°</h1>
+            <p>Rasakan suasana takbiran Idul Fitri langsung dari pelataran Masjid Nabawi Madinah. Geser layar untuk
+                melihat sekeliling.</p>
+        </div>
+        <div class="controls">
+            <button class="c-btn" title="VR Headset Mode (Stereo)">🕶️</button>
+            <button class="c-btn active" title="Audio Takbir (ON)" onclick="this.classList.toggle('active')">🔊</button>
+            <button class="c-btn" title="Zoom In">+</button>
+            <button class="c-btn" title="Zoom Out">-</button>
+        </div>
+    </div>
+
+    <div class="modal" id="infoM">
+        <button class="m-close" onclick="closeM()">×</button>
+        <div class="m-img" id="mImg">🕌</div>
+        <div class="m-title" id="mTitle">Raudhah</div>
+        <div class="m-desc" id="mDesc">Deskripsi detail lokasi.</div>
+    </div>
+
+    <script>
+        let x = 0, y = 0; let dragging = false;
+        const vr = document.getElementById('vr'); const cp = document.getElementById('comp');
+        vr.addEventListener('mousedown', () => { dragging = true });
+        window.addEventListener('mouseup', () => { dragging = false });
+        window.addEventListener('mousemove', (e) => {
+            if (dragging) {
+                x += e.movementX; y += e.movementY;
+                vr.style.backgroundPosition = `${x}px ${y}px`;
+                cp.style.transform = `rotate(${-x / 5}deg)`;
+            }
+        });
+
+        // touch support
+        let lx = 0, ly = 0;
+        vr.addEventListener('touchstart', (e) => { dragging = true; lx = e.touches[0].clientX; ly = e.touches[0].clientY; });
+        window.addEventListener('touchend', () => { dragging = false });
+        window.addEventListener('touchmove', (e) => {
+            if (dragging) {
+                x += (e.touches[0].clientX - lx); y += (e.touches[0].clientY - ly);
+                vr.style.backgroundPosition = `${x}px ${y}px`;
+                cp.style.transform = `rotate(${-x / 5}deg)`;
+                lx = e.touches[0].clientX; ly = e.touches[0].clientY;
+            }
+        });
+
+        function showM(t, d, i) {
+            document.getElementById('mTitle').innerText = t;
+            document.getElementById('mDesc').innerText = d;
+            document.getElementById('mImg').innerText = i;
+            document.getElementById('infoM').classList.add('show');
+        }
+        function closeM() { document.getElementById('infoM').classList.remove('show') }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Perpustakaan Khutbah Lebaran</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,700;1,300&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #faf8f5;
+            color: #333;
+            min-height: 100vh
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: #fff;
+            border: 1px solid #ddd;
+            color: #333;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s
+        }
+
+        .back-btn:hover {
+            background: #f0f0f0
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px 40px;
+            background: #1a365d;
+            color: #fff;
+            border-bottom: 5px solid #d4a44c
+        }
+
+        .hero h1 {
+            font-family: 'Merriweather', serif;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            margin-bottom: 12px
+        }
+
+        .hero p {
+            color: #cbd5e1;
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 40px
+        }
+
+        @media(max-width:768px) {
+            .container {
+                grid-template-columns: 1fr
+            }
+        }
+
+        /* Sidebar Filters */
+        .sidebar {
+            position: sticky;
+            top: 40px;
+            height: fit-content
+        }
+
+        .filter-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1a365d;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px
+        }
+
+        .f-list {
+            list-style: none;
+            margin-bottom: 30px
+        }
+
+        .f-list li {
+            margin-bottom: 8px
+        }
+
+        .f-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: #4a5568;
+            cursor: pointer
+        }
+
+        .f-label input[type="radio"],
+        .f-label input[type="checkbox"] {
+            accent-color: #1a365d
+        }
+
+        /* Main Content */
+        .search-bar {
+            width: 100%;
+            padding: 14px 20px;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+            transition: border-color 0.2s
+        }
+
+        .search-bar:focus {
+            border-color: #1a365d
+        }
+
+        .doc-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px
+        }
+
+        .doc-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden
+        }
+
+        .doc-card:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border-color: #cbd5e1;
+            transform: translateY(-2px)
+        }
+
+        .doc-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: #d4a44c;
+            opacity: 0;
+            transition: all 0.3s
+        }
+
+        .doc-card:hover::before {
+            opacity: 1
+        }
+
+        .d-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px
+        }
+
+        .d-title {
+            font-family: 'Merriweather', serif;
+            font-size: 1.25rem;
+            color: #1a365d;
+            font-weight: 700;
+            line-height: 1.4
+        }
+
+        .d-title a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .doc-card:hover .d-title {
+            color: #2b6cb0
+        }
+
+        .d-badges {
+            display: flex;
+            gap: 8px
+        }
+
+        .badge {
+            padding: 4px 10px;
+            background: #f7fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            color: #718096;
+            font-weight: 500
+        }
+
+        .badge.b-pdf {
+            background: #fff5f5;
+            color: #c53030;
+            border-color: #feb2b2
+        }
+
+        .badge.b-word {
+            background: #ebf8ff;
+            color: #2b6cb0;
+            border-color: #90cdf4
+        }
+
+        .d-desc {
+            font-size: 0.95rem;
+            color: #4a5568;
+            line-height: 1.6;
+            margin-bottom: 16px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden
+        }
+
+        .d-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 0.8rem;
+            color: #a0aec0
+        }
+
+        .d-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px
+        }
+
+        .btn-dl {
+            position: absolute;
+            bottom: 24px;
+            right: 24px;
+            padding: 8px 16px;
+            background: #1a365d;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            display: none
+        }
+
+        .doc-card:hover .btn-dl {
+            display: block
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+    <header class="hero">
+        <h1>📚 Al-Maktabah Lebaran</h1>
+        <p>Direktori lengkap teks Khutbah Idul Fitri, kultum Ramadan, dan ikrar Halal Bi Halal untuk penceramah dan
+            panitia masjid.</p>
+    </header>
+    <div class="container">
+        <div class="sidebar">
+            <div class="filter-title">Kategori</div>
+            <ul class="f-list">
+                <li><label class="f-label"><input type="radio" name="cat" checked> Semua</label></li>
+                <li><label class="f-label"><input type="radio" name="cat"> Khutbah Idul Fitri</label></li>
+                <li><label class="f-label"><input type="radio" name="cat"> Ikrar Halal Bi Halal</label></li>
+                <li><label class="f-label"><input type="radio" name="cat"> Kultum Lailatul Qadar</label></li>
+                <li><label class="f-label"><input type="radio" name="cat"> Teks Sambutan Panitia</label></li>
+            </ul>
+
+            <div class="filter-title">Durasi Materi</div>
+            <ul class="f-list">
+                <li><label class="f-label"><input type="checkbox"> Singkat (5-10 menit)</label></li>
+                <li><label class="f-label"><input type="checkbox"> Sedang (10-20 menit)</label></li>
+                <li><label class="f-label"><input type="checkbox"> Panjang (> 20 menit)</label></li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <input type="text" class="search-bar"
+                placeholder="🔍 Cari judul atau tema (misal: Menjaga Fitrah, Ukhuwah, Orang Tua)">
+
+            <div class="doc-list">
+                <div class="doc-card" onclick="alert('Membuka PDF viewer/Download Khutbah.pdf')">
+                    <div class="d-head">
+                        <h2 class="d-title"><a href="#">Mempertahankan Makna Fitrah Pasca Ramadan</a></h2>
+                        <div class="d-badges"><span class="badge b-pdf">PDF</span><span class="badge b-word">DOCX</span>
+                        </div>
+                    </div>
+                    <div class="d-desc">Khutbah Idul Fitri ini membahas tantangan umat Islam dalam menjaga konsistensi
+                        amal ibadah setelah bulan Ramadan usai. Menekankan pada nilai-nilai kejujuran, kepedulian
+                        sosial, dan puasa syawal. Cocok untuk jamaah perkotaan.</div>
+                    <div class="d-meta"><span>👤 Ustadz H. Ahmad</span><span>⏱️ 15 Menit</span><span>👁️ 2.4k
+                            Views</span><span>📄 4 Halaman</span></div>
+                    <button class="btn-dl">⬇️ Download PDF</button>
+                </div>
+
+                <div class="doc-card" onclick="alert('Download Teks Ikrar.docx')">
+                    <div class="d-head">
+                        <h2 class="d-title"><a href="#">Teks Ikrar Syawalan & Halal Bi Halal Keluarga</a></h2>
+                        <div class="d-badges"><span class="badge b-word">DOCX</span></div>
+                    </div>
+                    <div class="d-desc">Teks bacaan ikrar sungkeman dan saling memaafkan (Halal Bi Halal) dalam bahasa
+                        Indonesia dan bahasa Jawa krama inggil. Biasa dibaca oleh wakil keluarga muda kepada golongan
+                        sesepuh.</div>
+                    <div class="d-meta"><span>👤 Panitia DKM</span><span>⏱️ 5 Menit</span><span>👁️ 5.8k
+                            Views</span><span>📄 2 Halaman</span></div>
+                    <button class="btn-dl">⬇️ Download DOCX</button>
+                </div>
+
+                <div class="doc-card" onclick="alert('Download Khutbah Orang Tua.pdf')">
+                    <div class="d-head">
+                        <h2 class="d-title"><a href="#">Meraih Surga Melalui Bakti Kepada Orang Tua di Hari Raya</a>
+                        </h2>
+                        <div class="d-badges"><span class="badge b-pdf">PDF</span></div>
+                    </div>
+                    <div class="d-desc">Khutbah Idul Fitri mengharukan yang berfokus pada pentingnya birrul walidain
+                        (berbakti kepada orang tua). Menyentuh hati jamaah yang mungkin masih memiliki perselisihan
+                        dengan kerabat. Disertai doa sapu jagat penutup khutbah kedua.</div>
+                    <div class="d-meta"><span>👤 MUI Pusat</span><span>⏱️ 20 Menit</span><span>👁️ 8.9k
+                            Views</span><span>📄 6 Halaman</span></div>
+                    <button class="btn-dl">⬇️ Download PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

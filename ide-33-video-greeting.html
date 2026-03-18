@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎥 Video Greeting Maker</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #050a10;
+            color: #fff;
+            min-height: 100vh
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px)
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px 30px
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            background: linear-gradient(135deg, #ec4899, #8b5cf6, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px
+        }
+
+        .hero p {
+            color: #8a8a8a;
+            max-width: 500px;
+            margin: 0 auto
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 300px 1fr 250px;
+            gap: 20px
+        }
+
+        @media(max-width:992px) {
+            .container {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .panel {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 20px;
+            height: fit-content;
+            position: sticky;
+            top: 20px
+        }
+
+        h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: #f0d78c;
+            margin-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 12px
+        }
+
+        /* Sidebar Left: Assets */
+        .upload-area {
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.2s
+        }
+
+        .upload-area:hover {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.05)
+        }
+
+        .asset-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px
+        }
+
+        .asset {
+            aspect-ratio: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            border: 1px solid transparent
+        }
+
+        .asset:hover {
+            border-color: #3b82f6
+        }
+
+        /* Main: Editor */
+        .editor-main {
+            display: flex;
+            flex-direction: column;
+            gap: 20px
+        }
+
+        .canvas-area {
+            background: linear-gradient(135deg, #111827, #0f0f1a);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            height: 60vh
+        }
+
+        .video-canvas {
+            width: 100%;
+            max-width: 350px;
+            aspect-ratio: 9/16;
+            background: linear-gradient(180deg, #1b3b5e, #050a10);
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+            border: 4px solid #000
+        }
+
+        /* Video Elements */
+        .v-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="40" fill="none" stroke="%23d4a44c" stroke-width="1" opacity="0.2"/></svg>') center/150px;
+            animation: spin 20s linear infinite
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .v-media {
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70%;
+            aspect-ratio: 1;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            border: 2px solid #d4a44c;
+            overflow: hidden
+        }
+
+        .v-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8
+        }
+
+        .v-text {
+            position: absolute;
+            bottom: 25%;
+            width: 100%;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            color: #f0d78c;
+            font-size: 1.8rem;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
+            font-weight: 900
+        }
+
+        .v-sub {
+            position: absolute;
+            bottom: 15%;
+            width: 100%;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #e2e8f0;
+            padding: 0 20px
+        }
+
+        /* Timeline */
+        .timeline {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            height: 120px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .tl-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px
+        }
+
+        .tl-btn {
+            background: transparent;
+            border: none;
+            color: #ccc;
+            cursor: pointer;
+            font-size: 1.2rem
+        }
+
+        .tl-btn:hover {
+            color: #fff
+        }
+
+        .tl-track-container {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1)
+        }
+
+        .tl-cursor {
+            position: absolute;
+            top: 0;
+            left: 0%;
+            width: 2px;
+            height: 100%;
+            background: #ef4444;
+            z-index: 10
+        }
+
+        .tl-cursor::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -4px;
+            width: 10px;
+            height: 10px;
+            background: #ef4444;
+            border-radius: 50%
+        }
+
+        .tl-clip {
+            position: absolute;
+            top: 10%;
+            left: 0;
+            height: 40%;
+            background: rgba(59, 130, 246, 0.3);
+            border: 1px solid #3b82f6;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            padding: 2px;
+            color: #fff
+        }
+
+        .tl-audio {
+            position: absolute;
+            top: 55%;
+            left: 0;
+            height: 35%;
+            background: rgba(16, 185, 129, 0.3);
+            border: 1px solid #10b981;
+            border-radius: 4px;
+            width: 100%;
+            font-size: 0.75rem;
+            padding: 2px;
+            color: #fff
+        }
+
+        /* Sidebar Right: Properties */
+        .prop-group {
+            margin-bottom: 20px
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            color: #8a8a8a;
+            margin-bottom: 8px
+        }
+
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-radius: 8px;
+            outline: none;
+            font-family: 'Inter', sans-serif
+        }
+
+        .btn-export {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #ec4899, #8b5cf6);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 10px 25px rgba(236, 72, 153, 0.3);
+            transition: transform 0.2s
+        }
+
+        .btn-export:hover {
+            transform: translateY(-2px)
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+    <header class="hero">
+        <h1>🎥 Reels / TikTok Video Maker</h1>
+        <p>Buat video ucapan animasi pendek! Tambahkan foto galeri, musik BGM, dan export.</p>
+    </header>
+    <div class="container">
+        <div class="panel">
+            <h3>📂 Media & Assets</h3>
+            <div class="upload-area" onclick="alert('Simulasi buka file dialog')"><span
+                    style="font-size:2rem;display:block;margin-bottom:10px">📤</span>Upload Foto/Video</div>
+            <label style="margin-top:16px;display:block">Media Tersedia</label>
+            <div class="asset-grid">
+                <div class="asset">👨‍👩‍👧‍👦</div>
+                <div class="asset">🕌</div>
+                <div class="asset">📸</div>
+                <div class="asset">🍱</div>
+            </div>
+            <br>
+            <label>BGM Musik</label>
+            <select>
+                <option>Nostalgia Lebaran.mp3</option>
+                <option>Ketupat Lofi.wav</option>
+                <option>Takbir Ambient.mp3</option>
+            </select>
+        </div>
+
+        <div class="editor-main">
+            <div class="canvas-area">
+                <div class="video-canvas">
+                    <div class="v-bg"></div>
+                    <div class="v-media"><span id="mainImg">👨‍👩‍👧‍👦</span></div>
+                    <div class="v-text" id="mainTitle">Eid Mubarak</div>
+                    <div class="v-sub" id="mainSub">Semoga rahmat Allah dan kasih sayang-Nya senantiasa menyertai
+                        keluarga kita.</div>
+                </div>
+            </div>
+            <div class="timeline">
+                <div class="tl-controls">
+                    <div style="display:flex;gap:16px"><button class="tl-btn" onclick="playTl(this)">▶️</button><button
+                            class="tl-btn">⏪</button><span
+                            style="color:#f0d78c;font-family:monospace;font-size:0.9rem">00:03 / 00:15</span></div>
+                    <div style="font-size:0.8rem;color:#8a8a8a">Zoom: - O +</div>
+                </div>
+                <div class="tl-track-container">
+                    <div class="tl-cursor" id="cursor" style="left:20%"></div>
+                    <div class="tl-clip" style="width:30%">Foto 1</div>
+                    <div class="tl-clip"
+                        style="left:30%;width:30%;background:rgba(236,72,153,0.3);border-color:#ec4899">Foto 2</div>
+                    <div class="tl-clip"
+                        style="left:60%;width:40%;background:rgba(212,164,76,0.3);border-color:#d4a44c">Teks Outro</div>
+                    <div class="tl-audio">🎵 Nostalgia Lebaran.mp3 (BGM)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>⚙️ Properties</h3>
+            <div class="prop-group"><label>Teks Utama</label><input type="text" id="inTitle" value="Eid Mubarak"
+                    oninput="document.getElementById('mainTitle').textContent=this.value"></div>
+            <div class="prop-group"><label>Sub Teks</label><input type="text" id="inSub"
+                    value="Semoga rahmat Allah dan kasih sayang-Nya..."
+                    oninput="document.getElementById('mainSub').textContent=this.value"></div>
+            <div class="prop-group"><label>Gaya Transisi</label><select>
+                    <option>Fade In</option>
+                    <option>Slide Up</option>
+                    <option>Zoom In</option>
+                </select></div>
+            <div class="prop-group"><label>Durasi Total</label><select>
+                    <option>15 Detik (Story)</option>
+                    <option>30 Detik (Reels)</option>
+                </select></div>
+            <button class="btn-export" onclick="alert('Rendering video... file MP4 akan didownload. 🎬')">🎬 Render &
+                Ekspor</button>
+        </div>
+    </div>
+    <script>
+        let playing = false; let pos = 20; let timer;
+        function playTl(btn) {
+            playing = !playing; btn.textContent = playing ? '⏸️' : '▶️';
+            if (playing) { timer = setInterval(() => { pos += 0.5; if (pos > 100) pos = 0; document.getElementById('cursor').style.left = pos + '%' }, 50) }
+            else { clearInterval(timer) }
+        }
+    </script>
+</body>
+
+</html>

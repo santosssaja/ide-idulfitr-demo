@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧧 NFT & Kripto Angpao Lebaran</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Inter:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #030712;
+            color: #fff;
+            min-height: 100vh;
+            background-image: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #030712 50%)
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px)
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        .header {
+            padding: 80px 20px 40px;
+            text-align: center
+        }
+
+        .header h1 {
+            font-family: 'Fira Code', monospace;
+            font-size: clamp(1.8rem, 5vw, 3.5rem);
+            background: linear-gradient(135deg, #c084fc, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+            letter-spacing: -1px
+        }
+
+        .header p {
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto
+        }
+
+        .wallet-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: rgba(192, 132, 252, 0.1);
+            border: 1px solid #c084fc;
+            color: #c084fc;
+            border-radius: 50px;
+            font-family: 'Fira Code', monospace;
+            font-weight: 700;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: all 0.3s
+        }
+
+        .wallet-btn:hover {
+            background: #c084fc;
+            color: #000;
+            box-shadow: 0 0 20px rgba(192, 132, 252, 0.4)
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px
+        }
+
+        @media(max-width:768px) {
+            .container {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .panel {
+            background: rgba(17, 24, 39, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden
+        }
+
+        .panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #c084fc, transparent)
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            color: #f8fafc;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        /* NFT Angpao Card */
+        .nft-card {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background: linear-gradient(145deg, #2e1065, #4c1d95);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border: 1px solid #c084fc;
+            box-shadow: 0 10px 30px rgba(88, 28, 135, 0.5);
+            transform-style: preserve-3d;
+            transition: transform 0.5s
+        }
+
+        .nft-card:hover {
+            transform: rotateY(10deg) rotateX(10deg)
+        }
+
+        .n-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-family: 'Fira Code', monospace;
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.3)
+        }
+
+        .n-img {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3))
+        }
+
+        .n-title {
+            font-family: 'Fira Code', monospace;
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 8px;
+            text-align: center
+        }
+
+        .n-val {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #f0d78c
+        }
+
+        /* Form */
+        label {
+            display: block;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-bottom: 8px
+        }
+
+        .inp-group {
+            display: flex;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            transition: border-color 0.2s
+        }
+
+        .inp-group:focus-within {
+            border-color: #c084fc
+        }
+
+        .inp-pre {
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #cbd5e1;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            border-right: 1px solid rgba(255, 255, 255, 0.05)
+        }
+
+        input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #fff;
+            padding: 14px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            outline: none
+        }
+
+        .design-picker {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px
+        }
+
+        .d-opt {
+            flex: 1;
+            aspect-ratio: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s
+        }
+
+        .d-opt.active {
+            border-color: #c084fc;
+            background: rgba(192, 132, 252, 0.1)
+        }
+
+        .btn-mint {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #9333ea, #4f46e5);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Fira Code', monospace;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(126, 34, 206, 0.4);
+            transition: all 0.3s
+        }
+
+        .btn-mint:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(126, 34, 206, 0.6)
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+    <header class="header">
+        <h1>Web3 THR / Angpao</h1>
+        <p>Minting Ketupat NFT edisi terbatas berisi saldo Crypto (USDT/ETH) untuk dibagikan ke sanak saudara sebagai
+            THR Lebaran 2026.</p>
+        <button class="wallet-btn" id="wb" onclick="fw()">🦊 Connect MetaMask</button>
+    </header>
+    <div class="container">
+        <div class="panel">
+            <h2>🛠️ Buat NFT THR</h2>
+            <label>Pilih Desain Amplop (NFT Art)</label>
+            <div class="design-picker">
+                <div class="d-opt active" onclick="pickD(this,'🧧')">🧧</div>
+                <div class="d-opt" onclick="pickD(this,'🕌')">🕌</div>
+                <div class="d-opt" onclick="pickD(this,'💎')">💎</div>
+                <div class="d-opt" onclick="pickD(this,'🌙')">🌙</div>
+            </div>
+
+            <label>Isi THR (Jumlah Crypto)</label>
+            <div class="inp-group">
+                <div class="inp-pre">USDT</div>
+                <input type="number" value="50" oninput="document.getElementById('pVal').innerText=this.value+' USDT'">
+            </div>
+
+            <label>Alamat Wallet Penerima (0x...)</label>
+            <div class="inp-group">
+                <input type="text" placeholder="0x71C...976F (Atau biarkan kosong untuk di-claim via Link)">
+            </div>
+
+            <button class="btn-mint"
+                onclick="alert('Memanggil Smart Contract: Minting NFT THR... Biaya gas: 0.001 ETH 🚀')">Mint & Send
+                ⚡</button>
+        </div>
+
+        <div class="panel" style="display:flex;align-items:center;justify-content:center">
+            <!-- Live Preview -->
+            <div class="nft-card">
+                <div class="n-badge">Edition 1/1</div>
+                <div class="n-img" id="pImg">🧧</div>
+                <div class="n-title">Eid THR #001</div>
+                <div class="n-val" id="pVal">50 USDT</div>
+                <div
+                    style="font-family:'Fira Code',monospace;font-size:0.7rem;color:#94a3b8;position:absolute;bottom:20px">
+                    Powered by Polygon</div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function fw() { const btn = document.getElementById('wb'); btn.innerText = '0xA1B2...4F8C'; btn.style.background = '#c084fc'; btn.style.color = '#000' }
+        function pickD(btn, emoji) {
+            document.querySelectorAll('.d-opt').forEach(d => d.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('pImg').innerText = emoji;
+        }
+    </script>
+</body>
+
+</html>

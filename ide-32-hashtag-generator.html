@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>#️⃣ Hashtag & Caption Generator</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #fff;
+            min-height: 100vh
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px)
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px 40px;
+            background: linear-gradient(180deg, #1e293b, #0f172a)
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px
+        }
+
+        .hero p {
+            color: #94a3b8;
+            max-width: 500px;
+            margin: 0 auto
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px
+        }
+
+        .panel {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px
+        }
+
+        .form-group {
+            margin-bottom: 20px
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 8px
+        }
+
+        .pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        .pill {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s
+        }
+
+        .pill:hover {
+            background: rgba(255, 255, 255, 0.1)
+        }
+
+        /* Theme tones */
+        #t-formal.active {
+            background: rgba(56, 189, 248, 0.2);
+            color: #38bdf8;
+            border-color: #38bdf8
+        }
+
+        #t-casual.active {
+            background: rgba(244, 114, 182, 0.2);
+            color: #f472b6;
+            border-color: #f472b6
+        }
+
+        #t-poetic.active {
+            background: rgba(250, 204, 21, 0.2);
+            color: #facc15;
+            border-color: #facc15
+        }
+
+        #t-funny.active {
+            background: rgba(52, 211, 153, 0.2);
+            color: #34d399;
+            border-color: #34d399
+        }
+
+        /* Category tags */
+        .cat-pill.active {
+            background: rgba(129, 140, 248, 0.2);
+            color: #818cf8;
+            border-color: #818cf8
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 16px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            resize: none
+        }
+
+        textarea:focus {
+            border-color: #818cf8
+        }
+
+        .btn-gen {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+            transition: all 0.3s
+        }
+
+        .btn-gen:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.4)
+        }
+
+        .result-panel {
+            display: none;
+            animation: slideUp 0.4s ease-out forwards
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .res-box {
+            background: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            position: relative
+        }
+
+        .res-text {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #e2e8f0;
+            margin-bottom: 16px;
+            white-space: pre-wrap
+        }
+
+        .res-hash {
+            font-size: 0.9rem;
+            color: #38bdf8;
+            font-weight: 600
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s
+        }
+
+        .copy-btn:hover {
+            background: #38bdf8;
+            color: #000
+        }
+
+        .loader {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            color: #818cf8;
+            font-size: 1.2rem
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Back</a>
+    <header class="hero">
+        <h1>#️⃣ AI Caption Generator</h1>
+        <p>Generate caption & hashtag Lebaran yang engagement-nya tinggi untuk post Instagram, TikTok, dan Twitter-mu!
+        </p>
+    </header>
+    <div class="container">
+        <div class="panel">
+            <div class="form-group">
+                <label>1. Pilih Tone / Gaya Bahasa</label>
+                <div class="pills tone">
+                    <div class="pill active" id="t-formal" onclick="selectTone(this,'formal')">👔 Formal & Sopan</div>
+                    <div class="pill" id="t-casual" onclick="selectTone(this,'casual')">☕ Casual & Santai</div>
+                    <div class="pill" id="t-poetic" onclick="selectTone(this,'poetic')">📝 Puitis & Makna Dalam</div>
+                    <div class="pill" id="t-funny" onclick="selectTone(this,'funny')">😂 Lucu & Relatable</div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>2. Topik Postingan</label>
+                <div class="pills cat">
+                    <div class="pill cat-pill active" onclick="this.classList.toggle('active')">OOTD Baju Lebaran</div>
+                    <div class="pill cat-pill" onclick="this.classList.toggle('active')">Kumpul Keluarga Besar</div>
+                    <div class="pill cat-pill" onclick="this.classList.toggle('active')">Menu Makanan Lebaran</div>
+                    <div class="pill cat-pill" onclick="this.classList.toggle('active')">Perjalanan Mudik</div>
+                    <div class="pill cat-pill" onclick="this.classList.toggle('active')">Momen Maaf-maafan</div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>3. Tambahan Konteks (Opsional)</label>
+                <textarea
+                    placeholder="Contoh: Baju sarimbit warna sage green tahun ini, mudik ke Jogja macet banget 12 jam..."></textarea>
+            </div>
+            <button class="btn-gen" onclick="generate()">✨ Generate Magic Caption</button>
+        </div>
+
+        <div class="loader" id="loader">🔄 AI Sedang Merangkai Kata...</div>
+
+        <div class="result-panel" id="resultPanel">
+            <h3 style="color:#cbd5e1;margin-bottom:16px;font-size:1rem">Pilihan Caption untukmu:</h3>
+
+            <div class="res-box">
+                <button class="copy-btn" onclick="copyText(this)">📋 Copy</button>
+                <div class="res-text">Di tengah hiruk pikuk dunia, ada satu tempat di mana hati selalu ingin kembali.
+                    Lebaran kali ini terasa begitu hangat dengan formasi lengkap. Minal Aidin Wal Faizin, mohon maaf
+                    lahir dan batin dari kami keluarga besar H. Santoso. Semoga fitrah ini senantiasa terjaga. ✨🌙</div>
+                <div class="res-hash">#Lebaran2026 #IdulFitri1447H #KeluargaCemara #OOTDIdulFitri #SageGreen
+                    #KembaliFitrah #MinalAidinWalFaizin</div>
+            </div>
+
+            <div class="res-box">
+                <button class="copy-btn" onclick="copyText(this)">📋 Copy</button>
+                <div class="res-text">Taqabbalallahu minna wa minkum. Selamat Idul Fitri 1447 H kawan-kawan! 🤍\n\nTahun
+                    ini temanya sage green lagi, semoga dompet juga tetap green alias ijo terus sehabis bagi-bagi THR.
+                    Maafin ya kalau ada salah kata, perbuatan, atau janji wacana bukber yang nggak pernah kejadian 🤙😂
+                </div>
+                <div class="res-hash">#LebaranVibes #IdulFitri2026 #SarimbitKeluarga #THRHabis #OporAyam #EidMubarak
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function selectTone(el, t) { document.querySelectorAll('.tone .pill').forEach(p => p.classList.remove('active')); el.classList.add('active'); }
+        function generate() {
+            document.getElementById('resultPanel').style.display = 'none';
+            document.getElementById('loader').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('loader').style.display = 'none';
+                document.getElementById('resultPanel').style.display = 'block';
+            }, 1500);
+        }
+        function copyText(btn) {
+            const txt = btn.nextElementSibling.innerText + '\n\n' + btn.nextElementSibling.nextElementSibling.innerText;
+            navigator.clipboard.writeText(txt);
+            btn.innerText = '✓ Copied'; btn.style.background = '#38bdf8'; btn.style.color = '#000';
+            setTimeout(() => { btn.innerText = '📋 Copy'; btn.style.background = 'rgba(255,255,255,0.1)'; btn.style.color = '#fff' }, 2000);
+        }
+    </script>
+</body>
+
+</html>

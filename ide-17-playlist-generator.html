@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎵 Playlist Generator Lebaran</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(180deg, #0d1a2d, #0a0f1a);
+            color: #fff;
+            min-height: 100vh
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px)
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px 30px
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            background: linear-gradient(135deg, #1DB954, #f0d78c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px
+        }
+
+        .hero p {
+            color: #8a8a8a;
+            max-width: 500px;
+            margin: 0 auto
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px
+        }
+
+        .mood-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 24px
+        }
+
+        .mood-card {
+            padding: 24px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s
+        }
+
+        .mood-card:hover,
+        .mood-card.active {
+            border-color: #1DB954;
+            background: rgba(29, 185, 84, 0.1);
+            transform: translateY(-3px)
+        }
+
+        .mood-card .emoji {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            display: block
+        }
+
+        .mood-card .name {
+            font-weight: 600;
+            font-size: 0.9rem
+        }
+
+        .mood-card .desc {
+            font-size: 0.7rem;
+            color: #666;
+            margin-top: 4px
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #1DB954, #169c46);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s;
+            margin-bottom: 24px
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(29, 185, 84, 0.4)
+        }
+
+        .playlist {
+            display: none;
+            animation: fadeIn 0.5s
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .playlist-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 16px
+        }
+
+        .playlist-cover {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem
+        }
+
+        .playlist-cover.nostalgia {
+            background: linear-gradient(135deg, #d4a44c, #b8860b)
+        }
+
+        .playlist-cover.religi {
+            background: linear-gradient(135deg, #1b8a5a, #0d3320)
+        }
+
+        .playlist-cover.modern {
+            background: linear-gradient(135deg, #7c3aed, #ec4899)
+        }
+
+        .playlist-cover.instrumental {
+            background: linear-gradient(135deg, #0ea5e9, #14b8a6)
+        }
+
+        .playlist-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: #f0d78c
+        }
+
+        .playlist-count {
+            font-size: 0.8rem;
+            color: #666
+        }
+
+        .track-list {
+            margin-bottom: 24px
+        }
+
+        .track {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 10px;
+            transition: background 0.2s;
+            cursor: pointer
+        }
+
+        .track:hover {
+            background: rgba(255, 255, 255, 0.05)
+        }
+
+        .track-num {
+            width: 24px;
+            font-size: 0.8rem;
+            color: #666;
+            text-align: center
+        }
+
+        .track-info {
+            flex: 1
+        }
+
+        .track-name {
+            font-size: 0.9rem;
+            font-weight: 500
+        }
+
+        .track-artist {
+            font-size: 0.75rem;
+            color: #666
+        }
+
+        .track-dur {
+            font-size: 0.75rem;
+            color: #666
+        }
+
+        .track .play-icon {
+            font-size: 1.2rem;
+            opacity: 0;
+            transition: opacity 0.2s
+        }
+
+        .track:hover .play-icon {
+            opacity: 1
+        }
+
+        .track.playing {
+            background: rgba(29, 185, 84, 0.1)
+        }
+
+        .track.playing .track-name {
+            color: #1DB954
+        }
+
+        .track.playing .play-icon {
+            opacity: 1
+        }
+
+        /* Visualizer */
+        .visualizer {
+            display: flex;
+            align-items: end;
+            justify-content: center;
+            gap: 3px;
+            height: 60px;
+            margin: 20px 0;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px
+        }
+
+        .viz-bar {
+            width: 4px;
+            background: linear-gradient(180deg, #1DB954, #d4a44c);
+            border-radius: 2px;
+            transition: height 0.2s
+        }
+
+        .radio-section {
+            text-align: center;
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px
+        }
+
+        .radio-btn {
+            padding: 12px 30px;
+            background: rgba(212, 164, 76, 0.2);
+            border: 1px solid rgba(212, 164, 76, 0.3);
+            color: #f0d78c;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s
+        }
+
+        .radio-btn:hover {
+            background: rgba(212, 164, 76, 0.3)
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+    <header class="hero">
+        <h1>🎵 Playlist Generator<br>Lebaran</h1>
+        <p>Pilih mood-mu → dapatkan playlist lagu Lebaran yang pas!</p>
+    </header>
+    <div class="container">
+        <div class="mood-grid">
+            <div class="mood-card active" data-mood="nostalgia" onclick="selectMood(this)"><span
+                    class="emoji">🕰️</span><span class="name">Nostalgia</span><span class="desc">Lagu-lagu Lebaran
+                    klasik</span></div>
+            <div class="mood-card" data-mood="religi" onclick="selectMood(this)"><span class="emoji">🤲</span><span
+                    class="name">Religi</span><span class="desc">Nasyid & sholawat</span></div>
+            <div class="mood-card" data-mood="modern" onclick="selectMood(this)"><span class="emoji">🎧</span><span
+                    class="name">Modern</span><span class="desc">Lagu Lebaran kekinian</span></div>
+            <div class="mood-card" data-mood="instrumental" onclick="selectMood(this)"><span
+                    class="emoji">🎻</span><span class="name">Instrumental</span><span class="desc">Alunan musik
+                    tenang</span></div>
+        </div>
+        <button class="generate-btn" onclick="generatePlaylist()">🎵 Generate Playlist</button>
+        <div class="playlist" id="playlist">
+            <div class="playlist-header">
+                <div class="playlist-cover" id="plCover">🎵</div>
+                <div>
+                    <div class="playlist-title" id="plTitle">Playlist</div>
+                    <div class="playlist-count" id="plCount">0 lagu</div>
+                </div>
+            </div>
+            <div class="visualizer" id="visualizer"></div>
+            <div class="track-list" id="trackList"></div>
+        </div>
+        <div class="radio-section"><span style="font-size:2rem;display:block;margin-bottom:8px">📻</span>
+            <h3 style="color:#f0d78c;margin-bottom:8px">Radio Takbir</h3>
+            <p style="color:#666;font-size:0.8rem;margin-bottom:12px">Streaming takbir Idul Fitri sepanjang malam</p>
+            <button class="radio-btn" onclick="alert('🔊 Radio Takbir (simulasi) — Allahu Akbar, Allahu Akbar...')">▶️
+                Dengarkan</button>
+        </div>
+    </div>
+    <script>
+        const playlists = {
+            nostalgia: {
+                title: 'Nostalgia Lebaran', cover: 'nostalgia', tracks: [
+                    { name: 'Selamat Hari Lebaran', artist: 'Ismail Marzuki', dur: '4:12' },
+                    { name: 'Ketupat Lebaran', artist: 'Titiek Sandhora', dur: '3:45' },
+                    { name: 'Mudik', artist: 'Bimbo', dur: '5:01' },
+                    { name: 'Lebaran', artist: 'Bimbo', dur: '4:33' },
+                    { name: 'Minal Aidin Wal Faizin', artist: 'Gita Gutawa', dur: '3:58' },
+                    { name: 'Ramadan Tiba', artist: 'Opick', dur: '4:22' },
+                    { name: 'Alhamdulillah', artist: 'Opick', dur: '4:45' },
+                    { name: 'Tombo Ati', artist: 'Opick', dur: '5:10' }
+                ]
+            },
+            religi: {
+                title: 'Sholawat & Nasyid', cover: 'religi', tracks: [
+                    { name: 'Ya Nabi Salam Alayka', artist: 'Maher Zain', dur: '5:15' },
+                    { name: 'Rahmatun Lil Alameen', artist: 'Maher Zain', dur: '4:48' },
+                    { name: 'Deen Assalam', artist: 'Sabyan Gambus', dur: '4:02' },
+                    { name: 'Ya Maulana', artist: 'Sabyan Gambus', dur: '4:18' },
+                    { name: 'Sholawat Badar', artist: 'Various', dur: '5:30' },
+                    { name: 'Allahul Kaafi', artist: 'Sabyan Gambus', dur: '3:55' },
+                    { name: 'Bismillah', artist: 'Opick', dur: '4:10' },
+                    { name: 'Rapuh', artist: 'Opick', dur: '4:45' }
+                ]
+            },
+            modern: {
+                title: 'Lebaran Kekinian', cover: 'modern', tracks: [
+                    { name: 'Idul Fitri', artist: 'Ungu', dur: '4:30' },
+                    { name: 'Ramadan Datang', artist: 'Raihan', dur: '3:55' },
+                    { name: 'Taqwa', artist: 'Wali', dur: '4:12' },
+                    { name: 'Salam Alaikum', artist: 'Harris J', dur: '3:48' },
+                    { name: 'Good Day', artist: 'Harris J', dur: '3:30' },
+                    { name: 'The Power', artist: 'Maher Zain', dur: '4:05' },
+                    { name: 'Number One For Me', artist: 'Maher Zain', dur: '4:22' },
+                    { name: 'Insya Allah', artist: 'Maher Zain', dur: '4:50' }
+                ]
+            },
+            instrumental: {
+                title: 'Instrumental Islami', cover: 'instrumental', tracks: [
+                    { name: 'Adhan (Instrumental)', artist: 'Various Artists', dur: '3:30' },
+                    { name: 'Tala Al Badru Alayna', artist: 'Piano Cover', dur: '4:15' },
+                    { name: 'Deen Assalam', artist: 'Guitar Cover', dur: '3:45' },
+                    { name: 'Ya Nabi Salam', artist: 'Violin Cover', dur: '4:20' },
+                    { name: 'Morning Dhikr', artist: 'Ambient', dur: '6:00' },
+                    { name: 'Peaceful Quran', artist: 'Background', dur: '5:30' },
+                    { name: 'Ramadan Night', artist: 'Lo-Fi Islamic', dur: '4:10' },
+                    { name: 'Eid Morning', artist: 'Orchestra', dur: '5:00' }
+                ]
+            }
+        };
+        let selectedMood = 'nostalgia';
+        function selectMood(el) { document.querySelectorAll('.mood-card').forEach(c => c.classList.remove('active')); el.classList.add('active'); selectedMood = el.dataset.mood }
+        function generatePlaylist() {
+            const pl = playlists[selectedMood];
+            document.getElementById('plCover').className = 'playlist-cover ' + pl.cover;
+            document.getElementById('plCover').textContent = '🎵';
+            document.getElementById('plTitle').textContent = pl.title;
+            document.getElementById('plCount').textContent = pl.tracks.length + ' lagu';
+            const list = document.getElementById('trackList'); list.innerHTML = '';
+            pl.tracks.forEach((t, i) => {
+                list.innerHTML += `<div class="track" onclick="playTrack(this,${i})"><span class="track-num">${i + 1}</span><div class="track-info"><div class="track-name">${t.name}</div><div class="track-artist">${t.artist}</div></div><span class="track-dur">${t.dur}</span><span class="play-icon">▶</span></div>`;
+            });
+            // Visualizer
+            const viz = document.getElementById('visualizer'); viz.innerHTML = '';
+            for (let i = 0; i < 30; i++) { const bar = document.createElement('div'); bar.className = 'viz-bar'; bar.style.height = '5px'; viz.appendChild(bar) }
+            document.getElementById('playlist').style.display = 'block';
+        }
+        function playTrack(el, idx) {
+            document.querySelectorAll('.track').forEach(t => t.classList.remove('playing'));
+            el.classList.add('playing');
+            animateViz();
+        }
+        function animateViz() {
+            const bars = document.querySelectorAll('.viz-bar');
+            setInterval(() => { bars.forEach(b => { b.style.height = Math.random() * 50 + 5 + 'px' }) }, 200);
+        }
+    </script>
+</body>
+
+</html>

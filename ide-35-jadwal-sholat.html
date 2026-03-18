@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🕌 Jadwal Sholat Ied & Info Masjid</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0d1117;
+            color: #fff;
+            min-height: 100vh
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px)
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px 40px;
+            background: linear-gradient(180deg, rgba(27, 138, 90, 0.2) 0%, #0d1117 100%)
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 3.5rem);
+            background: linear-gradient(135deg, #2dd4a0, #1b8a5a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px
+        }
+
+        .hero p {
+            color: #8a8a8a;
+            max-width: 600px;
+            margin: 0 auto
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 30px
+        }
+
+        @media(max-width:768px) {
+            .container {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .panel {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(45, 212, 160, 0.2);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 20px
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: #f0d78c;
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        /* Countdown Next Prayer */
+        .prayer-header {
+            text-align: center;
+            margin-bottom: 24px
+        }
+
+        .prayer-next {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #2dd4a0;
+            letter-spacing: 1px;
+            font-family: 'Playfair Display', serif
+        }
+
+        .prayer-label {
+            font-size: 0.85rem;
+            color: #8a8a8a;
+            text-transform: uppercase;
+            letter-spacing: 2px
+        }
+
+        .jadwal-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            text-align: center
+        }
+
+        @media(max-width:500px) {
+            .jadwal-grid {
+                grid-template-columns: 1fr;
+                gap: 4px
+            }
+        }
+
+        .j-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px 8px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05)
+        }
+
+        .j-card.active {
+            background: rgba(45, 212, 160, 0.15);
+            border-color: #2dd4a0
+        }
+
+        .j-name {
+            font-size: 0.75rem;
+            color: #ccc;
+            margin-bottom: 4px;
+            text-transform: uppercase
+        }
+
+        .j-card.active .j-name {
+            color: #2dd4a0;
+            font-weight: 700
+        }
+
+        .j-time {
+            font-size: 1.1rem;
+            font-weight: 700
+        }
+
+        /* Map / Mosque List */
+        .search-bar {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-radius: 50px;
+            font-family: 'Inter', sans-serif;
+            margin-bottom: 20px;
+            outline: none
+        }
+
+        .search-bar:focus {
+            border-color: #2dd4a0
+        }
+
+        .mosque-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 8px
+        }
+
+        .m-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s
+        }
+
+        .m-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(45, 212, 160, 0.3)
+        }
+
+        .m-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-bottom: 4px
+        }
+
+        .m-dist {
+            font-size: 0.75rem;
+            color: #2dd4a0;
+            font-weight: 600;
+            background: rgba(45, 212, 160, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 8px
+        }
+
+        .m-info {
+            font-size: 0.8rem;
+            color: #8a8a8a;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px
+        }
+
+        .m-info span {
+            display: flex;
+            align-items: center;
+            gap: 4px
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #1f2937, #111827);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 20px
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #2dd4a0, #1b8a5a);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            margin-top: 16px
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+    <header class="hero">
+        <h1>🕌 Info Masjid & Jadwal Sholat</h1>
+        <p>Temukan masjid terdekat untuk Sholat Tarawih dan Sholat Idul Fitri 1447 H di area Anda.</p>
+    </header>
+    <div class="container">
+        <div class="main-col">
+            <div class="panel">
+                <div class="prayer-header">
+                    <div class="prayer-label">Waktu sholat berikutnya: Maghrib</div>
+                    <div class="prayer-next">02:15:45</div>
+                    <div style="font-size:0.85rem;color:#8a8a8a;margin-top:8px">📍 Jakarta, Indonesia (GMT+7)</div>
+                </div>
+                <div class="jadwal-grid">
+                    <div class="j-card">
+                        <div class="j-name">Subuh</div>
+                        <div class="j-time">04:40</div>
+                    </div>
+                    <div class="j-card">
+                        <div class="j-name">Dzuhur</div>
+                        <div class="j-time">12:00</div>
+                    </div>
+                    <div class="j-card">
+                        <div class="j-name">Ashar</div>
+                        <div class="j-time">15:15</div>
+                    </div>
+                    <div class="j-card active">
+                        <div class="j-name">Maghrib</div>
+                        <div class="j-time">18:05</div>
+                    </div>
+                    <div class="j-card">
+                        <div class="j-name">Isya</div>
+                        <div class="j-time">19:15</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>🗺️ Peta Masjid Terdekat</h2>
+                <div class="map-placeholder">
+                    <div style="text-align:center"><span style="font-size:3rem;display:block">🗺️</span><br>Simulasi
+                        Google Maps Area</div>
+                </div>
+                <input type="text" class="search-bar" placeholder="🔍 Cari masjid berdasarkan nama atau lokasi...">
+                <div class="mosque-list">
+                    <div class="m-card">
+                        <div class="m-name">Masjid Raya Al-Bina</div>
+                        <div class="m-dist">0.5 km</div>
+                        <div class="m-info"><span>👥 Kapasitas: 2000</span><span>🚗 Parkir Luas</span><span>🌙 Sholat
+                                Ied: Ya, 06:30</span></div>
+                    </div>
+                    <div class="m-card">
+                        <div class="m-name">Masjid Abu Bakar Ash-Shiddiq</div>
+                        <div class="m-dist">1.2 km</div>
+                        <div class="m-info"><span>👥 Kapasitas: 800</span><span>♿ Akses Kursi Roda</span><span>🌙 Sholat
+                                Ied: Ya, 06:45</span></div>
+                    </div>
+                    <div class="m-card">
+                        <div class="m-name">Masjid Jami' Al-Hidayah</div>
+                        <div class="m-dist">2.5 km</div>
+                        <div class="m-info"><span>👥 Kapasitas: 500</span><span>🌙 Sholat Ied: Di lapangan RT 04</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <div class="panel">
+                <h2>📢 Khutbah Ied Streaming</h2>
+                <div
+                    style="width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#ef4444;margin-bottom:12px;border:1px solid #333">
+                    ▶️ Live YouTube</div>
+                <p style="font-size:0.85rem;color:#ccc;line-height:1.5">Siaran langsung Khutbah Idul Fitri dari Masjid
+                    Istiqlal Jakarta.</p>
+                <p style="font-size:0.75rem;color:#8a8a8a;margin-top:8px">Tayang 1 Syawal 1447 H, 07:00 WIB</p>
+                <button class="btn"
+                    style="background:rgba(239,68,68,0.1);color:#ef4444;border:1px solid rgba(239,68,68,0.3)">🔔 Pasang
+                    Pengingat</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

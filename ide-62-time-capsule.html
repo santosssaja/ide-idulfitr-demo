@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⏳ Lebaran Time Capsule</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Playfair+Display:ital@1&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #000;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-image: radial-gradient(ellipse at center, #1e1b4b 0%, #000 70%)
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px)
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        /* Sci-fi UI Elements */
+        .cyber-grid {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background-image: linear-gradient(rgba(139, 92, 246, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(139, 92, 246, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            transform: translate(-25%, -25%) rotateX(45deg);
+            z-index: 0;
+            pointer-events: none;
+            animation: gridPan 20s linear infinite
+        }
+
+        @keyframes gridPan {
+            0% {
+                transform: translate(-25%, -25%) rotateX(45deg) translateY(0)
+            }
+
+            100% {
+                transform: translate(-25%, -25%) rotateX(45deg) translateY(40px)
+            }
+        }
+
+        .capsule-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 600px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid #8b5cf6;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 0 40px rgba(139, 92, 246, 0.3);
+            backdrop-filter: blur(20px);
+            text-align: center
+        }
+
+        .c-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-15px)
+            }
+        }
+
+        .title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ddd6fe;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 2px
+        }
+
+        .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: #a78bfa;
+            font-size: 1.1rem;
+            margin-bottom: 30px
+        }
+
+        .countdown {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px #8b5cf6;
+            font-feature-settings: "tnum";
+            font-variant-numeric: tabular-nums
+        }
+
+        .cd-label {
+            font-size: 0.8rem;
+            color: #8b5cf6;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 30px
+        }
+
+        .input-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            text-align: left
+        }
+
+        label {
+            font-size: 0.8rem;
+            color: #c4b5fd
+        }
+
+        textarea,
+        input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            border-radius: 12px;
+            padding: 16px;
+            color: #fff;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s
+        }
+
+        textarea {
+            height: 120px;
+            resize: none
+        }
+
+        textarea:focus,
+        input:focus {
+            border-color: #a78bfa;
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.2)
+        }
+
+        .btn-seal {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(45deg, #7c3aed, #4f46e5);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(124, 58, 237, 0.3)
+        }
+
+        .btn-seal:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(124, 58, 237, 0.5);
+            background: linear-gradient(45deg, #8b5cf6, #6366f1)
+        }
+
+        .sealed-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s;
+            backdrop-filter: blur(10px)
+        }
+
+        .sealed-overlay.active {
+            opacity: 1;
+            pointer-events: auto
+        }
+
+        .lock-icon {
+            font-size: 4rem;
+            color: #10b981;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px #10b981)
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">← Kembali</a>
+    <div class="cyber-grid"></div>
+
+    <div class="capsule-container">
+        <div class="sealed-overlay" id="so">
+            <div class="lock-icon">🔒</div>
+            <h2 style="color:#34d399;margin-bottom:12px;font-size:1.5rem">Kapsul Berhasil Disegel!</h2>
+            <p style="color:#d1d5db;font-size:0.9rem;max-width:300px;margin-bottom:24px">Pesan, foto, dan harapan Idul
+                Fitri Anda telah diamankan dan dienkripsi.</p>
+            <div
+                style="background:rgba(0,0,0,0.5);border:1px solid #10b981;padding:12px 24px;border-radius:8px;color:#6ee7b7;font-family:monospace">
+                Akan Terbuka Otomatis:<br>1 Syawal 1452 H (2030)</div>
+        </div>
+
+        <div class="c-icon">🚀</div>
+        <div class="title">Lebaran 2030 Project</div>
+        <div class="subtitle">Kirim pesan rindu untuk dirimu di masa depan.</div>
+
+        <div class="countdown" id="cd">1458 : 09 : 24</div>
+        <div class="cd-label">Hari . Jam . Menit</div>
+
+        <div class="input-form">
+            <div>
+                <label>Harapan/Doa Idul Fitri untuk Dirimu Nanti</label>
+                <textarea
+                    placeholder="Hai diriku di tahun 2030. Apa kabarmu? Lebaran tahun ini aku makan..."></textarea>
+            </div>
+            <div>
+                <label>Upload Foto Memori Tahun Ini (Opsional)</label>
+                <input type="file" accept="image/*" style="padding:12px;font-size:0.8rem">
+            </div>
+            <div>
+                <label>Email Pengingat</label>
+                <input type="email" placeholder="contoh@email.com">
+            </div>
+
+            <button class="btn-seal" onclick="seal()">SEAL CAPSULE</button>
+        </div>
+    </div>
+
+    <script>
+        function seal() {
+            document.getElementById('so').classList.add('active');
+        }
+    </script>
+</body>
+
+</html>
